@@ -266,6 +266,8 @@ def health():
 def home():
     page = (SITE / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{FAQ_HTML}}", seo.faq_html()).replace("{{JSON_LD}}", seo.home_json_ld())
+    page = page.replace("{{AGENT_ROBOTS}}", library.teaser_robots())
+    page = page.replace("{{AGENT_COUNT}}", str(len(library.Catalogue().agents)))
     return HTMLResponse(page)
 
 
@@ -301,6 +303,11 @@ def robots():
 @app.get("/sitemap.xml")
 def sitemap():
     return Response(seo.sitemap_xml(), media_type="application/xml")
+
+
+@app.get("/sitemap-agents.xml")
+def agents_sitemap():
+    return Response(seo.agents_sitemap_xml(), media_type="application/xml")
 
 
 @app.get("/llms.txt")

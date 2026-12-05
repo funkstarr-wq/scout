@@ -254,6 +254,17 @@ def test_agents_json_and_the_folders_agree():
     assert library.Catalogue().agents == sorted(AGENTS, key=lambda a: a["order"])   # nothing left out
 
 
+def test_the_read_me_first_note_and_agents_json_keep_up_with_the_agents():
+    """Adding an agent (docs/agent-library.md) also means listing it in READ-ME-FIRST.md, the note
+    in "Download all", with the new total, and copying its SKILL.md description into agents.json."""
+    note = (LIBRARY / "READ-ME-FIRST.md").read_text(encoding="utf-8")
+    assert f"all {len(SLUGS)} agents" in note, "READ-ME-FIRST.md gives the wrong number of agents"
+    assert sorted(re.findall(r"\(`([a-z0-9-]+)/`\)", note)) == sorted(SLUGS), "READ-ME-FIRST.md's list is out of date"
+    for agent in AGENTS:
+        description = front_matter((LIBRARY / agent["slug"] / "SKILL.md").read_text(encoding="utf-8"))["description"]
+        assert agent["skillDescription"] == description, f"{agent['slug']}: skillDescription differs from SKILL.md"
+
+
 def test_every_robot_is_hidden_from_screen_readers():
     for slug in SLUGS:
         svg = (LIBRARY / "robots" / f"{slug}.svg").read_text(encoding="utf-8")
@@ -494,3 +505,41 @@ def test_the_robot_can_travel_from_card_to_page():
     assert "@view-transition" not in without_motion_blocks(css)   # never with reduced motion
     page = client.get("/agents/party-planner").text
     assert re.search(r'<svg style="view-transition-name:robot-party-planner" class="robot hero-bot ', page)
+
+
+# ------------------------------------------------------- linked into the site
+def test_the_home_page_leads_to_the_library():
+    page = client.get("/").text
+    assert '<a class="navlink" href="/agents">Agents</a>' in page            # top bar (hidden on phones...)
+    assert '<a class="btn btn-clay" href="/agents">Browse all 24 agents</a>' in page   # ...so also this section
+    assert '<li><a href="/agents">Agent Library</a></li>' in page            # and the footer
+    assert "Meet the Agent Library" in page
+    assert "24 free AI helpers for everyday life, each with its own robot." in page
+    assert '<link rel="stylesheet" href="/agents/robots.css">' in page
+    assert not re.search(r"\{\{[A-Z_]+\}\}", page)
+    teaser = page[page.index('class="teaser-robots"'):page.index("Browse all 24 agents")]
+    robots = re.findall(r'class="robot robot--([a-z0-9-]+)"', teaser)
+    assert len(robots) == 6 and 'aria-hidden="true" data-teaser' in page
+    assert {next(a["category"] for a in AGENTS if a["slug"] == s) for s in robots} == {c["id"] for c in CATALOGUE["categories"]}
+    # The new section comes straight after "See what Scout writes".
+    assert page.index("See what Scout writes") < page.index("Meet the Agent Library") < page.index("About the author")
+
+
+def test_the_demo_footer_and_the_privacy_note_mention_the_library():
+    assert '<a href="/agents">Agent Library</a>' in client.get("/demo").text
+    assert "The Agent Library doesn't store anything about visitors or downloads" in client.get("/privacy").text
+
+
+def test_search_engines_and_ai_assistants_can_find_the_library():
+    from xml.etree import ElementTree
+    reply = client.get("/sitemap-agents.xml")
+    assert reply.status_code == 200 and reply.headers["content-type"].startswith("application/xml")
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [e.text for e in ElementTree.fromstring(reply.text).findall("s:url/s:loc", ns)]
+    assert locs == ["https://buildingscout.info/agents"] + [f"https://buildingscout.info/agents/{s}" for s in SLUGS]
+    assert f"<lastmod>{CATALOGUE['updated']}</lastmod>" in reply.text
+    assert "Sitemap: https://buildingscout.info/sitemap-agents.xml" in client.get("/robots.txt").text
+    text = client.get("/llms.txt").text
+    assert "## The Agent Library" in text and "](https://buildingscout.info/agents):" in text
+    for agent in AGENTS:
+        assert f"- [{agent['name']}](https://buildingscout.info/agents/{agent['slug']}): {agent['tagline']}" in text

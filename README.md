@@ -9,6 +9,12 @@ This project also holds the book's website and a public **live demo** of Scout. 
 | `/demo` | Scout itself |
 | `/examples/<name>` | The saved questions' finished reports, which never call Claude |
 | `/privacy` | What the website and the live demo store |
+| `/agents` | The Agent Library: 24 free, ready-made AI helpers, each with its own robot. Never calls Claude |
+| `/agents/<agent>` | One agent's page, such as `/agents/bill-buster` |
+| `/agents/<agent>/download` | That agent's zip, ready to upload into Claude |
+| `/agents/<agent>/SKILL.md` | That agent's instructions, as plain text |
+| `/agents/download-all` | Every agent in one zip |
+| `/sitemap-agents.xml` | The Agent Library's pages, for search engines |
 | `/book` | The free-book form sends readers here, and they get their PDF and EPUB download links |
 | `/admin/readers` | Everyone who asked for the free book: totals, search, delete, spreadsheet downloads |
 | `/admin/recordings` | Where you record the saved questions. Any `/admin` page first asks you to sign in with `SCOUT_ADMIN_PASSWORD` |
@@ -66,15 +72,15 @@ Visitors are told about the limits in plain words. When a limit is reached, the 
 The site is set up to be found by search engines (Google, Bing) and read correctly by AI assistants (ChatGPT, Claude, Perplexity, Google's AI answers):
 
 - **`/robots.txt`** welcomes every search engine and AI assistant, by name, to everything except your admin pages, the demo's data and readers' personal download links.
-- **`/sitemap.xml`** lists the public pages, plus each example report once it's recorded.
-- **`/llms.txt`** is a plain summary of the site written for AI assistants: the key facts, the contents, the example reports and the questions below.
+- **`/sitemap.xml`** lists the public pages, plus each example report once it's recorded. **`/sitemap-agents.xml`** lists the Agent Library's pages, and `/robots.txt` points to both.
+- **`/llms.txt`** is a plain summary of the site written for AI assistants: the key facts, the contents, the example reports, the Agent Library's agents and the questions below.
 - **The home page** carries structured data (facts about the book, you and the website that search engines read directly; it says the book is free) and a **Questions people ask** section.
 - **Example reports** are written into their page on the server, so tools that don't run scripts can read them, with their own title and description for search results.
 - Admin pages, download links and the demo's data are marked "don't index".
 
 **To change the questions and answers**, edit `scout/static/site/faq.md`: each question starts with `## ` and its answer follows. The home page, the structured data and `llms.txt` all update from it. Keep the answers short and true; AI assistants quote them.
 
-**To be found sooner**, add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (Bing also feeds ChatGPT's search), and submit `https://buildingscout.info/sitemap.xml` in each. Both ask you to prove you own the domain. Google's "HTML file" method is set up: the file it gave you is `scout/static/site/google0bea272a8c90e707.html`, served at `https://buildingscout.info/google0bea272a8c90e707.html`. For another search engine's file, put it in the same folder (Google-style `google….html` files are served automatically), or use its TXT-record method in Railway's DNS settings for the domain.
+**To be found sooner**, add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (Bing also feeds ChatGPT's search), and submit `https://buildingscout.info/sitemap.xml` and `https://buildingscout.info/sitemap-agents.xml` in each. Both ask you to prove you own the domain. Google's "HTML file" method is set up: the file it gave you is `scout/static/site/google0bea272a8c90e707.html`, served at `https://buildingscout.info/google0bea272a8c90e707.html`. For another search engine's file, put it in the same folder (Google-style `google….html` files are served automatically), or use its TXT-record method in Railway's DNS settings for the domain.
 
 ## Google Analytics and the cookie banner
 
@@ -83,9 +89,15 @@ The public pages (home, demo, privacy and example reports) load Google Tag Manag
 - The first time someone visits, a small banner asks **"Can we count your visit?"** with **Accept** and **No thanks**, equally easy to press.
 - **Nothing from Google loads until they press Accept.** Their choice is remembered on their device. Accept allows analytics only, never advertising; "No thanks" also removes any Google Analytics cookies.
 - The privacy page explains this and has a **Change your cookie choice** button.
-- The free-book pages (which show readers' names and download links) and your admin pages never load it.
+- The free-book pages (which show readers' names and download links), your admin pages and the Agent Library's pages never load it.
 
 In Tag Manager, add a **Google Analytics: GA4 Configuration** (or **Google tag**) with your GA4 measurement ID, triggered on **All Pages**, then publish. To use a different container, set `SCOUT_GTM_ID` in Railway; set it to nothing to switch Tag Manager off.
+
+## The Agent Library
+
+The website's **Agent Library** (`/agents`) offers 24 free, ready-made AI helpers for everyday life, such as Bill Buster and Fridge Raider, each with its own animated robot. Visitors can download any agent to add to Claude, or copy its instructions into ChatGPT, Gemini or any other AI chat. The pages never call Claude, so they cost nothing to run, and they store nothing about visitors, set no cookies and never load Google Tag Manager. The downloads are made on the spot from the agents' files, so editing an agent updates its download straight away.
+
+To change an agent, or add a new one, see `docs/agent-library.md`.
 
 ## Signing in to your admin pages
 

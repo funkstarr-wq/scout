@@ -53,6 +53,10 @@ Appendices: answers to the tests, a glossary, what to do when things go wrong, S
 
 - [Demo]({{SITE}}/demo): watch Scout work through real questions step by step, with the plan, the web searches, the cited report and the fact-check
 {{EXAMPLES}}
+## The Agent Library
+
+{{AGENTS}}
+
 ## Questions people ask
 
 {{FAQ}}

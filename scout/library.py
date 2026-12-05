@@ -16,7 +16,7 @@ import time
 import zipfile
 from pathlib import Path
 
-from . import seo
+from . import config
 
 HERE = Path(__file__).resolve().parent
 LIBRARY = HERE / "library"            # agents.json, one folder per agent, the robots and robots.css
@@ -40,6 +40,10 @@ PARADE = (
 BOB_SECONDS = 3.2   # one robot bob in robots.css; neighbours start at different points of it
 
 
+def site() -> str:
+    return config.SITE_URL.rstrip("/")
+
+
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -51,6 +55,7 @@ class Catalogue:
 
     def __init__(self) -> None:
         data = json.loads((LIBRARY / "agents.json").read_text(encoding="utf-8"))
+        self.updated: str = data.get("updated", "")   # the day agents.json was last changed, for the site map
         self.categories: list[dict] = list(data["categories"])
         self.category = {c["id"]: c for c in self.categories}
         self.agents: list[dict] = sorted((a for a in data["agents"] if self.complete(a)), key=lambda a: a["order"])
@@ -202,11 +207,11 @@ def recipe_card(cat: Catalogue, slug: str = "bill-buster", lines: int = 9) -> st
 def library_page() -> str:
     cat = Catalogue()
     track, sentence = ticker(cat)
-    site = seo.site()
+    base = site()
     return fill(
         "library.html",
-        CANONICAL=esc(f"{site}/agents"),
-        SITE=esc(site),
+        CANONICAL=esc(f"{base}/agents"),
+        SITE=esc(base),
         COUNT=str(len(cat.agents)),
         TOPBAR=top_bar(on_library=True),
         PARADE=parade(cat),
@@ -218,6 +223,14 @@ def library_page() -> str:
         RECIPE=recipe_card(cat),
         FOOTER=footer(on_library=True),
     )
+
+
+def teaser_robots() -> str:
+    """The home page's "Meet the Agent Library": the parade's robots, one from each category, each on a
+    clay stage. They're decoration (the words beside them say what they are)."""
+    cat = Catalogue()
+    return "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
+                   for i, (slug, *_place) in enumerate(PARADE) if cat.find(slug))
 
 
 # ------------------------------------------------------------- an agent's page
@@ -258,7 +271,7 @@ def agent_page(slug: str) -> str | None:
     if agent is None:
         return None
     category = cat.category[agent["category"]]
-    name, tagline, site = agent["name"], agent["tagline"], seo.site()
+    name, tagline, base = agent["name"], agent["tagline"], site()
     chips_html, pairs_html = examples(agent)
     others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
     first = cat.agents.index(others[0]) if others else 0
@@ -270,8 +283,8 @@ def agent_page(slug: str) -> str | None:
         NAME_TITLE=(f'<span class="w">{esc(first_words)}</span> ' if first_words else "") + f'<span class="b">{esc(last_word)}</span>',
         TAGLINE=esc(tagline),
         SLUG=esc(slug),
-        CANONICAL=esc(f"{site}/agents/{slug}"),
-        SITE=esc(site),
+        CANONICAL=esc(f"{base}/agents/{slug}"),
+        SITE=esc(base),
         CATEGORY=esc(category["name"]),
         CATEGORY_ID=esc(category["id"]),
         TOPBAR=top_bar(on_library=False),
