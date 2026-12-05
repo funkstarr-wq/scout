@@ -525,6 +525,36 @@ def test_the_home_page_leads_to_the_library():
     assert page.index("See what Scout writes") < page.index("Meet the Agent Library") < page.index("About the author")
 
 
+def test_a_mistake_in_agents_json_never_breaks_the_home_page(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    broken = (tmp_path / "library" / "agents.json")
+    broken.write_text(broken.read_text(encoding="utf-8").replace("},\n    {", "}\n    {", 1), encoding="utf-8")  # a lost comma
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    page = client.get("/")
+    assert page.status_code == 200
+    assert f"Browse all {len(AGENTS)} agents" in page.text and "{{" not in page.text
+
+
+def test_a_slash_at_the_end_still_finds_the_page():
+    for path, target in [("/agents/", "/agents"), ("/agents/bill-buster/", "/agents/bill-buster")]:
+        reply = client.get(path, follow_redirects=False)
+        assert reply.status_code == 301 and reply.headers["location"] == target
+    for path in ["/agents/no-such-agent/", "/agents/Bill-Buster/", "/agents/bill-buster/download/"]:
+        assert client.get(path, follow_redirects=False).status_code == 404, path
+
+
+def test_an_agent_alone_in_its_category_suggests_others(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
+    data["categories"].append({"id": "solo", "name": "Solo", "blurb": "Just one."})
+    next(a for a in data["agents"] if a["slug"] == "trip-planner")["category"] = "solo"
+    (tmp_path / "library" / "agents.json").write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    page = client.get("/agents/trip-planner").text
+    assert "More in Solo" not in page and ">More agents</h2>" in page
+    assert page.count('class="card agent-card"') == 3 and 'href="/agents/bill-buster"' in page
+
+
 def test_the_demo_footer_and_the_privacy_note_mention_the_library():
     assert '<a href="/agents">Agent Library</a>' in client.get("/demo").text
     assert "The Agent Library doesn't store anything about visitors or downloads" in client.get("/privacy").text

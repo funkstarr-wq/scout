@@ -88,6 +88,8 @@ near the top of `agents.json` to today's date, so search engines know to look ag
    python -m pytest -q
    ```
    If one fails, its message says what's wrong, such as "the name must match the folder's name".
+   A slip in `agents.json`, such as a missing comma, stops the library's pages working until it's
+   fixed (the rest of the website carries on), so always run the tests before you deploy.
 9. **Look at it.** Run Scout (see the README) and open
    `http://127.0.0.1:8000/agents/garden-helper`. Press **Download for Claude**, then upload the zip
    in your own Claude to try it.

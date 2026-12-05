@@ -266,9 +266,19 @@ def health():
 def home():
     page = (SITE / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{FAQ_HTML}}", seo.faq_html()).replace("{{JSON_LD}}", seo.home_json_ld())
-    page = page.replace("{{AGENT_ROBOTS}}", library.teaser_robots())
-    page = page.replace("{{AGENT_COUNT}}", str(len(library.Catalogue().agents)))
-    return HTMLResponse(page)
+    robots, count = library_teaser()
+    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_COUNT}}", count))
+
+
+def library_teaser() -> tuple[str, str]:
+    """The home page's "Meet the Agent Library": its robots and the number of agents. A mistake in
+    scout/library/agents.json (a missing comma, say) only breaks the library's own pages: the home
+    page still works, counting the robots' files instead and showing no robots."""
+    try:
+        return library.teaser_robots(), str(len(library.Catalogue().agents))
+    except Exception:
+        log.exception("Couldn't read the Agent Library for the home page; check scout/library/agents.json")
+        return "", str(len(list((library.LIBRARY / "robots").glob("*.svg"))))
 
 
 # Search engines' "prove you own this site" files, such as Google Search Console's
@@ -430,7 +440,15 @@ def agent_instructions(slug: str):
 
 @app.get("/agents/{rest:path}")
 def anything_else_in_the_library(rest: str):
-    """Any other address under /agents, such as /agents/../x or /agents/a/b, gets the friendly 404 page."""
+    """/agents/ and /agents/<agent>/ (with a slash at the end, as some apps add) go to the page, like
+    /demo/ does. Any other address under /agents, such as /agents/../x or /agents/a/b, gets the
+    friendly 404 page."""
+    page = rest.removesuffix("/")
+    if rest.endswith("/") or rest == "":
+        if page == "":
+            return RedirectResponse("/agents", status_code=301)
+        if "/" not in page and library.Catalogue().find(page):
+            return RedirectResponse(f"/agents/{page}", status_code=301)
     return no_such_agent()
 
 

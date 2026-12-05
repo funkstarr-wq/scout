@@ -170,7 +170,8 @@
         try {
           await navigator.clipboard.writeText(source.textContent.trim() + "\n");
         } catch {
-          say("Sorry, that didn't copy. You can select the text and copy it yourself.");
+          say(source.hidden ? "Sorry, that didn't copy. Open Read the instructions and copy them from there."
+                            : "Sorry, that didn't copy. You can select the text and copy it yourself.");
           return;
         }
         button.textContent = "Copied!";

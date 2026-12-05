@@ -274,6 +274,9 @@ def agent_page(slug: str) -> str | None:
     name, tagline, base = agent["name"], agent["tagline"], site()
     chips_html, pairs_html = examples(agent)
     others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
+    more_title = f"More in {category['name']}"
+    if not others:   # the only agent in its category: suggest the first few from the rest of the library
+        others, more_title = [a for a in cat.agents if a["slug"] != slug][:3], "More agents"
     first = cat.agents.index(others[0]) if others else 0
     first_words, _, last_word = name.rpartition(" ")   # set like the cover: white, then the last word in blue
     return fill(
@@ -298,6 +301,7 @@ def agent_page(slug: str) -> str | None:
         STARTER=esc(agent["starter"]),
         ADD_TO_AI=add_to_ai(agent),
         GOOD_TO_KNOW=esc(agent["goodToKnow"]),
+        MORE_TITLE=esc(more_title),
         MORE="".join(card(cat, other, first + i) for i, other in enumerate(others)),
         FOOTER=footer(on_library=False),
     )
