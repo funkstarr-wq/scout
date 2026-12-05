@@ -258,3 +258,124 @@ def test_every_robot_is_hidden_from_screen_readers():
         opening = svg[:svg.index(">")]
         assert 'aria-hidden="true"' in opening and 'focusable="false"' in opening, slug
         assert " id=" not in svg, f"{slug}: an id would clash when the robot appears twice on a page"
+
+
+# ------------------------------------------------------------- an agent's page
+def meta(page: str, attribute: str, name: str) -> str:
+    match = re.search(rf'<meta {attribute}="{re.escape(name)}" content="([^"]*)">', page)
+    return match.group(1) if match else ""
+
+
+@pytest.mark.parametrize("agent", AGENTS, ids=SLUGS)
+def test_every_agent_has_a_page(agent):
+    slug, name, tagline = agent["slug"], html.escape(agent["name"]), html.escape(agent["tagline"])
+    reply = client.get(f"/agents/{slug}")
+    assert reply.status_code == 200 and reply.headers["cache-control"] == "no-cache"
+    page = reply.text
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, flags=re.S).group(1)
+    assert re.sub(r"<[^>]+>", "", h1).strip() == name
+    assert f"<title>{name}: {tagline} | Agent Library</title>" in page
+    assert meta(page, "name", "description") == tagline
+    assert meta(page, "property", "og:description") == tagline
+    assert meta(page, "property", "og:title") == f"{name} | Agent Library"
+    assert meta(page, "property", "og:url") == f"https://buildingscout.info/agents/{slug}"
+    assert meta(page, "property", "og:image").startswith("https://buildingscout.info/og-image.jpg")
+    assert f'<link rel="canonical" href="https://buildingscout.info/agents/{slug}">' in page
+    assert not re.search(r"\{\{[A-Z_]+\}\}", page)
+    # Everything reads without JavaScript: what it does, every example, every step, the starter...
+    for words in [agent["what"], agent["starter"], agent["goodToKnow"], *agent["how"],
+                  *(e["you"] for e in agent["examples"]), *(e["it"] for e in agent["examples"])]:
+        assert html.escape(words) in page, words
+    # ...and the download and the instructions are plain links.
+    assert f'href="/agents/{slug}/download"' in page and f'href="/agents/{slug}/SKILL.md"' in page
+    assert f"<code>{slug}.zip</code>" in page
+
+
+def test_agent_page_reads_in_order():
+    agent = AGENTS[0]
+    page = client.get(f"/agents/{agent['slug']}").text
+    found = headings(page)
+    assert [level for level, _ in found].count(1) == 1
+    levels = [level for level, _ in found]
+    assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), "headings skip a level"
+    titles = [text for level, text in found if level == 2]
+    category = next(c["name"] for c in CATALOGUE["categories"] if c["id"] == agent["category"])
+    assert titles == ["What it does", "Watch it work", "How it works", "Try this first", "Add it to your AI",
+                      "Good to know", html.escape(f"More in {category}")]
+    assert '<nav class="crumbs" aria-label="Breadcrumb">' in page
+    assert '<a href="/agents">Agent Library</a>' in page and f'#cat-{agent["category"]}">' in page
+    assert "An illustration of the kind of help you&#x27;ll get." in page or "An illustration of the kind of help you'll get." in page
+    assert "AI can make mistakes, so check anything important. This is general help, not professional advice." in page
+    assert page.index("<footer>") > page.index("All agents</a>")
+
+
+def test_agent_page_extras_only_appear_with_javascript():
+    agent = AGENTS[0]
+    page = client.get(f"/agents/{agent['slug']}").text
+    assert re.search(r'<button type="button" class="btn btn-white" data-copy="skill-text" hidden>Copy instructions</button>', page)
+    assert re.search(r'data-copy="starter-text" hidden>Copy</button>', page)
+    assert '<div class="picker" data-picker hidden>' in page
+    assert page.count('class="pair"') == len(agent["examples"])   # every example, as You / name pairs
+    # The text the copy button copies is the agent's own instructions.
+    copied = re.search(r'<pre class="skill-text" id="skill-text" hidden>(.*?)</pre>', page, flags=re.S).group(1)
+    assert html.unescape(copied) == (LIBRARY / agent["slug"] / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_the_big_robot_is_a_picture_and_the_rest_are_hidden():
+    agent = AGENTS[0]
+    page = client.get(f"/agents/{agent['slug']}").text
+    robots = re.findall(r'<svg[^>]*class="robot [^"]*"[^>]*>', page)
+    described = [tag for tag in robots if 'role="img"' in tag]
+    assert len(described) == 1
+    assert f'aria-label="{html.escape(agent["robot"]["alt"])}"' in described[0]
+    assert "aria-hidden" not in described[0]
+    assert all('aria-hidden="true"' in tag for tag in robots if tag is not described[0])
+    others = [a for a in AGENTS if a["category"] == agent["category"] and a is not agent]
+    for other in others:
+        assert f'href="/agents/{other["slug"]}"' in page
+    assert f'href="/agents/{agent["slug"]}"' not in page   # it doesn't list itself under "More in"
+
+
+@pytest.mark.parametrize("path", [
+    "/agents/no-such-agent", "/agents/Bill-Buster", "/agents/BILL-BUSTER", "/agents/bill-buster.",
+    "/agents/bill_buster", "/agents/%2e%2e", "/agents/%2E%2E/%2E%2E/scout/config.py", "/agents/..%2fserver.py",
+    "/agents/bill-buster%2f..%2f..%2fagents.json", "/agents/robots", "/agents/a/b/c", "/agents/%20bill-buster",
+])
+def test_unknown_agents_get_the_friendly_404_page(path):
+    reply = client.get(path)
+    assert reply.status_code == 404
+    assert "<h1>Page not found</h1>" in reply.text
+
+
+def test_an_agent_without_its_folder_has_no_page(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    (tmp_path / "library" / "bill-buster" / "README.md").unlink()
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    assert client.get("/agents/bill-buster").status_code == 404
+    assert client.get("/agents/budget-buddy").status_code == 200
+
+
+def test_agent_page_words_are_escaped(tmp_path, monkeypatch):
+    (tmp_path / "robots").mkdir()
+    shutil.copy(LIBRARY / "robots" / "bill-buster.svg", tmp_path / "robots" / "sneaky.svg")
+    (tmp_path / "sneaky").mkdir()
+    (tmp_path / "sneaky" / "SKILL.md").write_text("---\nname: sneaky\ndescription: Test.\n---\n\n</pre><script>alert(4)</script>\n")
+    (tmp_path / "sneaky" / "README.md").write_text("# Sneaky\n")
+    agent = {
+        "slug": "sneaky", "name": "<script>alert(1)</script>", "category": "money", "order": 1,
+        "tagline": '"><script>alert(5)</script>', "what": "<img src=x onerror=alert(2)>",
+        "how": ["<i>1</i>", "{{FOOTER}}", "3", "4"], "examples": [{"you": "<u>hi</u>", "it": "<u>yo</u>"}] * 2,
+        "starter": "<em>go</em>", "goodToKnow": "<s>no</s>", "skillDescription": "Test.",
+        "robot": {"file": "robots/sneaky.svg", "alt": '"><script>alert(3)</script>'},
+        "files": {"skill": "sneaky/SKILL.md", "guide": "sneaky/README.md"},
+    }
+    (tmp_path / "agents.json").write_text(json.dumps({
+        "categories": [{"id": "money", "name": "<b>Money</b>", "blurb": "x"}], "agents": [agent]}))
+    monkeypatch.setattr(library, "LIBRARY", tmp_path)
+
+    page = client.get("/agents/sneaky").text
+    assert "<script>alert" not in page
+    for unsafe in ["<img src=x", "<u>", "<em>", "<s>", "<i>1</i>", "<b>Money</b>", "</pre><script>"]:
+        assert unsafe not in page, unsafe
+    assert 'aria-label="&quot;&gt;&lt;script&gt;alert(3)&lt;/script&gt;"' in page
+    assert "{{FOOTER}}" in page and page.count("<footer>") == 1

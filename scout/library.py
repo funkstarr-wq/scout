@@ -215,3 +215,73 @@ def library_page() -> str:
         RECIPE=recipe_card(cat),
         FOOTER=footer(on_library=True),
     )
+
+
+# ------------------------------------------------------------- an agent's page
+def chip_label(text: str, most: int = 36) -> str:
+    """The start of an example, cut at a word, for its button."""
+    if len(text) <= most:
+        return text
+    cut = text[:most].rsplit(" ", 1)[0].rstrip(",.;:!?")
+    return cut + "…"
+
+
+def examples(agent: dict) -> tuple[str, str]:
+    """The example chats: a chip for each, and each pair of messages. Without JavaScript every
+    pair shows, as plain "You" and "{name}" messages; the script plays one at a time."""
+    name = esc(agent["name"])
+    chips, pairs = [], []
+    for i, example in enumerate(agent["examples"]):
+        chips.append(f'<button type="button" class="chip-btn" data-example="{i}" aria-pressed="{str(i == 0).lower()}">'
+                     f'{esc(chip_label(example["you"]))}</button>')
+        pairs.append(
+            f'<div class="pair" data-pair="{i}">'
+            f'<p class="msg msg-you"><b class="who">You</b> <span class="said">{esc(example["you"])}</span></p>'
+            f'<p class="msg msg-it"><b class="who">{name}</b> <span class="said">{esc(example["it"])}</span></p>'
+            "</div>"
+        )
+    return "\n            ".join(chips), "\n".join(pairs)
+
+
+def how_steps(agent: dict) -> str:
+    return "\n".join(f'<li class="step"><span class="num" aria-hidden="true">{i}</span><p>{esc(step)}</p></li>'
+                     for i, step in enumerate(agent["how"], start=1))
+
+
+def agent_page(slug: str) -> str | None:
+    """The agent's own page, or None if there's no such agent (the server then shows its 404 page)."""
+    cat = Catalogue()
+    agent = cat.find(slug)
+    if agent is None:
+        return None
+    category = cat.category[agent["category"]]
+    name, tagline, site = agent["name"], agent["tagline"], seo.site()
+    chips_html, pairs_html = examples(agent)
+    others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
+    first = cat.agents.index(others[0]) if others else 0
+    first_words, _, last_word = name.rpartition(" ")   # set like the cover: white, then the last word in blue
+    return fill(
+        "agent.html",
+        TITLE=esc(f"{name}: {tagline} | Agent Library"),
+        NAME=esc(name),
+        NAME_TITLE=(f'<span class="w">{esc(first_words)}</span> ' if first_words else "") + f'<span class="b">{esc(last_word)}</span>',
+        TAGLINE=esc(tagline),
+        SLUG=esc(slug),
+        CANONICAL=esc(f"{site}/agents/{slug}"),
+        SITE=esc(site),
+        CATEGORY=esc(category["name"]),
+        CATEGORY_ID=esc(category["id"]),
+        TOPBAR=top_bar(on_library=False),
+        ROBOT=robot(slug, label=agent["robot"]["alt"], classes="hero-bot", style=f"view-transition-name:robot-{slug}"),
+        SKILL_TEXT=esc((LIBRARY / slug / "SKILL.md").read_text(encoding="utf-8")),
+        WHAT=esc(agent["what"]),
+        EXAMPLE_CHIPS=chips_html,
+        PLAYER_ROBOT=robot(slug, classes="player-bot"),
+        EXAMPLES=pairs_html,
+        HOW_STEPS=how_steps(agent),
+        STARTER=esc(agent["starter"]),
+        ADD_TO_AI=add_to_ai(agent),
+        GOOD_TO_KNOW=esc(agent["goodToKnow"]),
+        MORE="".join(card(cat, other, first + i) for i, other in enumerate(others)),
+        FOOTER=footer(on_library=False),
+    )

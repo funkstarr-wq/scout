@@ -90,6 +90,11 @@ main > section { padding: 5.5rem 0; position: relative; overflow: hidden; }
 .band-night .kicker { color: var(--clay); }
 .band-night .lede { color: #d8cbc0; }
 .band-alt { background: var(--paper-alt); }
+.band-blue { background: var(--blue); color: var(--white); }
+.band-blue a:not(.btn) { color: var(--white); }
+.band-blue :focus-visible { outline-color: var(--white); }
+.band-blue .kicker { color: #ffd2c2; }
+.band-blue .lede, .band-blue .menus-note { color: #e4e9ff; }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.1rem;
@@ -252,7 +257,7 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 .panel ol { margin: 0.8rem 0 0; padding-left: 1.4rem; }
 .panel li { margin-bottom: 0.6rem; line-height: 1.5; }
 .panel li::marker { font-weight: 800; color: var(--clay-deep); }
-.panel a, .band-night .panel a:not(.btn) { color: var(--blue); }
+.panels .panel a:not(.btn) { color: var(--blue); }
 .panel code { background: #f3e6dc; color: var(--black); }
 .panel :focus-visible { outline-color: var(--blue); }
 .menus-note { margin: 2rem 0 0; font-size: 0.95rem; color: var(--muted); max-width: 46rem; }
@@ -279,6 +284,90 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 /* ---------- Good to know ---------- */
 .good h2 { margin-bottom: 0.4rem; }
 .good .ticks { max-width: 46rem; }
+
+/* ============================================================================
+   An agent's page
+   ============================================================================ */
+
+/* ---------- Hero ---------- */
+.agent-hero { padding: 2rem 0 4.5rem; }
+.agent-grid { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 52rem) { .agent-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; } }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; margin: 0 0 1.4rem; padding: 0; font-weight: 500; }
+.crumbs li + li::before { content: "›"; content: "›" / ""; margin-right: 0.5rem; }
+.crumbs a { text-decoration-thickness: 1.5px; }
+.agent-hero h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(3.2rem, 9vw, 6.4rem); }
+.agent-hero h1 .w { color: var(--white); }
+.agent-hero h1 .b { color: var(--blue); }
+.agent-hero .subtitle { margin: 1.1rem 0 1.8rem; }
+.hero-note { margin: 1.1rem 0 0; font-weight: 500; }
+.hero-robot { max-width: 23rem; width: 100%; margin: 0 auto; }
+@media (max-width: 52rem) { .hero-robot { max-width: 12rem; grid-row: 1; } }  /* phones: the robot first, smaller */
+
+/* ---------- What it does ---------- */
+.what .big-lede { font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.4; max-width: 46rem; margin: 0; }
+
+/* ---------- Watch it work ---------- */
+.player { margin-top: 2rem; }
+.picker { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.4rem; }
+.picker-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip-btn { font: 500 0.98rem/1.25 var(--font); color: #f6ede5; background: transparent; border: 2px solid #5d524a;
+            border-radius: 999px; padding: 0.55rem 1rem; min-height: 2.75rem; cursor: pointer; text-align: left; }
+.chip-btn:hover { border-color: var(--clay); }
+.chip-btn[aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: var(--black); font-weight: 700; }
+.play-btn { margin-left: auto; }
+@media (max-width: 40rem) { .play-btn { margin-left: 0; } }
+.chat { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.4rem; align-items: start;
+        background: #1f1b18; border: 2px solid #3d342e; border-radius: 22px; padding: 1.4rem; }
+@media (max-width: 36rem) { .chat { grid-template-columns: 1fr; padding: 1.1rem; } .chat-bot { width: 5.5rem; } }
+.chat-bot { position: relative; background: var(--clay); border: 2.5px solid var(--black); border-radius: 18px; padding: 0.3rem 0.4rem 0; }
+.thinking { position: absolute; top: -0.9rem; right: -1rem; display: flex; gap: 0.25rem; padding: 0.45rem 0.6rem;
+            background: #fff; border: 2.5px solid var(--black); border-radius: 999px; }
+.thinking i { display: block; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--black); }
+.pairs { display: grid; gap: 1.6rem; }
+.pair { display: grid; gap: 0.8rem; }
+.pair + .pair { border-top: 2px dashed #3d342e; padding-top: 1.6rem; }
+.player.is-live .pair + .pair { border-top: 0; padding-top: 0; }
+.msg { margin: 0; max-width: 38rem; padding: 0.8rem 1.1rem 0.9rem; border-radius: 18px; line-height: 1.5; font-size: 1.05rem; }
+.msg .who { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.15rem; }
+.msg-you { justify-self: end; background: var(--clay); color: var(--black); border-bottom-right-radius: 6px; }
+.msg-it { justify-self: start; background: #fff; color: var(--black); border-bottom-left-radius: 6px; }
+.msg .typed { white-space: pre-wrap; }
+.msg .typed::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; }
+.msg-it.is-waiting { opacity: 0; transform: translateY(12px); }
+.msg-it.is-arriving { transition: opacity 0.4s ease, transform 0.4s cubic-bezier(.3, 1.4, .6, 1); }
+
+/* ---------- How it works ---------- */
+.how-steps { position: relative; list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 2rem; }
+@media (min-width: 52rem) { .how-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem; } }
+/* The dotted wire that joins the steps, like the cover's: down the side on phones, across on wide screens. */
+.how-steps::before { content: ""; position: absolute; z-index: 0; left: 2.1rem; top: 1.5rem; bottom: 1.5rem; width: 12px;
+                     background: radial-gradient(circle, var(--clay-deep) 4.5px, transparent 5px) 50% 0 / 12px 22px repeat-y; }
+@media (min-width: 52rem) {
+  .how-steps::before { left: 2rem; right: 2rem; top: 2.25rem; bottom: auto; width: auto; height: 12px;
+                       background: radial-gradient(circle, var(--clay-deep) 4.5px, transparent 5px) 0 50% / 22px 12px repeat-x; }
+}
+.step { position: relative; z-index: 1; background: var(--card); border: 2.5px solid var(--text); border-radius: 22px;
+        padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--clay); transition: box-shadow 0.4s ease, transform 0.4s ease; }
+@media (prefers-color-scheme: dark) { .step { border-color: var(--line); } }
+.step .num { margin-bottom: 0.7rem; }
+.step p { margin: 0; font-size: 1.05rem; }
+.step.is-lit { box-shadow: 6px 6px 0 var(--blue-bright); transform: translateY(-3px); }
+.step.is-lit .num { background: var(--blue-bright); color: var(--white); }
+
+/* ---------- Try this first ---------- */
+.bubble-row { display: flex; flex-wrap: wrap; gap: 1.2rem 1.6rem; align-items: center; margin-top: 1.6rem; }
+.bubble { position: relative; margin: 0 0 0.9rem; max-width: 40rem; background: var(--card); border: 2.5px solid var(--text);
+          border-radius: 22px 22px 22px 6px; padding: 1.1rem 1.4rem; font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 500;
+          box-shadow: 6px 6px 0 var(--clay); }
+@media (prefers-color-scheme: dark) { .bubble { border-color: var(--line); } }
+
+/* ---------- Add it to your AI, Good to know, More ---------- */
+.add h2 { margin-bottom: 1.8rem; }
+.good p { max-width: 46rem; }
+.more .cards { margin-top: 1.6rem; }
+.back { margin: 2.4rem 0 0; }
+.skill-text { display: none; }
 
 /* ============================================================================
    Motion. All of it is decoration, and all of it sits in this block.

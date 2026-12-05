@@ -386,6 +386,22 @@ def agent_library_script():
     return FileResponse(library.PAGES / "library.js", media_type="text/javascript; charset=utf-8", headers=NO_CACHE)
 
 
+def no_such_agent() -> FileResponse:
+    return FileResponse(STATIC / "not_found.html", status_code=404)
+
+
+@app.get("/agents/{slug}")
+def one_agent(slug: str):
+    page = library.agent_page(slug)  # None for anything that isn't exactly an agent's name
+    return no_such_agent() if page is None else HTMLResponse(page, headers=NO_CACHE)
+
+
+@app.get("/agents/{rest:path}")
+def anything_else_in_the_library(rest: str):
+    """Any other address under /agents, such as /agents/../x or /agents/a/b, gets the friendly 404 page."""
+    return no_such_agent()
+
+
 # --------------------------------------------------------------- the free book
 FONT_FILE = re.compile(r"outfit-latin-(400|500|700|800)-normal\.woff2")
 EDITIONS = {"pdf": ("Building-Scout.pdf", "application/pdf"), "epub": ("Building-Scout.epub", "application/epub+zip")}
