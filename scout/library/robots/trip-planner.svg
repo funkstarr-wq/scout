@@ -1,0 +1,25 @@
+<svg class="robot robot--trip-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M76 100 a44 36 0 0 1 88 0 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="78" y="86" width="84" height="12" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <ellipse cx="120" cy="100" rx="66" ry="10" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g>
+    <path d="M6 150 l18 -8 l18 8 l18 -8 v58 l-18 8 l-18 -8 l-18 8 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M24 142 v58 M42 150 v58" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path class="r-dots" d="M12 196 C22 170 36 186 48 162" fill="none" stroke="#2e5bd8" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 9"/>
+    <path d="M46 156 l8 8 M54 156 l-8 8" stroke="#c15f3c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="210" cy="152" r="24" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+    <g class="a-needle" style="--o:50% 50%">
+      <path d="M210 134 l6 18 h-12 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M210 170 l6 -18 h-12 z" fill="#141414" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+    <circle cx="210" cy="152" r="3" fill="#f4b942"/>
+  </g>
+</g></svg>

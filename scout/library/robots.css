@@ -1,0 +1,76 @@
+/* The Agent Library robots: how they move.
+   Every robot is drawn completely without this file, so a visitor who asks their device for
+   less motion (or a browser that never loads this) sees a still, finished robot. */
+
+.robot { display: block; width: 100%; height: auto; overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .robot .r-bot   { transform-box: fill-box; transform-origin: 50% 100%; animation: r-bob 3.2s ease-in-out infinite; animation-delay: var(--r-delay, 0s); }
+  .robot .r-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: r-blink 5s infinite; animation-delay: var(--r-delay, 0s); }
+  .robot .r-ping  { transform-box: fill-box; transform-origin: 50% 50%; animation: r-ping 2.4s ease-out infinite; }
+  .robot .r-dots  { animation: r-march 1.1s linear infinite; }
+
+  .robot [class^="a-"], .robot [class*=" a-"] { transform-box: fill-box; transform-origin: var(--o, 50% 50%); }
+  .robot .a-sweep   { animation: a-sweep 2.4s ease-in-out infinite alternate; }
+  .robot .a-wiggle  { animation: a-wiggle 0.9s ease-in-out infinite alternate; }
+  .robot .a-swing   { animation: a-swing 1.8s ease-in-out infinite alternate; }
+  .robot .a-float   { animation: a-float 2.6s ease-in-out infinite alternate; }
+  .robot .a-drop    { animation: a-drop 2.4s cubic-bezier(.5,0,.75,0) infinite; }
+  .robot .a-drift   { animation: a-drift 3.2s ease-out infinite; }
+  .robot .a-twinkle { animation: a-twinkle 2.2s ease-in-out infinite; }
+  .robot .a-pop     { animation: a-pop 3s ease-out infinite; }
+  .robot .a-tap     { animation: a-tap 1.3s ease-in-out infinite; }
+  .robot .a-bounce  { animation: a-bounce 1.1s ease-in-out infinite alternate; }
+  .robot .a-steam   { animation: a-steam 2.4s ease-out infinite; }
+  .robot .a-jump    { animation: a-jump 1.6s ease-in-out infinite; }
+  .robot .a-flip    { animation: a-flip 2.8s ease-in-out infinite; }
+  .robot .a-beat    { animation: a-beat 1.2s ease-in-out infinite; }
+  .robot .a-draw    { stroke-dasharray: 1; animation: a-draw 2.2s linear infinite; }
+  .robot .a-grow    { animation: a-grow 3.6s ease-in-out infinite alternate; }
+  .robot .a-leap    { animation: a-leap 2.2s ease-in-out infinite; }
+  .robot .a-swap    { animation: a-swap 4s ease-in-out infinite; }
+  .robot .a-type    { animation: a-type 1.2s ease-in-out infinite; }
+  .robot .a-slide   { animation: a-slide 3s ease-out infinite; }
+  .robot .a-hop     { animation: a-hop 1.4s ease-in-out infinite; }
+  .robot .a-write   { animation: a-write 1.1s ease-in-out infinite; }
+  .robot .a-fall    { animation: a-fall 3s linear infinite; }
+  .robot .a-needle  { animation: a-needle 2.6s ease-in-out infinite alternate; }
+  .robot .a-glow    { animation: a-glow 1.6s ease-in-out infinite alternate; }
+  .robot .a-tilt    { animation: a-tilt 2.8s ease-in-out infinite alternate; }
+
+  /* A happy jump: add the class "is-happy" to the robot (for example after a download). */
+  .robot.is-happy .r-bot { animation: r-happy 0.7s cubic-bezier(.3,1.6,.6,1) 2; }
+}
+
+@keyframes r-bob   { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+@keyframes r-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes r-ping  { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes r-march { to { stroke-dashoffset: -16; } }
+@keyframes r-happy { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-26px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
+
+@keyframes a-sweep   { from { transform: translate(-8px, 2px) rotate(-4deg); } to { transform: translate(8px, -2px) rotate(4deg); } }
+@keyframes a-wiggle  { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes a-swing   { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes a-float   { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes a-drop    { 0% { transform: translateY(-46px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(0); opacity: 1; } 85%, 100% { transform: translateY(6px); opacity: 0; } }
+@keyframes a-drift   { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 80% { opacity: 0.9; } 100% { transform: translate(-16px, -14px) rotate(-25deg); opacity: 0; } }
+@keyframes a-twinkle { 0%, 100% { transform: scale(0.2) rotate(0); opacity: 0; } 30%, 60% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes a-pop     { 0%, 8% { transform: scale(0); } 18%, 85% { transform: scale(1); } 95%, 100% { transform: scale(0); } }
+@keyframes a-tap     { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-30deg); } 55% { transform: rotate(6deg); } 65% { transform: rotate(0); } }
+@keyframes a-bounce  { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@keyframes a-steam   { 0% { transform: translateY(6px) scaleY(0.6); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-22px) scaleY(1); opacity: 0; } }
+@keyframes a-jump    { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-30px) rotate(180deg); } 60% { transform: translateY(-30px) rotate(200deg); } 90% { transform: translateY(0) rotate(360deg); } }
+@keyframes a-flip    { 0%, 40% { transform: scaleY(1); } 50% { transform: scaleY(-1); opacity: 0.6; } 60%, 100% { transform: scaleY(1); } }
+@keyframes a-beat    { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 28% { transform: scale(1.05); } }
+@keyframes a-draw    { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -1; } }
+@keyframes a-grow    { from { transform: scale(0.55); } to { transform: scale(1); } }
+@keyframes a-leap    { 0% { transform: translate(-40px, 26px) rotate(-30deg); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(0, -6px) rotate(0); } 85% { opacity: 1; } 100% { transform: translate(40px, 26px) rotate(30deg); opacity: 0; } }
+@keyframes a-swap    { 0%, 5% { opacity: 0; transform: scale(0.7); } 15%, 45% { opacity: 1; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(0.7); } }
+@keyframes a-type    { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@keyframes a-slide   { 0% { transform: translateX(-60px); opacity: 0; } 30% { opacity: 1; } 55%, 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
+@keyframes a-hop     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px) rotate(-4deg); } }
+@keyframes a-write   { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(4px, -2px); } 50% { transform: translate(8px, 1px); } 75% { transform: translate(4px, 2px); } }
+@keyframes a-fall    { 0% { transform: translateY(-20px) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(70px) rotate(240deg); opacity: 0; } }
+@keyframes a-needle  { from { transform: rotate(-35deg); } to { transform: rotate(30deg); } }
+@keyframes a-glow    { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes a-tilt    { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
