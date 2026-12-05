@@ -9,8 +9,11 @@ agent shows up at once. Nothing here ever calls Claude.
 from __future__ import annotations
 
 import html
+import io
 import json
 import re
+import time
+import zipfile
 from pathlib import Path
 
 from . import seo
@@ -285,3 +288,42 @@ def agent_page(slug: str) -> str | None:
         MORE="".join(card(cat, other, first + i) for i, other in enumerate(others)),
         FOOTER=footer(on_library=False),
     )
+
+
+# ------------------------------------------------------------------- downloads
+# The zips are made when someone asks for one, in memory, so editing a SKILL.md is all it takes to
+# update its download. Only the two files named here go in: never hidden files such as .DS_Store.
+AGENT_FILES = ("SKILL.md", "README.md")
+
+
+def add_file(zipped: zipfile.ZipFile, path: Path, name_in_zip: str) -> None:
+    stamp = time.localtime(path.stat().st_mtime)[:6]
+    info = zipfile.ZipInfo(name_in_zip, date_time=max(stamp, (1980, 1, 1, 0, 0, 0)))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o644 << 16   # an ordinary file anyone can read
+    zipped.writestr(info, path.read_bytes())
+
+
+def agent_zip(agent: dict) -> bytes:
+    """<slug>.zip holding <slug>/SKILL.md and <slug>/README.md: the folder inside the zip is what
+    Claude's "Upload a skill" expects."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zipped:
+        for name in AGENT_FILES:
+            add_file(zipped, LIBRARY / agent["slug"] / name, f"{agent['slug']}/{name}")
+    return buffer.getvalue()
+
+
+def library_zip() -> bytes:
+    """agent-library.zip: READ-ME-FIRST.md, then every agent's folder."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zipped:
+        add_file(zipped, LIBRARY / "READ-ME-FIRST.md", "agent-library/READ-ME-FIRST.md")
+        for agent in Catalogue().agents:
+            for name in AGENT_FILES:
+                add_file(zipped, LIBRARY / agent["slug"] / name, f"agent-library/{agent['slug']}/{name}")
+    return buffer.getvalue()
+
+
+def instructions(agent: dict) -> Path:
+    return LIBRARY / agent["slug"] / "SKILL.md"

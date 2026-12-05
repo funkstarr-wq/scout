@@ -390,10 +390,35 @@ def no_such_agent() -> FileResponse:
     return FileResponse(STATIC / "not_found.html", status_code=404)
 
 
+def zip_download(content: bytes, filename: str) -> Response:
+    return Response(content, media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"', **NO_CACHE})
+
+
+@app.get("/agents/download-all")
+def download_every_agent():
+    return zip_download(library.library_zip(), "agent-library.zip")
+
+
 @app.get("/agents/{slug}")
 def one_agent(slug: str):
     page = library.agent_page(slug)  # None for anything that isn't exactly an agent's name
     return no_such_agent() if page is None else HTMLResponse(page, headers=NO_CACHE)
+
+
+@app.get("/agents/{slug}/download")
+def download_agent(slug: str):
+    agent = library.Catalogue().find(slug)
+    return no_such_agent() if agent is None else zip_download(library.agent_zip(agent), f"{agent['slug']}.zip")
+
+
+@app.get("/agents/{slug}/SKILL.md")
+def agent_instructions(slug: str):
+    """The agent's instructions, to read in the browser."""
+    agent = library.Catalogue().find(slug)
+    if agent is None:
+        return no_such_agent()
+    return FileResponse(library.instructions(agent), media_type="text/plain; charset=utf-8", headers=NO_CACHE)
 
 
 @app.get("/agents/{rest:path}")

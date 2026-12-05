@@ -379,3 +379,89 @@ def test_agent_page_words_are_escaped(tmp_path, monkeypatch):
         assert unsafe not in page, unsafe
     assert 'aria-label="&quot;&gt;&lt;script&gt;alert(3)&lt;/script&gt;"' in page
     assert "{{FOOTER}}" in page and page.count("<footer>") == 1
+
+
+# ------------------------------------------------------------------- downloads
+def unzip(content: bytes) -> dict[str, bytes]:
+    import io
+    import zipfile
+    with zipfile.ZipFile(io.BytesIO(content)) as zipped:
+        assert zipped.testzip() is None
+        return {name: zipped.read(name) for name in zipped.namelist()}
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_each_download_is_a_zip_with_the_folder_inside(slug):
+    reply = client.get(f"/agents/{slug}/download")
+    assert reply.status_code == 200
+    assert reply.headers["content-type"] == "application/zip"
+    assert reply.headers["content-disposition"] == f'attachment; filename="{slug}.zip"'
+    assert reply.headers["cache-control"] == "no-cache"
+    files = unzip(reply.content)
+    assert set(files) == {f"{slug}/SKILL.md", f"{slug}/README.md"}
+    for name in ("SKILL.md", "README.md"):
+        assert files[f"{slug}/{name}"] == (LIBRARY / slug / name).read_bytes()
+
+
+def test_download_all_holds_every_agent_and_nothing_else():
+    reply = client.get("/agents/download-all")
+    assert reply.status_code == 200
+    assert reply.headers["content-type"] == "application/zip"
+    assert reply.headers["content-disposition"] == 'attachment; filename="agent-library.zip"'
+    files = unzip(reply.content)
+    expected = {"agent-library/READ-ME-FIRST.md"} | {f"agent-library/{s}/{n}" for s in SLUGS for n in ("SKILL.md", "README.md")}
+    assert set(files) == expected
+    assert files["agent-library/READ-ME-FIRST.md"] == (LIBRARY / "READ-ME-FIRST.md").read_bytes()
+    assert files["agent-library/bill-buster/SKILL.md"] == (LIBRARY / "bill-buster" / "SKILL.md").read_bytes()
+
+
+def test_downloads_never_include_hidden_or_extra_files(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    (tmp_path / "library" / "bill-buster" / ".DS_Store").write_bytes(b"\0\0\0\1Bud1")
+    (tmp_path / "library" / "bill-buster" / "notes.txt").write_text("my notes")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    assert set(unzip(client.get("/agents/bill-buster/download").content)) == {"bill-buster/SKILL.md", "bill-buster/README.md"}
+    every = set(unzip(client.get("/agents/download-all").content))
+    assert not any(".DS_Store" in name or "notes.txt" in name or "robots" in name for name in every)
+
+
+def test_an_edited_agent_downloads_at_once(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    skill = tmp_path / "library" / "bill-buster" / "SKILL.md"
+    skill.write_text(skill.read_text(encoding="utf-8") + "\nOne more thing.\n", encoding="utf-8")
+    files = unzip(client.get("/agents/bill-buster/download").content)
+    assert files["bill-buster/SKILL.md"].endswith(b"One more thing.\n")
+    assert client.get("/agents/bill-buster/SKILL.md").text.endswith("One more thing.\n")
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_the_instructions_read_as_plain_text(slug):
+    reply = client.get(f"/agents/{slug}/SKILL.md")
+    assert reply.status_code == 200
+    assert reply.headers["content-type"] == "text/plain; charset=utf-8"
+    assert reply.headers["cache-control"] == "no-cache"
+    assert reply.content == (LIBRARY / slug / "SKILL.md").read_bytes()
+
+
+@pytest.mark.parametrize("path", [
+    "/agents/no-such-agent/download", "/agents/Bill-Buster/download", "/agents/%2e%2e/download",
+    "/agents/no-such-agent/SKILL.md", "/agents/bill-buster/README.md", "/agents/bill-buster/skill.md",
+    "/agents/%2e%2e/SKILL.md", "/agents/bill-buster/download/extra",
+])
+def test_unknown_downloads_get_the_friendly_404_page(path):
+    reply = client.get(path)
+    assert reply.status_code == 404 and "<h1>Page not found</h1>" in reply.text
+
+
+def test_fixed_addresses_are_never_taken_for_agents():
+    assert client.get("/agents/download-all").headers["content-type"] == "application/zip"
+    assert client.get("/agents/robots.css").headers["content-type"].startswith("text/css")
+    assert client.get("/agents/library.css").headers["content-type"].startswith("text/css")
+    assert client.get("/agents/library.js").headers["content-type"].startswith("text/javascript")
+
+
+def test_no_zip_files_are_kept_in_the_project():
+    """The zips are made on request, so none are saved in the project."""
+    assert not [p for folder in ("scout", "docs", "tests", "book") for p in (ROOT / folder).rglob("*.zip")]
+    assert not list(ROOT.glob("*.zip"))
