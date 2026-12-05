@@ -1,0 +1,28 @@
+<svg class="robot robot--packing-pro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="80" y="110" width="34" height="24" rx="9" fill="#141414"/>
+  <rect x="126" y="110" width="34" height="24" rx="9" fill="#141414"/>
+  <path d="M114 118 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M88 116 l10 0" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M134 116 l10 0" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <g class="a-bounce">
+    <rect x="194" y="142" width="24" height="12" rx="4" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <rect x="176" y="152" width="60" height="70" rx="9" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="194" cy="176" r="8" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <rect x="206" y="192" width="20" height="12" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <circle cx="188" cy="228" r="5" fill="#141414"/><circle cx="224" cy="228" r="5" fill="#141414"/>
+  </g>
+  <g class="a-float" style="animation-delay:-0.8s">
+    <rect x="12" y="140" width="38" height="50" rx="5" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="31" cy="162" r="8" fill="none" stroke="#f4b942" stroke-width="3"/>
+    <path d="M22 180 h18" stroke="#f4b942" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</g></svg>

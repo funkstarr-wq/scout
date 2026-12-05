@@ -1,0 +1,27 @@
+<svg class="robot robot--meal-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g>
+    <rect x="6" y="114" width="52" height="54" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="18" cy="140" r="2.6" fill="#141414"/><circle cx="30" cy="140" r="2.6" fill="#141414"/><circle cx="42" cy="140" r="2.6" fill="#141414"/><circle cx="18" cy="152" r="2.6" fill="#141414"/><circle cx="30" cy="152" r="2.6" fill="#141414"/><circle cx="42" cy="152" r="2.6" fill="#141414"/>
+    <g class="a-flip" style="--o:50% 0%"><rect x="6" y="114" width="52" height="16" rx="5" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></g>
+    <path d="M18 108 v12 M46 108 v12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  </g>
+  <g>
+    <path d="M100 196 a20 20 0 0 1 40 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <g class="a-wiggle" style="--o:50% 100%">
+      <path d="M104 198 l8 -26 l8 26 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M112 172 l-5 -9 M112 172 l5 -9" stroke="#5fae7a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="132" cy="190" r="10" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M86 196 h68 l-8 34 h-52 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M96 210 h48 M100 220 h40" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</g></svg>

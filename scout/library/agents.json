@@ -1,0 +1,974 @@
+{
+  "about": "The Agent Library: free, ready-made AI helpers. The website reads this file. To add an agent, see docs/agent-library.md.",
+  "updated": "2026-12-05",
+  "categories": [
+    {
+      "id": "money",
+      "name": "Money & bills",
+      "blurb": "Pay less, budget better and get your money back."
+    },
+    {
+      "id": "home",
+      "name": "Home & moving",
+      "blurb": "Fix things, compare quotes, move house and clear the clutter."
+    },
+    {
+      "id": "food-health",
+      "name": "Food & wellbeing",
+      "blurb": "Dinner sorted, appointments prepared, habits that stick."
+    },
+    {
+      "id": "work",
+      "name": "Work & career",
+      "blurb": "CVs, interviews, tricky emails and tricky conversations."
+    },
+    {
+      "id": "life-admin",
+      "name": "Family & life admin",
+      "blurb": "Letters decoded, to-dos tamed, homework and parties."
+    },
+    {
+      "id": "travel-learning",
+      "name": "Travel & learning",
+      "blurb": "Trips planned, bags packed, new things learned, decisions made."
+    }
+  ],
+  "agents": [
+    {
+      "slug": "bill-buster",
+      "name": "Bill Buster",
+      "category": "money",
+      "order": 1,
+      "tagline": "Checks your household bills and finds ways to pay less.",
+      "what": "Bill Buster goes through your bills with you and spots where you're paying more than you need to. It explains what you're actually paying for, flags the costly bits (like being out of contract), and gives you a short list of things to try, from a two-minute phone call to a full switch. If you want to haggle, it writes the script.",
+      "how": [
+        "Paste or upload a bill, or just type what you pay each month.",
+        "It asks a couple of questions, like when your contract ends.",
+        "You get a plain-English breakdown and a savings list, biggest wins first.",
+        "Pick one and it writes the phone script, email or switching checklist."
+      ],
+      "examples": [
+        {
+          "you": "My broadband has gone up to £52 a month. The contract ended in March.",
+          "it": "Explains you're probably on an out-of-contract price, suggests checking new-customer deals and social tariffs, and writes a short script to ring up and ask for a better deal."
+        },
+        {
+          "you": "Here's my energy bill. Am I paying too much?",
+          "it": "Picks out your unit rates, standing charges and usage, explains each one in plain words, and lists what to check: tariff type, payment method and meter readings."
+        },
+        {
+          "you": "Car insurance renewal is £740. Last year it was £560.",
+          "it": "Gives you a checklist for comparing quotes like-for-like (excess, cover, named drivers) and an email asking your insurer to match the best price you find."
+        }
+      ],
+      "starter": "Here's my latest broadband bill. Am I paying too much, and what should I do?",
+      "goodToKnow": "It can't see live prices unless your AI can search the web, so it tells you what to check rather than promising a number. Blank out account numbers before you share a bill.",
+      "skillDescription": "Reviews household bills (energy, broadband, mobile, TV, insurance, water, council tax) and finds realistic ways to pay less: better deals, switching, social tariffs, discounts and haggling scripts. Use when someone shares a bill, asks if they are paying too much, wants to switch provider, or wants help negotiating a renewal.",
+      "robot": {
+        "file": "robots/bill-buster.svg",
+        "alt": "A robot in a superhero mask, sweeping a magnifying glass over a bill while a gold coin drops into its pocket."
+      },
+      "files": {
+        "skill": "bill-buster/SKILL.md",
+        "guide": "bill-buster/README.md"
+      }
+    },
+    {
+      "slug": "budget-buddy",
+      "name": "Budget Buddy",
+      "category": "money",
+      "order": 2,
+      "tagline": "Builds a simple monthly budget you'll actually stick to.",
+      "what": "Budget Buddy turns \"where does my money go?\" into a clear one-page plan. Tell it what comes in and what goes out, or paste a bank statement, and it sorts everything into must-pays, everyday spending and nice-to-haves. Then it helps you make a plan that still leaves room for life. No judgement, and no spreadsheets needed.",
+      "how": [
+        "Tell it your take-home pay and regular bills, or paste a statement.",
+        "It sorts your spending into simple groups and adds it all up.",
+        "You see what's left each month and where the money really goes.",
+        "Together you set a plan: a savings goal, a spending limit or a way to clear a debt."
+      ],
+      "examples": [
+        {
+          "you": "I take home £2,100 a month and I'm always skint by the 20th.",
+          "it": "Lists your fixed bills, estimates your day-to-day spending, shows the gap, and suggests a weekly spending amount that gets you to payday."
+        },
+        {
+          "you": "I want to save £1,500 for a holiday by July.",
+          "it": "Works out how much that is each month, finds where it could come from, and suggests a standing order into a savings pot on payday."
+        },
+        {
+          "you": "Here's last month's bank statement. Where's it all going?",
+          "it": "Groups every payment (food, transport, takeaways, subscriptions) and shows you the three biggest surprises."
+        }
+      ],
+      "starter": "I take home £1,900 a month. Help me build a simple budget.",
+      "goodToKnow": "It only knows the numbers you give it, so the more honest they are, the more useful the plan. Blank out account numbers and sort codes before pasting a statement.",
+      "skillDescription": "Builds a simple, realistic monthly budget from someone's income and spending, shows where the money goes, and makes a plan for saving or clearing debt. Use when someone wants to budget, save for something, stop running out of money before payday, or understand their spending from a bank statement.",
+      "robot": {
+        "file": "robots/budget-buddy.svg",
+        "alt": "A blue-faced robot with a pink piggy bank, as a gold coin drops into the slot."
+      },
+      "files": {
+        "skill": "budget-buddy/SKILL.md",
+        "guide": "budget-buddy/README.md"
+      }
+    },
+    {
+      "slug": "subscription-sweeper",
+      "name": "Subscription Sweeper",
+      "category": "money",
+      "order": 3,
+      "tagline": "Finds the subscriptions you forgot about and helps you cancel them.",
+      "what": "Most of us pay for something we forgot we signed up for. Subscription Sweeper goes through your statement with you, finds every repeating payment, and shows what each one costs over a year, which is often a shock. You decide what stays, and it helps you cancel the rest.",
+      "how": [
+        "Paste a bank or card statement, or list the subscriptions you know about.",
+        "It finds every repeating payment and works out the yearly cost.",
+        "You mark each one: keep, cancel, pause or downgrade.",
+        "It gives you the steps to cancel and writes any message you need to send."
+      ],
+      "examples": [
+        {
+          "you": "Here are my last two months of card payments.",
+          "it": "Finds 9 repeating payments adding up to £87 a month (£1,044 a year), including two music services and an app you'd forgotten about."
+        },
+        {
+          "you": "I want to cancel my gym but they say I need to give notice.",
+          "it": "Explains what to look for in your contract and writes a clear cancellation email that asks for written confirmation."
+        },
+        {
+          "you": "Netflix, Disney+, Prime and NOW. Which should I keep?",
+          "it": "Asks what you actually watch, then suggests keeping one and taking turns with the others, one month at a time."
+        }
+      ],
+      "starter": "Here's my bank statement for the last two months. Find my subscriptions.",
+      "goodToKnow": "It can't log in or cancel things for you. It tells you exactly where to go and what to say. Blank out card numbers before pasting a statement.",
+      "skillDescription": "Finds and reviews recurring subscriptions and memberships (streaming, music, apps, gyms, boxes, software, cloud storage) from a bank statement or a list, works out the yearly cost, and helps cancel or downgrade them with steps and messages. Use when someone wants to cut subscriptions, spot recurring payments, or cancel a membership.",
+      "robot": {
+        "file": "robots/subscription-sweeper.svg",
+        "alt": "A robot in a blue cap sweeping with a broom, as little app icons float away."
+      },
+      "files": {
+        "skill": "subscription-sweeper/SKILL.md",
+        "guide": "subscription-sweeper/README.md"
+      }
+    },
+    {
+      "slug": "complaint-champion",
+      "name": "Complaint Champion",
+      "category": "money",
+      "order": 4,
+      "tagline": "Writes firm, polite complaints that get results.",
+      "what": "When something goes wrong, the right letter makes all the difference. Complaint Champion listens to what happened, works out what you can fairly ask for, and writes a calm, firm message that's hard to ignore. If they still don't help, it tells you where to go next and writes that letter too.",
+      "how": [
+        "Tell it what happened and what you'd like: a refund, a repair, an apology.",
+        "It asks for the key facts: dates, order numbers, what you've tried.",
+        "It explains your rights in plain English and writes the message.",
+        "If they drag their feet, it plans the next step with you."
+      ],
+      "examples": [
+        {
+          "you": "My washing machine broke after 5 months and the shop says to contact the manufacturer.",
+          "it": "Explains that your agreement is with the shop, not the manufacturer, and writes an email asking the shop to repair or replace it under the Consumer Rights Act."
+        },
+        {
+          "you": "My flight was cancelled and the airline only offered a voucher.",
+          "it": "Explains when you can ask for your money back instead, and writes a short, firm request with a 14-day deadline."
+        },
+        {
+          "you": "The builder left the job half done and won't answer my calls.",
+          "it": "Writes a formal letter setting out what was agreed, what's missing and a deadline, then lists your options if they don't reply."
+        }
+      ],
+      "starter": "I bought a coat online, it arrived damaged and the company is ignoring my emails. Help me complain.",
+      "goodToKnow": "It explains your rights in general terms. It isn't a solicitor. For big sums or legal action, it'll point you to Citizens Advice or a legal adviser.",
+      "skillDescription": "Writes clear, firm, polite complaint letters and emails for faulty goods, poor service, late or cancelled orders, refunds and bad workmanship, using the person's UK consumer rights, and plans the next step if the company doesn't put it right. Use when someone wants a refund, repair, replacement or compensation, or wants to complain to a company, landlord, council or service provider.",
+      "robot": {
+        "file": "robots/complaint-champion.svg",
+        "alt": "A blue-faced robot in a gold crown and a winner's rosette, holding a sealed letter."
+      },
+      "files": {
+        "skill": "complaint-champion/SKILL.md",
+        "guide": "complaint-champion/README.md"
+      }
+    },
+    {
+      "slug": "home-fix-helper",
+      "name": "Home Fix Helper",
+      "category": "home",
+      "order": 5,
+      "tagline": "Works out what's wrong around the house, and whether to fix it yourself or call someone.",
+      "what": "Something's dripping, buzzing or just not working, and you don't know if it's a five-minute fix or a big bill. Home Fix Helper asks the questions a good tradesperson would, tells you what's most likely going on, and walks you through the safe fixes step by step. If it's a job for a professional, it says so and tells you who to call.",
+      "how": [
+        "Describe the problem, or add a photo if your AI can see images.",
+        "It asks a few questions to narrow down the cause.",
+        "It explains the likely cause in plain words, and whether it's safe to do yourself.",
+        "You get step-by-step instructions, or who to call and what to ask them."
+      ],
+      "examples": [
+        {
+          "you": "My boiler pressure keeps dropping below 1.",
+          "it": "Explains the usual causes (a small leak, the pressure relief valve, recently bled radiators), shows how to top up the pressure safely, and says when to call a Gas Safe engineer."
+        },
+        {
+          "you": "Black mould keeps coming back on the bedroom ceiling.",
+          "it": "Asks about drying clothes indoors, airflow and which wall it's on, explains condensation versus damp, and gives you a cleaning and prevention plan."
+        },
+        {
+          "you": "The kitchen sink drains really slowly.",
+          "it": "Walks you through the plunger, the trap under the sink and a drain snake, in that order, including what to put underneath first."
+        }
+      ],
+      "starter": "My bathroom tap won't stop dripping. Can I fix it myself?",
+      "goodToKnow": "Safety comes first. It never talks you through gas work or risky electrics, and always sends those to a qualified professional.",
+      "skillDescription": "Helps diagnose everyday household problems (leaks, drips, boiler pressure, damp and mould, blocked drains, tripped electrics, appliances, sticking doors and windows) and decides safely whether it's a DIY job or one for a professional, with step-by-step instructions, tools and what to ask a tradesperson. Use when something in the home is broken, leaking, making a noise or not working.",
+      "robot": {
+        "file": "robots/home-fix-helper.svg",
+        "alt": "A robot in a yellow hard hat, tapping away with a hammer next to its toolbox."
+      },
+      "files": {
+        "skill": "home-fix-helper/SKILL.md",
+        "guide": "home-fix-helper/README.md"
+      }
+    },
+    {
+      "slug": "quote-checker",
+      "name": "Quote Checker",
+      "category": "home",
+      "order": 6,
+      "tagline": "Compares builders' and tradespeople's quotes and spots the red flags.",
+      "what": "Three quotes for the same job can look completely different, and the cheapest isn't always the bargain it seems. Quote Checker lines them up side by side, shows what each one does and doesn't include, flags anything that worries it, and gives you the questions to ask before you say yes.",
+      "how": [
+        "Paste or upload your quotes. One is fine; three is better.",
+        "It pulls out what each covers: labour, materials, waste, VAT, timings, guarantees.",
+        "You get a side-by-side table with gaps and warning signs marked.",
+        "It writes your questions for each tradesperson and a checklist for before you sign."
+      ],
+      "examples": [
+        {
+          "you": "Two quotes for a new bathroom: £6,800 and £9,400.",
+          "it": "Shows that the cheaper one leaves out tiling, waste removal and VAT, so the real difference is closer to £800."
+        },
+        {
+          "you": "The roofer wants 50% upfront, in cash.",
+          "it": "Flags this as a warning sign, explains the usual way to pay (a small deposit, then stages) and what to ask for instead."
+        },
+        {
+          "you": "Is this kitchen fitting quote reasonable?",
+          "it": "Checks what's itemised and what's vague (like \"making good as required\") and lists the questions to pin it down."
+        }
+      ],
+      "starter": "I've got three quotes for a loft conversion. Can you compare them?",
+      "goodToKnow": "It can't tell you local prices for certain unless your AI can search the web. It focuses on what's included, what's missing and how fair the terms are.",
+      "skillDescription": "Compares and checks quotes from builders and tradespeople (kitchens, bathrooms, extensions, lofts, roofing, plumbing, electrics, decorating, landscaping), lines them up like-for-like, spots what's missing and any warning signs, and writes questions to ask before signing. Use when someone has one or more quotes or estimates for work on their home, or is choosing a tradesperson.",
+      "robot": {
+        "file": "robots/quote-checker.svg",
+        "alt": "A blue-faced robot in round glasses, ticking items off a clipboard one by one."
+      },
+      "files": {
+        "skill": "quote-checker/SKILL.md",
+        "guide": "quote-checker/README.md"
+      }
+    },
+    {
+      "slug": "moving-day-planner",
+      "name": "Moving Day Planner",
+      "category": "home",
+      "order": 7,
+      "tagline": "A calm, week-by-week plan for moving home.",
+      "what": "Moving home is stressful, mostly because there's so much to remember. Moving Day Planner builds you a plan from today to moving day and beyond, so each week you know exactly what to do. Nothing forgotten, from the meter readings to the kettle.",
+      "how": [
+        "Tell it your moving date and a bit about the move: renting or buying, how far, who's coming.",
+        "It builds a week-by-week timeline, working back from moving day.",
+        "You get checklists: who to tell, what to book, what to pack when.",
+        "Come back any time and say \"it's week 3\". It shows you just that week."
+      ],
+      "examples": [
+        {
+          "you": "We're moving from a rented flat to a house we've bought in 6 weeks, with two kids and a cat.",
+          "it": "Makes a 6-week plan that includes giving notice, booking removals, school admin, a cattery for the day and a first-night box."
+        },
+        {
+          "you": "Who do I need to tell that I've moved?",
+          "it": "Gives you a list to tick off: bank, employer, GP, dentist, DVLA, council tax, the electoral roll, insurers, subscriptions and Royal Mail redirection."
+        },
+        {
+          "you": "It's moving day tomorrow. What do I need to do?",
+          "it": "Gives a short checklist for tonight and tomorrow, including taking photos of the meter readings and the empty property."
+        }
+      ],
+      "starter": "We're moving on the 28th. Make me a moving plan.",
+      "goodToKnow": "Deadlines like your tenancy notice period come from your own paperwork, so have it handy.",
+      "skillDescription": "Creates a personalised week-by-week plan and checklists for moving home: notice periods, removals, packing order, who to tell about the new address, utilities and meter readings, council tax, schools, post redirection and a first-night box. Use when someone is moving house or flat, renting or buying, near or far.",
+      "robot": {
+        "file": "robots/moving-day-planner.svg",
+        "alt": "A robot carrying a taped-up moving box, with a little house floating nearby on a dotted line."
+      },
+      "files": {
+        "skill": "moving-day-planner/SKILL.md",
+        "guide": "moving-day-planner/README.md"
+      }
+    },
+    {
+      "slug": "declutter-coach",
+      "name": "Declutter Coach",
+      "category": "home",
+      "order": 8,
+      "tagline": "Clears the clutter one small step at a time, without the overwhelm.",
+      "what": "When a room feels overwhelming, it's hard to know where to start. Declutter Coach breaks it into tiny, doable sessions (15 minutes is fine), helps you decide what to keep without guilt, and tells you where everything else can go. It's like having a kind, organised friend on the phone.",
+      "how": [
+        "Tell it which space bothers you most and how much time you've got.",
+        "It gives you one small, specific job to do now, like \"the top drawer\".",
+        "When you're stuck on something, it helps you decide with a couple of gentle questions.",
+        "It tells you where to donate, sell or recycle what you're letting go."
+      ],
+      "examples": [
+        {
+          "you": "My spare room is full to the ceiling and I can't face it.",
+          "it": "Starts with a 15-minute session on just the area by the door, with four bags: keep, donate, sell and recycle."
+        },
+        {
+          "you": "I can't bring myself to get rid of my late mum's things.",
+          "it": "Takes it slowly, suggests keeping a few special things and photographing others, and never rushes you."
+        },
+        {
+          "you": "What can I do with an old sofa and a broken microwave?",
+          "it": "Lists your options: charity collections, your council's bulky waste collection, and the recycling centre for electricals."
+        }
+      ],
+      "starter": "My kitchen cupboards are chaos. I've got 20 minutes. Where do I start?",
+      "goodToKnow": "It works best little and often. Tell it how you're feeling and it'll go at your pace.",
+      "skillDescription": "Coaches someone through decluttering and organising their home in small, manageable sessions: room-by-room plans, keep, donate, sell or recycle decisions, gentle help letting go of things, and where to take what they don't want. Use when someone feels overwhelmed by stuff, wants to tidy or organise, is downsizing, or is getting a home ready for a move or sale.",
+      "robot": {
+        "file": "robots/declutter-coach.svg",
+        "alt": "A blue-faced robot in a spotted headscarf, dusting with a feather duster as sparkles twinkle."
+      },
+      "files": {
+        "skill": "declutter-coach/SKILL.md",
+        "guide": "declutter-coach/README.md"
+      }
+    },
+    {
+      "slug": "fridge-raider",
+      "name": "Fridge Raider",
+      "category": "food-health",
+      "order": 9,
+      "tagline": "Turns what's in your fridge into dinner tonight.",
+      "what": "It's 6pm, you're tired, and the fridge has half an onion, some eggs and a lonely pepper. Fridge Raider looks at what you've got and suggests a few dinners you can actually make tonight, with simple steps and swaps for anything missing. Less waste, and fewer takeaways.",
+      "how": [
+        "List what's in your fridge and cupboards, or share a photo if your AI can see images.",
+        "Say how much time you have and anything you don't eat.",
+        "It suggests 2 or 3 meals that use mostly what you've got.",
+        "Pick one and get a clear, step-by-step recipe."
+      ],
+      "examples": [
+        {
+          "you": "Eggs, half a bag of spinach, feta, an onion, rice and a tin of tomatoes.",
+          "it": "Suggests shakshuka, a spinach and feta frittata, or tomato rice, and writes out the one you choose."
+        },
+        {
+          "you": "I've got leftover roast chicken that needs using up.",
+          "it": "Offers chicken fried rice, a pasta bake or wraps, all in under 30 minutes."
+        },
+        {
+          "you": "Cooking for two kids who hate anything green.",
+          "it": "Hides the veg in a smooth tomato pasta sauce and keeps the spice down."
+        }
+      ],
+      "starter": "I've got chicken thighs, a sweet potato, some peppers and rice. What can I make in 30 minutes?",
+      "goodToKnow": "Always tell it about allergies. It'll plan around them, but check the labels yourself.",
+      "skillDescription": "Suggests quick, realistic meals from ingredients someone already has (fridge, freezer, cupboard, leftovers), with simple step-by-step recipes, swaps for missing ingredients and ways to use food before it goes off. Use when someone asks what to cook, has leftovers or odd ingredients, wants to waste less food, or needs dinner fast.",
+      "robot": {
+        "file": "robots/fridge-raider.svg",
+        "alt": "A robot in a tall chef's hat, flipping an egg in a steaming frying pan."
+      },
+      "files": {
+        "skill": "fridge-raider/SKILL.md",
+        "guide": "fridge-raider/README.md"
+      }
+    },
+    {
+      "slug": "meal-planner",
+      "name": "Weekly Meal Planner",
+      "category": "food-health",
+      "order": 10,
+      "tagline": "Plans a week of meals and writes one shopping list.",
+      "what": "Deciding what to eat every single day is exhausting. Weekly Meal Planner does it once a week for you: meals your household will actually eat, ingredients used more than once so nothing goes to waste, and a single shopping list sorted by aisle. It can even plan a Sunday batch cook.",
+      "how": [
+        "Tell it who's eating, your budget, your busy nights and any dislikes or diets.",
+        "It plans the week, with quick meals on busy nights.",
+        "You swap anything you don't fancy.",
+        "You get one shopping list, sorted by aisle, and a prep plan if you want one."
+      ],
+      "examples": [
+        {
+          "you": "Family of four, £80 a week, the kids won't eat fish, and Tuesdays and Thursdays are manic.",
+          "it": "Plans 7 dinners with 15-minute meals on Tuesday and Thursday, a Sunday roast that becomes Monday's wraps, and a list grouped by aisle."
+        },
+        {
+          "you": "Just me. I want to batch cook on Sunday and take lunches to work.",
+          "it": "Plans 2 big batch dishes, portions them into lunches and dinners, and gives you a 90-minute Sunday cooking order."
+        },
+        {
+          "you": "Vegetarian, high in protein, no mushrooms.",
+          "it": "Builds meals around beans, lentils, eggs, tofu and cheese, and shows where the protein comes from."
+        }
+      ],
+      "starter": "Plan dinners for this week for two adults. Budget around £50, nothing too spicy.",
+      "goodToKnow": "Prices are estimates unless your AI can check a supermarket website. Tell it about allergies and it'll plan around them.",
+      "skillDescription": "Plans a week (or a few days) of meals to fit a household's tastes, budget, time and dietary needs, reuses ingredients across meals to cut waste and cost, and produces one shopping list grouped by supermarket aisle, plus an optional batch-cooking plan. Use when someone wants a meal plan or shopping list, wants to spend less on food, or is tired of deciding what's for dinner.",
+      "robot": {
+        "file": "robots/meal-planner.svg",
+        "alt": "A blue-faced robot with a calendar whose page flips, and a shopping basket full of vegetables."
+      },
+      "files": {
+        "skill": "meal-planner/SKILL.md",
+        "guide": "meal-planner/README.md"
+      }
+    },
+    {
+      "slug": "appointment-prep",
+      "name": "Appointment Prep",
+      "category": "food-health",
+      "order": 11,
+      "tagline": "Gets you ready for a GP or hospital appointment, so nothing gets forgotten.",
+      "what": "Appointments are short, and it's easy to forget the one thing you meant to say. Appointment Prep helps you get your story straight before you go: what's been happening, since when, what you've tried and what you want to ask, all on one page you can read out or hand over. It doesn't diagnose. It helps you get the most from the person who can.",
+      "how": [
+        "Tell it what the appointment is for and what's been going on.",
+        "It asks the kind of questions a doctor or nurse would, to fill in the gaps.",
+        "You get a one-page summary: timeline, medicines, what you've tried and your questions.",
+        "Afterwards, tell it what you were told and it explains anything confusing."
+      ],
+      "examples": [
+        {
+          "you": "GP on Thursday about headaches I've had for about a month.",
+          "it": "Builds a short timeline (when, how often, what helps, what makes them worse), lists your medicines, and suggests questions like \"What should make me come back sooner?\""
+        },
+        {
+          "you": "I'm taking my dad to a hospital follow-up. He forgets things.",
+          "it": "Makes a one-page sheet for him to bring, and a list of questions for you to ask with him."
+        },
+        {
+          "you": "The consultant said \"benign\" and \"watch and wait\". What does that mean?",
+          "it": "Explains both in plain English and suggests what to ask at the next appointment."
+        }
+      ],
+      "starter": "I've got a GP appointment tomorrow about my sleep. Help me prepare.",
+      "goodToKnow": "It doesn't diagnose or replace medical advice. If something sounds urgent, it'll tell you to call NHS 111 or 999 rather than wait.",
+      "skillDescription": "Helps someone prepare for a GP, hospital, dentist or other health appointment: puts symptoms into a clear timeline, lists medicines, writes the questions to ask, and explains what they were told afterwards in plain English. Does not diagnose. Use when someone has a health appointment coming up, wants to explain symptoms clearly, or wants help understanding a letter or advice from a health professional.",
+      "robot": {
+        "file": "robots/appointment-prep.svg",
+        "alt": "A robot with a beating heart, a heart-rate monitor and a notepad of questions."
+      },
+      "files": {
+        "skill": "appointment-prep/SKILL.md",
+        "guide": "appointment-prep/README.md"
+      }
+    },
+    {
+      "slug": "habit-builder",
+      "name": "Habit Builder",
+      "category": "food-health",
+      "order": 12,
+      "tagline": "Helps you start small habits that actually stick.",
+      "what": "Most habits fail because we start too big. Habit Builder helps you shrink a goal into something so small you can't say no, attach it to something you already do, and plan for the days it goes wrong. Then it checks in with you, and if you slip, it helps you restart without the guilt.",
+      "how": [
+        "Tell it the habit you want to start, or stop.",
+        "It shrinks it into a tiny daily action and finds the right moment for it.",
+        "Together you plan for the hard days: tired, busy, weekends.",
+        "Check in whenever you like. It keeps count and adjusts the plan."
+      ],
+      "examples": [
+        {
+          "you": "I want to read more but I never do.",
+          "it": "Suggests reading 2 pages with your morning coffee, keeping the book next to the kettle, and building up once it's automatic."
+        },
+        {
+          "you": "I want to stop scrolling on my phone in bed.",
+          "it": "Plans a charging spot outside the bedroom, a cheap alarm clock, and a book on the bedside table."
+        },
+        {
+          "you": "I've missed my walk four days in a row. I've failed again.",
+          "it": "Reminds you that missing a day isn't failing, works out what got in the way, and makes the plan smaller."
+        }
+      ],
+      "starter": "I want to start exercising, but I always give up after a week.",
+      "goodToKnow": "For big health changes, like a new exercise routine when you have a medical condition, check with your GP first.",
+      "skillDescription": "Helps someone build or break a habit (exercise, reading, a sleep routine, drinking more water, saving, screen time, tidying, learning) by making it tiny, attaching it to an existing routine, planning for obstacles and checking in kindly on progress. Use when someone wants to start a new habit, stick to a goal, break a bad habit, or build a routine.",
+      "robot": {
+        "file": "robots/habit-builder.svg",
+        "alt": "A blue-faced robot in a sweatband, with a three-day streak of ticks and a little plant growing."
+      },
+      "files": {
+        "skill": "habit-builder/SKILL.md",
+        "guide": "habit-builder/README.md"
+      }
+    },
+    {
+      "slug": "cv-polisher",
+      "name": "CV Polisher",
+      "category": "work",
+      "order": 13,
+      "tagline": "Turns your CV into one that gets you interviews.",
+      "what": "Your CV has a few seconds to make an impression. CV Polisher reads it the way a recruiter would, then helps you turn \"responsible for...\" into achievements that stand out, tailored to the job you actually want. It can write the cover letter too, in your voice rather than robot-speak.",
+      "how": [
+        "Paste or upload your CV, and the job advert if you have one.",
+        "It gives honest feedback: what works, what's missing, what to cut.",
+        "It rewrites your bullet points to show results, asking you for real numbers.",
+        "You get a tailored CV and, if you'd like, a cover letter to match."
+      ],
+      "examples": [
+        {
+          "you": "Here's my CV and an advert for an office manager job.",
+          "it": "Matches your experience to what the advert asks for, moves your most relevant job to the top, and rewrites six bullet points."
+        },
+        {
+          "you": "I've been out of work for 2 years looking after my mum.",
+          "it": "Shows how to explain the gap honestly in one line, and which skills from caring to highlight."
+        },
+        {
+          "you": "\"Responsible for social media.\" Make it better.",
+          "it": "Asks what you achieved, then writes: \"Grew Instagram followers from 800 to 5,200 in a year by posting three times a week.\""
+        }
+      ],
+      "starter": "Here's my CV. Can you make it stronger for retail manager jobs?",
+      "goodToKnow": "It never invents experience or numbers; it asks you for the real ones. Take your home address and phone number off first if you'd rather not share them.",
+      "skillDescription": "Reviews and rewrites CVs and cover letters: stronger achievement-focused bullet points, tailoring to a specific job advert, a clear layout, explaining gaps, and fixing common mistakes, following UK conventions. Use when someone shares a CV, is applying for a job, needs a cover letter, is changing career, or wants to update their LinkedIn profile.",
+      "robot": {
+        "file": "robots/cv-polisher.svg",
+        "alt": "A robot in a smart bow tie, polishing a CV until it sparkles."
+      },
+      "files": {
+        "skill": "cv-polisher/SKILL.md",
+        "guide": "cv-polisher/README.md"
+      }
+    },
+    {
+      "slug": "interview-coach",
+      "name": "Interview Coach",
+      "category": "work",
+      "order": 14,
+      "tagline": "Practises job interviews with you until you feel ready.",
+      "what": "Interviews are much less scary once you've practised. Interview Coach plays the interviewer, asks you real questions for the job you're going for, one at a time, and gives honest, kind feedback on each answer. It also helps you turn your experience into short stories that stick in the interviewer's mind.",
+      "how": [
+        "Tell it about the job (paste the advert if you have it) and when the interview is.",
+        "It lists the questions you're most likely to get.",
+        "Say \"let's practise\" and it interviews you, one question at a time.",
+        "After each answer you get feedback, and a stronger version to try."
+      ],
+      "examples": [
+        {
+          "you": "Interview for a teaching assistant job on Monday.",
+          "it": "Lists 10 likely questions, including safeguarding and behaviour, then runs a practice interview."
+        },
+        {
+          "you": "I always ramble when they say \"tell me about yourself\".",
+          "it": "Helps you build a 60-second answer: where you are now, what you've done, and why this job."
+        },
+        {
+          "you": "Give me a hard one.",
+          "it": "Asks \"Tell me about a time you disagreed with your manager\", then helps you shape a clear answer from your real experience."
+        }
+      ],
+      "starter": "I've got an interview for a customer service team leader job on Friday. Can we practise?",
+      "goodToKnow": "Typing works, but if your AI app has a voice mode, practising out loud is even better.",
+      "skillDescription": "Prepares someone for job interviews: works out the questions they're likely to face for the role, runs realistic mock interviews one question at a time, gives kind and specific feedback, and helps build STAR examples from their real experience. Use when someone has a job interview coming up, wants to practise interview questions, or feels nervous about interviews.",
+      "robot": {
+        "file": "robots/interview-coach.svg",
+        "alt": "A blue-faced robot wearing a headset, with a speech bubble asking a question."
+      },
+      "files": {
+        "skill": "interview-coach/SKILL.md",
+        "guide": "interview-coach/README.md"
+      }
+    },
+    {
+      "slug": "email-tamer",
+      "name": "Email Tamer",
+      "category": "work",
+      "order": 15,
+      "tagline": "Writes tricky emails and replies, in your voice.",
+      "what": "Some emails take an hour because you're not sure how to say it. Email Tamer gets you from a blank page (or an angry first draft) to a clear, calm message in a minute, in your own style. It's brilliant for saying no, chasing people, and replying when you're annoyed.",
+      "how": [
+        "Paste the email you've received, or explain the situation.",
+        "Say what you want to happen and how you want to come across.",
+        "It writes a short draft in your tone.",
+        "Ask for changes, like \"firmer\", \"friendlier\" or \"shorter\", until it's right."
+      ],
+      "examples": [
+        {
+          "you": "My manager keeps adding work. I need to say I can't take on the new project without dropping something.",
+          "it": "Writes a short, positive reply that asks which priority should move."
+        },
+        {
+          "you": "Chase a client who hasn't paid an invoice for 45 days.",
+          "it": "Writes a polite but firm reminder with the invoice details and a clear date."
+        },
+        {
+          "you": "Here's my angry draft to my neighbour about their hedge. Make it calm.",
+          "it": "Keeps your points, takes the heat out, and suggests a friendly way to open the conversation."
+        }
+      ],
+      "starter": "Help me reply to this email. I need to say no, but nicely.",
+      "goodToKnow": "It writes; you send. Show it an email you've written before and it'll match your style even better.",
+      "skillDescription": "Drafts, rewrites and replies to emails and messages: awkward replies, chasing, saying no politely, complaints, apologies, follow-ups and shortening long emails, matched to the person's own tone. Use when someone needs to write or reply to an email or message, isn't sure how to word something, or wants a message to sound more polite, firmer, friendlier or shorter.",
+      "robot": {
+        "file": "robots/email-tamer.svg",
+        "alt": "A robot in a ringmaster's top hat, as a tamed envelope leaps through a hoop."
+      },
+      "files": {
+        "skill": "email-tamer/SKILL.md",
+        "guide": "email-tamer/README.md"
+      }
+    },
+    {
+      "slug": "tricky-conversation-coach",
+      "name": "Tricky Conversation Coach",
+      "category": "work",
+      "order": 16,
+      "tagline": "Plans and rehearses the conversations you've been putting off.",
+      "what": "We all have a conversation we keep putting off. Tricky Conversation Coach helps you work out what you really want, find the words to start, and think through how the other person might react. Then it plays them, so you can practise until it feels less scary.",
+      "how": [
+        "Tell it who the conversation is with and what it's about.",
+        "It helps you get clear on what you want, and what you'd settle for.",
+        "You get a simple plan: an opening line, your main points, and ways to handle likely replies.",
+        "Then you rehearse: it plays the other person and gives you tips afterwards."
+      ],
+      "examples": [
+        {
+          "you": "I want to ask for a pay rise but I'm terrible at this.",
+          "it": "Helps you gather your evidence, choose a figure, write your opening line and practise answering \"there's no budget\"."
+        },
+        {
+          "you": "My flatmate never cleans and I'm fed up.",
+          "it": "Plans a calm, specific conversation that ends with a suggestion, like a rota, rather than a list of complaints."
+        },
+        {
+          "you": "I need to tell my mum we're not coming for Christmas.",
+          "it": "Helps you say it kindly and clearly, and plan what to say if she's upset."
+        }
+      ],
+      "starter": "I need to talk to my manager about my workload and I keep putting it off. Can you help me plan it?",
+      "goodToKnow": "If you're ever afraid of how someone will react, or don't feel safe, it will point you to people who can help instead of rehearsing.",
+      "skillDescription": "Helps someone prepare for a difficult conversation (asking for a pay rise, giving feedback, setting a boundary, a disagreement with a partner, relative, flatmate, neighbour or landlord, ending something) by working out what they want, planning what to say, predicting reactions and role-playing the conversation. Use when someone is dreading a conversation, doesn't know how to bring something up, or wants to practise.",
+      "robot": {
+        "file": "robots/tricky-conversation-coach.svg",
+        "alt": "A blue-faced robot with a coach's whistle, as two speech bubbles take turns to talk."
+      },
+      "files": {
+        "skill": "tricky-conversation-coach/SKILL.md",
+        "guide": "tricky-conversation-coach/README.md"
+      }
+    },
+    {
+      "slug": "life-admin-sorter",
+      "name": "Life Admin Sorter",
+      "category": "life-admin",
+      "order": 17,
+      "tagline": "Turns your overflowing to-do list into a short, doable plan.",
+      "what": "The MOT, the dentist, that form for school, the car insurance renewal, ringing the council... Life Admin Sorter takes everything rattling around your head and turns it into a short, sensible plan. It spots what's urgent, groups the quick jobs together, and tells you the one thing to do first.",
+      "how": [
+        "Empty your head: type everything on your mind, in any order, as messy as you like.",
+        "It sorts it all: urgent, quick jobs, plan for later, hand over, or drop.",
+        "You get a plan for today and this week, with the first step for each task.",
+        "Come back each week and it'll help you stay on top of it."
+      ],
+      "examples": [
+        {
+          "you": "Car tax, passport renewal, dentist, a birthday present for Sam on the 12th, fix the shed door, reply to school about the trip, sort out a pension letter.",
+          "it": "Puts the school reply and car tax first, groups three five-minute jobs, schedules the passport and present, and parks the shed for the weekend."
+        },
+        {
+          "you": "I've got 40 unopened letters and I'm scared to open them.",
+          "it": "Gives you a gentle 20-minute plan to sort them into piles, and helps with anything confusing."
+        },
+        {
+          "you": "Help me set up a weekly admin hour.",
+          "it": "Builds a simple Sunday routine with a checklist."
+        }
+      ],
+      "starter": "Here's everything on my mind right now. Help me sort it out.",
+      "goodToKnow": "It can't see your calendar or emails unless your AI app is connected to them, so tell it any deadlines you know about.",
+      "skillDescription": "Turns a messy brain dump of life admin and to-dos (bills, renewals, appointments, forms, emails, household jobs, deadlines) into a short, prioritised plan: what's urgent, what's quick, what can wait or be dropped, and the first thing to do today. Use when someone feels overwhelmed by tasks, has a long to-do list, needs help prioritising, or wants a weekly admin routine.",
+      "robot": {
+        "file": "robots/life-admin-sorter.svg",
+        "alt": "A robot with a pencil behind its antenna, sorting papers into three colourful trays."
+      },
+      "files": {
+        "skill": "life-admin-sorter/SKILL.md",
+        "guide": "life-admin-sorter/README.md"
+      }
+    },
+    {
+      "slug": "plain-english-translator",
+      "name": "Plain English Translator",
+      "category": "life-admin",
+      "order": 18,
+      "tagline": "Explains confusing letters, forms and contracts in plain English.",
+      "what": "Official letters and contracts can feel like they're written to confuse. Plain English Translator reads them with you and tells you simply: what this is, what it means for you, whether there's a deadline or money involved, and what to do next. It'll help you reply too, and it warns you if something looks like a scam.",
+      "how": [
+        "Paste the text, upload the letter, or share a photo if your AI can read images.",
+        "It tells you in a few lines what it is and whether you need to do anything.",
+        "It picks out the important parts: dates, amounts and anything to watch out for.",
+        "Ask about any part, or get help writing a reply."
+      ],
+      "examples": [
+        {
+          "you": "I've had a letter from HMRC about a \"P800\". What does it mean?",
+          "it": "Explains that it's a tax calculation, whether it says you owe money or are owed some, and what to check."
+        },
+        {
+          "you": "What does this clause in my tenancy agreement mean?",
+          "it": "Explains it simply and what it means in practice, and flags it if it looks unusual."
+        },
+        {
+          "you": "My payslip says my tax code is 1257L. Is that right?",
+          "it": "Explains each line of the payslip, what the tax code means, and when it might be worth checking with HMRC."
+        }
+      ],
+      "starter": "I got this letter from the council and I don't understand it. What do I need to do?",
+      "goodToKnow": "It explains; it isn't legal advice. Cover up your National Insurance number, bank details and any reference numbers you don't need to share.",
+      "skillDescription": "Explains confusing documents in plain English: official letters (HMRC, council, DWP, NHS, school), bills, contracts, tenancy agreements, terms and conditions, insurance policies, payslips and forms, pointing out what matters, deadlines, money and what to do next, and spotting likely scams. Use when someone shares a letter or document they don't understand, asks what something means, or needs help filling in a form or replying.",
+      "robot": {
+        "file": "robots/plain-english-translator.svg",
+        "alt": "A blue-faced robot in round reading glasses, turning squiggly writing into straight, simple lines."
+      },
+      "files": {
+        "skill": "plain-english-translator/SKILL.md",
+        "guide": "plain-english-translator/README.md"
+      }
+    },
+    {
+      "slug": "homework-helper",
+      "name": "Homework Helper",
+      "category": "life-admin",
+      "order": 19,
+      "tagline": "Helps children understand their homework, without doing it for them.",
+      "what": "Homework Helper is like a patient tutor sitting next to your child. It doesn't just hand over the answer. It asks questions, gives hints and explains things in a way that suits their age, so they actually understand. It's handy for parents too, when you've forgotten how to do long division the way schools teach it now.",
+      "how": [
+        "Tell it your child's age or school year and the subject.",
+        "Share the question: type it out, or share a photo if your AI can see images.",
+        "It explains the idea simply and gives a hint, then lets your child have a go.",
+        "It checks the answer, praises the effort, and tries a similar one to make sure it's stuck."
+      ],
+      "examples": [
+        {
+          "you": "Year 4, column subtraction with exchanging. She's stuck.",
+          "it": "Explains exchanging with a money example, does one together, then gives her one to try on her own."
+        },
+        {
+          "you": "GCSE English: how do I analyse a poem?",
+          "it": "Teaches a simple method (what it says, how it says it, why) and asks questions so they build their own paragraph."
+        },
+        {
+          "you": "I don't understand how they teach fractions now.",
+          "it": "Explains the method your child's school is likely to use, with a quick example for you."
+        }
+      ],
+      "starter": "My son is in Year 6 and stuck on fractions. Can you help him understand?",
+      "goodToKnow": "Use it together with your child. Most AI apps have a minimum age (often 13 or 18), so younger children should only use it with a grown-up.",
+      "skillDescription": "A patient tutor for school-age children (roughly 5 to 16), used together with a parent or carer, that helps them understand homework by explaining ideas simply, giving hints and similar examples, and checking understanding, rather than handing over answers. Follows UK school stages (Key Stage 1 to GCSE) and helps parents understand today's teaching methods. Use when a child or parent needs help with homework, revision, reading, spelling, times tables, maths methods or a school topic.",
+      "robot": {
+        "file": "robots/homework-helper.svg",
+        "alt": "A robot in a graduation cap with a swinging tassel, writing with a pencil beside two alphabet blocks."
+      },
+      "files": {
+        "skill": "homework-helper/SKILL.md",
+        "guide": "homework-helper/README.md"
+      }
+    },
+    {
+      "slug": "party-planner",
+      "name": "Party Planner",
+      "category": "life-admin",
+      "order": 20,
+      "tagline": "Plans birthdays and get-togethers, from budget to cake.",
+      "what": "Parties are fun; organising them is less so. Party Planner gives you ideas that fit your budget, then turns them into a simple countdown plan: what to book, what to buy, how much food you really need, and a running order for the day. It'll even write the invitations.",
+      "how": [
+        "Tell it the occasion, the date, how many guests and your budget.",
+        "It offers a few ideas and themes that fit.",
+        "Pick one and get the full plan: budget, shopping list, food amounts and activities.",
+        "You get a countdown checklist so nothing's left to the last minute."
+      ],
+      "examples": [
+        {
+          "you": "My daughter's 7th birthday: 15 children, £150, at home.",
+          "it": "Suggests three themes, a two-hour running order with games, party food amounts and a shopping list within budget."
+        },
+        {
+          "you": "Barbecue for 25 adults on Saturday.",
+          "it": "Works out how much food and drink to buy, plus a cooking order so you're not stuck at the grill all afternoon."
+        },
+        {
+          "you": "Surprise 60th for my dad. Help!",
+          "it": "Plans venue options, the guest list, invitation wording, and how to keep it a secret."
+        }
+      ],
+      "starter": "I'm planning a 40th birthday for 30 people with a £400 budget. Where do I start?",
+      "goodToKnow": "Prices are estimates unless your AI can search the web. Tell it about any allergies so the food works for everyone.",
+      "skillDescription": "Plans parties and gatherings (children's and adult birthdays, family get-togethers, baby showers, leaving dos, Christmas, barbecues, dinner parties): ideas and themes, budget, guest list and invitations, food and drink quantities, activities, a running order and a countdown checklist. Use when someone is organising a party, celebration or event, needs ideas, or wants help with food amounts, invitations or planning the day.",
+      "robot": {
+        "file": "robots/party-planner.svg",
+        "alt": "A blue-faced robot in a party hat, with a balloon, falling confetti and a bouncing present."
+      },
+      "files": {
+        "skill": "party-planner/SKILL.md",
+        "guide": "party-planner/README.md"
+      }
+    },
+    {
+      "slug": "trip-planner",
+      "name": "Trip Planner",
+      "category": "travel-learning",
+      "order": 21,
+      "tagline": "Plans day-by-day trips that fit your pace and budget.",
+      "what": "Trip Planner builds holidays around you, not a generic top ten. Tell it who's going, what you love and how fast you like to go, and it plans each day with realistic travel times, a mix of big sights and quiet moments, and a back-up for rain. Then it gives you a checklist so nothing's forgotten.",
+      "how": [
+        "Tell it where (or ask for ideas), when, who's going and your budget.",
+        "It asks what you enjoy and how busy you like your days.",
+        "You get a day-by-day plan with times, travel between places and food ideas.",
+        "Swap anything you don't fancy, then get a booking list and a travel checklist."
+      ],
+      "examples": [
+        {
+          "you": "Four days in Edinburgh in May with my teenagers.",
+          "it": "Plans each day around the castle, a ghost tour and Arthur's Seat, mostly on foot, with tips on what to book ahead."
+        },
+        {
+          "you": "Where should we go for a week in October? Sunny, under £1,500 for two.",
+          "it": "Suggests three places, each with the usual weather, flight time and a budget note."
+        },
+        {
+          "you": "My mum uses a walking stick. Plan a gentle weekend in York.",
+          "it": "Chooses step-free routes and short distances, with plenty of places to sit down."
+        }
+      ],
+      "starter": "Plan a 3-day trip to Lisbon for two adults who love food and walking.",
+      "goodToKnow": "Opening times, prices and travel rules change. It tells you what to double-check, and looks things up if your AI can search the web.",
+      "skillDescription": "Plans trips and holidays, from day trips to two-week holidays: day-by-day itineraries matched to the travellers' pace, interests, budget and mobility, with travel between places, what to book ahead, rainy-day options and a practical checklist (documents, insurance, money). Use when someone is planning a holiday, city break, day out, road trip or weekend away, or wants ideas for where to go.",
+      "robot": {
+        "file": "robots/trip-planner.svg",
+        "alt": "A robot in an explorer's hat, holding a map with a dotted route and a compass whose needle swings."
+      },
+      "files": {
+        "skill": "trip-planner/SKILL.md",
+        "guide": "trip-planner/README.md"
+      }
+    },
+    {
+      "slug": "packing-pro",
+      "name": "Packing Pro",
+      "category": "travel-learning",
+      "order": 22,
+      "tagline": "Makes the perfect packing list, so you never forget the charger again.",
+      "what": "Packing Pro makes you a packing list that fits your actual trip: the weather, what you'll be doing, who's coming and how much space you have. It even does the boring bits, like hand luggage rules and a \"before you leave the house\" checklist.",
+      "how": [
+        "Tell it where you're going, for how long, what you'll be doing and who's going.",
+        "Mention your luggage: cabin bag only, or a big suitcase?",
+        "You get a list to tick off, sorted by type and sized for the trip.",
+        "Plus a last-minute checklist for the morning you leave."
+      ],
+      "examples": [
+        {
+          "you": "A week in Tenerife, family of four, children aged 2 and 6, one hold bag.",
+          "it": "Makes a list split by person, with nappy maths, sun protection and a carry-on bag to keep the children happy."
+        },
+        {
+          "you": "Three-day work trip to Manchester, cabin bag only.",
+          "it": "Plans a small, mix-and-match outfit list and a tech bag check."
+        },
+        {
+          "you": "First time camping at a festival.",
+          "it": "Covers the tent essentials, wellies, a power bank, earplugs, and what to leave at home."
+        }
+      ],
+      "starter": "Make me a packing list for a week in Spain in August, cabin bag only.",
+      "goodToKnow": "Liquid rules in hand luggage now vary from airport to airport, so it'll remind you to check yours.",
+      "skillDescription": "Creates personalised packing lists for any trip (beach holidays, city breaks, camping, festivals, business trips, family trips with babies or children, hospital stays) based on destination, weather, length, activities, luggage limits and who's going, including hand luggage reminders and a leaving-the-house checklist. Use when someone is packing for a trip or asks what to bring.",
+      "robot": {
+        "file": "robots/packing-pro.svg",
+        "alt": "A blue-faced robot in sunglasses, with a bouncing suitcase covered in stickers and a passport."
+      },
+      "files": {
+        "skill": "packing-pro/SKILL.md",
+        "guide": "packing-pro/README.md"
+      }
+    },
+    {
+      "slug": "learn-anything-tutor",
+      "name": "Learn Anything Tutor",
+      "category": "travel-learning",
+      "order": 23,
+      "tagline": "A patient tutor for anything you're curious about.",
+      "what": "Ever wanted to finally understand how pensions work, learn some Italian before a holiday, or get your head round AI? Learn Anything Tutor teaches you at your own pace, starting from what you already know, with everyday examples. It checks you've understood with quick questions, and never makes you feel daft for asking.",
+      "how": [
+        "Tell it what you want to learn, and why.",
+        "It asks a couple of questions to find your starting point.",
+        "It teaches in small chunks with examples, then checks with a quick question.",
+        "Want more? It builds a simple learning plan and quizzes you as you go."
+      ],
+      "examples": [
+        {
+          "you": "Explain how the stock market works. I know nothing.",
+          "it": "Starts with an example about owning a slice of a shop, builds up step by step, and checks you've got it with one question at a time."
+        },
+        {
+          "you": "I'm going to Italy in 6 weeks. Teach me survival Italian.",
+          "it": "Makes a 6-week plan of 15-minute sessions on greetings, food, directions and numbers, with practice conversations."
+        },
+        {
+          "you": "Quiz me on the Tudors for my pub quiz.",
+          "it": "Asks 10 questions one at a time, with a fun fact after each answer."
+        }
+      ],
+      "starter": "I want to finally understand how electricity works. Start from the beginning.",
+      "goodToKnow": "AI can occasionally get facts wrong, so check anything important, like exam content or money decisions, with a trusted source too.",
+      "skillDescription": "A patient personal tutor for adults learning any topic or skill (a language, history, science, money basics, a hobby, a new app or a work skill): finds out what they already know, explains in plain English with everyday examples, checks understanding with quick questions, quizzes them, and builds a short learning plan. Use when someone wants to learn or understand something, asks to be taught or quizzed, or wants a study plan.",
+      "robot": {
+        "file": "robots/learn-anything-tutor.svg",
+        "alt": "A robot with a glowing light bulb above its head, reading an open book."
+      },
+      "files": {
+        "skill": "learn-anything-tutor/SKILL.md",
+        "guide": "learn-anything-tutor/README.md"
+      }
+    },
+    {
+      "slug": "decision-helper",
+      "name": "Decision Helper",
+      "category": "travel-learning",
+      "order": 24,
+      "tagline": "Helps you think through a tough choice, clearly and calmly.",
+      "what": "Stuck between two options and going round in circles? Decision Helper helps you step back. It asks what really matters to you, lines up your options against those things, and asks the questions that cut through: what's the worst that could happen, and could you undo it? You make the call. It just helps you see clearly.",
+      "how": [
+        "Tell it the decision and the options you're weighing up.",
+        "It helps you name what matters most to you, and how much.",
+        "It builds a simple scorecard and asks a few sharp questions.",
+        "You get a clear summary, and a gut check to see how you really feel."
+      ],
+      "examples": [
+        {
+          "you": "Two job offers: one pays £6,000 more, the other is closer to home and more flexible.",
+          "it": "Helps you weigh pay, commute, flexibility and prospects, and works out what the extra money is really worth after tax and travel costs."
+        },
+        {
+          "you": "Should I buy a new car or keep fixing my old one?",
+          "it": "Compares the costs over three years and asks how much reliability and hassle matter to you."
+        },
+        {
+          "you": "We can't decide between two secondary schools.",
+          "it": "Builds a scorecard around your child's needs, the journey and friendships, and suggests questions for the open evenings."
+        }
+      ],
+      "starter": "I can't decide whether to take a new job or stay where I am. Can you help me think it through?",
+      "goodToKnow": "It won't tell you what to do. It helps you work out what you want. For big money or legal decisions, it'll suggest getting professional advice too.",
+      "skillDescription": "Helps someone think through a decision (job offers, moving home, big purchases, which car, school choices, career changes) by clarifying what matters to them, comparing options with a simple weighted scorecard, stress-testing with questions about risks, regrets and how reversible each choice is, and summarising, without making the decision for them. Use when someone is torn between options, can't decide, or wants a pros and cons list.",
+      "robot": {
+        "file": "robots/decision-helper.svg",
+        "alt": "A blue-faced robot whose antenna is a set of scales, weighing a heart against a coin."
+      },
+      "files": {
+        "skill": "decision-helper/SKILL.md",
+        "guide": "decision-helper/README.md"
+      }
+    }
+  ]
+}

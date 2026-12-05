@@ -1,0 +1,20 @@
+<svg class="robot robot--learn-anything-tutor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V80" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-glow"><path d="M120 14 L120 4" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M90 26 L82 18" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M150 26 L158 18" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M80 50 L70 50" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M160 50 L170 50" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <circle cx="120" cy="48" r="22" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M112 52 q8 -10 16 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="109" y="68" width="22" height="14" rx="3" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-float">
+    <path d="M70 202 q25 -12 50 0 v30 q-25 -12 -50 0 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M170 202 q-25 -12 -50 0 v30 q25 -12 50 0 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M80 210 q15 -6 30 0 M130 210 q15 -6 30 0 M80 220 q15 -6 30 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <g class="a-twinkle" style="animation-delay:0.5s"><path d="M206 100 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:1.3s"><path d="M26 112 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg>

@@ -43,6 +43,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23da7757'/%3E%3Crect x='7' y='10' width='18' height='12' rx='5' fill='%232e5bd8' stroke='%23141414' stroke-width='2'/%3E%3Ccircle cx='13' cy='16' r='1.8' fill='%23fff'/%3E%3Ccircle cx='19' cy='16' r='1.8' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/agents/robots.css">
 
 <style>
   @font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url("fonts/outfit-latin-400-normal.woff2") format("woff2"); }
@@ -362,6 +363,12 @@
   .author cite { font-style: italic; }
   .author .btn { margin-top: 0.4rem; }
 
+  /* ---------- The Agent Library teaser (the robots move by /agents/robots.css) ---------- */
+  .teaser-robots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem; max-width: 60rem; margin: 2.2rem 0 2.6rem; }
+  @media (max-width: 40rem) { .teaser-robots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .teaser-stage { display: block; background: var(--clay); border: 2.5px solid #3d342e; border-radius: 50%; padding: 0.5rem 0.7rem 0.9rem; }
+  .teaser-robots.is-offscreen * { animation-play-state: paused !important; }  /* nothing moves off screen */
+
   /* ---------- Footer ---------- */
   footer { background: var(--night); color: #d8cbc0; padding: 4rem 0 3rem; position: relative; overflow: hidden; }
   footer a { color: #fff; }
@@ -386,6 +393,7 @@
     <nav class="topnav" aria-label="Main">
       <a class="navlink" href="#how">How it works</a>
       <a class="navlink" href="#inside">What's inside</a>
+      <a class="navlink" href="/agents">Agents</a>
       <a class="navlink" href="/demo">Demo</a>
       <a class="btn btn-black" href="#free">Get it free</a>
     </nav>
@@ -763,6 +771,17 @@
     </div>
   </section>
 
+  <!-- The Agent Library (the robots are filled in by the server, from scout/library/) -->
+  <section class="band-night agents-teaser" aria-labelledby="agents-title">
+    <div class="wrap">
+      <p class="kicker">Free · no sign-up</p>
+      <h2 id="agents-title">Meet the Agent Library</h2>
+      <p class="lede prose">{{AGENT_COUNT}} free AI helpers for everyday life, each with its own robot.</p>
+      <div class="teaser-robots" aria-hidden="true" data-teaser>{{AGENT_ROBOTS}}</div>
+      <a class="btn btn-clay" href="/agents">Browse all {{AGENT_COUNT}} agents</a>
+    </div>
+  </section>
+
   <!-- About the author -->
   <section aria-labelledby="author">
     <div class="wrap">
@@ -798,6 +817,7 @@
     <p class="foot-mark">Building <b>Scout</b></p>
     <ul class="footer-links">
       <li><a href="#free">Get the book free</a></li>
+      <li><a href="/agents">Agent Library</a></li>
       <li><a href="/demo">Demo</a></li>
       <li><a href="https://www.linkedin.com/in/chris-haworth-98605b27/" rel="me">Chris on LinkedIn</a></li>
       <li><a href="/privacy">Privacy</a></li>
@@ -837,6 +857,12 @@
       eyes.setAttribute("transform", `translate(${look.x.toFixed(2)} ${look.y.toFixed(2)})`);
       requestAnimationFrame(tick);
     })(performance.now());
+  }
+
+  /* ---------- The Agent Library's robots rest while they're off screen ---------- */
+  const teaser = document.querySelector("[data-teaser]");
+  if (teaser && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => teaser.classList.toggle("is-offscreen", !e.isIntersecting)).observe(teaser);
   }
 
   /* ---------- Numbers that count up ---------- */

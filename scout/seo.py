@@ -16,7 +16,7 @@ import json
 import re
 from xml.sax.saxutils import escape as xml_escape
 
-from . import config, examples
+from . import config, examples, library
 
 SITE_DIR = examples.EXAMPLES_DIR.parent / "site"
 FAQ_FILE = SITE_DIR / "faq.md"
@@ -99,7 +99,8 @@ def robots_txt() -> str:
             "# Only the owner's pages, the data behind the demo and personal download links are off limits.\n\n"
             f"User-agent: *\n{rules}\n"
             f"# AI assistants and AI search, named so it's clear they're welcome too.\n{named}{rules}\n"
-            f"Sitemap: {site()}/sitemap.xml\n")
+            f"Sitemap: {site()}/sitemap.xml\n"
+            f"Sitemap: {site()}/sitemap-agents.xml\n")
 
 
 def sitemap_xml() -> str:
@@ -114,6 +115,25 @@ def sitemap_xml() -> str:
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
 
+def agents_sitemap_xml() -> str:
+    """The Agent Library's pages: a second site map, listed in robots.txt next to the first."""
+    base, cat = site(), library.Catalogue()
+    day = cat.updated
+    pages = [f"{base}/agents"] + [f"{base}/agents/{a['slug']}" for a in cat.agents]
+    urls = "".join(f"  <url><loc>{xml_escape(loc)}</loc>" + (f"<lastmod>{xml_escape(day)}</lastmod>" if day else "")
+                   + "</url>\n" for loc in pages)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+
+
+def llms_agents() -> str:
+    cat = library.Catalogue()
+    lines = [f"- [Agent Library]({site()}/agents): {len(cat.agents)} free, ready-made AI helpers for everyday life, "
+             "each a skill (a set of instructions) to download for Claude or paste into any AI chat. No sign-up."]
+    lines += [f"- [{a['name']}]({site()}/agents/{a['slug']}): {a['tagline']}" for a in cat.agents]
+    return "\n".join(lines)
+
+
 def llms_txt() -> str:
     reports = []
     for name in examples.recorded():
@@ -125,6 +145,7 @@ def llms_txt() -> str:
     text = LLMS_FILE.read_text(encoding="utf-8")
     return (text.replace("{{SITE}}", site())
                 .replace("{{EXAMPLES}}", "\n".join(reports) + ("\n" if reports else ""))
+                .replace("{{AGENTS}}", llms_agents())
                 .replace("{{FAQ}}", faq_text))
 
 

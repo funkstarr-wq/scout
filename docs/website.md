@@ -28,6 +28,14 @@ Things that move, all drawn by the script at the bottom of `index.html`:
 Visitors whose device asks for less motion (an accessibility setting) see everything still and
 finished, and the page reads the same without JavaScript.
 
+## The Agent Library
+
+The **Agents** link in the top bar, the **Meet the Agent Library** section (after *See what Scout writes*:
+six of the library's robots, one from each category, and a **Browse all 24 agents** button) and the
+**Agent Library** link in the footer lead to `/agents`. The section's robots and the number of agents come from
+`scout/library/`, so they stay up to date by themselves. How the library works, and how to add or change
+an agent, is in [agent-library.md](agent-library.md).
+
 ## The free book
 
 The **Get the book free** section has a form (first name, surname, email, and an optional box for

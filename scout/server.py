@@ -33,7 +33,7 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
-from . import config, examples, seo, store
+from . import config, examples, library, seo, store
 from .graph import run_research
 
 # Refuse to start, with a clear message, if the live demo is missing a safety setting.
@@ -266,7 +266,19 @@ def health():
 def home():
     page = (SITE / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{FAQ_HTML}}", seo.faq_html()).replace("{{JSON_LD}}", seo.home_json_ld())
-    return HTMLResponse(page)
+    robots, count = library_teaser()
+    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_COUNT}}", count))
+
+
+def library_teaser() -> tuple[str, str]:
+    """The home page's "Meet the Agent Library": its robots and the number of agents. A mistake in
+    scout/library/agents.json (a missing comma, say) only breaks the library's own pages: the home
+    page still works, counting the robots' files instead and showing no robots."""
+    try:
+        return library.teaser_robots(), str(len(library.Catalogue().agents))
+    except Exception:
+        log.exception("Couldn't read the Agent Library for the home page; check scout/library/agents.json")
+        return "", str(len(list((library.LIBRARY / "robots").glob("*.svg"))))
 
 
 # Search engines' "prove you own this site" files, such as Google Search Console's
@@ -301,6 +313,11 @@ def robots():
 @app.get("/sitemap.xml")
 def sitemap():
     return Response(seo.sitemap_xml(), media_type="application/xml")
+
+
+@app.get("/sitemap-agents.xml")
+def agents_sitemap():
+    return Response(seo.agents_sitemap_xml(), media_type="application/xml")
 
 
 @app.get("/llms.txt")
@@ -356,6 +373,83 @@ def example_page(name: str):
 @app.get("/privacy")
 def privacy():
     return FileResponse(STATIC / "privacy.html")
+
+
+# ------------------------------------------------------------ the Agent Library
+# Free, ready-made agents to download (see scout/library.py and docs/agent-library.md). The pages
+# are built from scout/library/agents.json on every visit, and "no-cache" makes browsers check for
+# a newer copy each time, so an edited agent shows up at once. The fixed addresses come before
+# /agents/{slug}, so a file such as /agents/library.css is never taken for an agent's name.
+NO_CACHE = {"Cache-Control": "no-cache"}
+
+
+@app.get("/agents")
+def agent_library():
+    return HTMLResponse(library.library_page(), headers=NO_CACHE)
+
+
+@app.get("/agents/library.css")
+def agent_library_styles():
+    return FileResponse(library.PAGES / "library.css", media_type="text/css; charset=utf-8", headers=NO_CACHE)
+
+
+@app.get("/agents/robots.css")
+def agent_robot_styles():
+    return FileResponse(library.LIBRARY / "robots.css", media_type="text/css; charset=utf-8", headers=NO_CACHE)
+
+
+@app.get("/agents/library.js")
+def agent_library_script():
+    return FileResponse(library.PAGES / "library.js", media_type="text/javascript; charset=utf-8", headers=NO_CACHE)
+
+
+def no_such_agent() -> FileResponse:
+    return FileResponse(STATIC / "not_found.html", status_code=404)
+
+
+def zip_download(content: bytes, filename: str) -> Response:
+    return Response(content, media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"', **NO_CACHE})
+
+
+@app.get("/agents/download-all")
+def download_every_agent():
+    return zip_download(library.library_zip(), "agent-library.zip")
+
+
+@app.get("/agents/{slug}")
+def one_agent(slug: str):
+    page = library.agent_page(slug)  # None for anything that isn't exactly an agent's name
+    return no_such_agent() if page is None else HTMLResponse(page, headers=NO_CACHE)
+
+
+@app.get("/agents/{slug}/download")
+def download_agent(slug: str):
+    agent = library.Catalogue().find(slug)
+    return no_such_agent() if agent is None else zip_download(library.agent_zip(agent), f"{agent['slug']}.zip")
+
+
+@app.get("/agents/{slug}/SKILL.md")
+def agent_instructions(slug: str):
+    """The agent's instructions, to read in the browser."""
+    agent = library.Catalogue().find(slug)
+    if agent is None:
+        return no_such_agent()
+    return FileResponse(library.instructions(agent), media_type="text/plain; charset=utf-8", headers=NO_CACHE)
+
+
+@app.get("/agents/{rest:path}")
+def anything_else_in_the_library(rest: str):
+    """/agents/ and /agents/<agent>/ (with a slash at the end, as some apps add) go to the page, like
+    /demo/ does. Any other address under /agents, such as /agents/../x or /agents/a/b, gets the
+    friendly 404 page."""
+    page = rest.removesuffix("/")
+    if rest.endswith("/") or rest == "":
+        if page == "":
+            return RedirectResponse("/agents", status_code=301)
+        if "/" not in page and library.Catalogue().find(page):
+            return RedirectResponse(f"/agents/{page}", status_code=301)
+    return no_such_agent()
 
 
 # --------------------------------------------------------------- the free book
