@@ -33,7 +33,7 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
-from . import config, examples, seo, store
+from . import config, examples, library, seo, store
 from .graph import run_research
 
 # Refuse to start, with a clear message, if the live demo is missing a safety setting.
@@ -356,6 +356,34 @@ def example_page(name: str):
 @app.get("/privacy")
 def privacy():
     return FileResponse(STATIC / "privacy.html")
+
+
+# ------------------------------------------------------------ the Agent Library
+# Free, ready-made agents to download (see scout/library.py and docs/agent-library.md). The pages
+# are built from scout/library/agents.json on every visit, and "no-cache" makes browsers check for
+# a newer copy each time, so an edited agent shows up at once. The fixed addresses come before
+# /agents/{slug}, so a file such as /agents/library.css is never taken for an agent's name.
+NO_CACHE = {"Cache-Control": "no-cache"}
+
+
+@app.get("/agents")
+def agent_library():
+    return HTMLResponse(library.library_page(), headers=NO_CACHE)
+
+
+@app.get("/agents/library.css")
+def agent_library_styles():
+    return FileResponse(library.PAGES / "library.css", media_type="text/css; charset=utf-8", headers=NO_CACHE)
+
+
+@app.get("/agents/robots.css")
+def agent_robot_styles():
+    return FileResponse(library.LIBRARY / "robots.css", media_type="text/css; charset=utf-8", headers=NO_CACHE)
+
+
+@app.get("/agents/library.js")
+def agent_library_script():
+    return FileResponse(library.PAGES / "library.js", media_type="text/javascript; charset=utf-8", headers=NO_CACHE)
 
 
 # --------------------------------------------------------------- the free book

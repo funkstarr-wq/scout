@@ -1,0 +1,260 @@
+"""Tests for the Agent Library: the pages at /agents, the agents themselves, and their robots.
+None of these pages may ever call Claude, so the tests that load pages use a Claude that fails."""
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from scout import library, llm
+from scout.server import app
+from tests.test_site import NoClaudeAllowed
+
+ROOT = Path(__file__).resolve().parent.parent
+LIBRARY = ROOT / "scout" / "library"
+CATALOGUE = json.loads((LIBRARY / "agents.json").read_text(encoding="utf-8"))
+AGENTS = CATALOGUE["agents"]
+SLUGS = [a["slug"] for a in AGENTS]
+client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def no_claude():
+    """Every test here fails if anything tries to call Claude."""
+    llm.set_client(NoClaudeAllowed())
+    yield
+
+
+def headings(page: str) -> list[tuple[int, str]]:
+    return [(int(level), re.sub(r"<[^>]+>", "", text).strip())
+            for level, text in re.findall(r"<h([1-6])\b[^>]*>(.*?)</h\1>", page, flags=re.S)]
+
+
+def without_motion_blocks(css: str) -> str:
+    """The CSS with every "prefers-reduced-motion" block taken out, braces matched properly."""
+    out, i = [], 0
+    for match in re.finditer(r"@media\s*\(prefers-reduced-motion:\s*(no-preference|reduce)\)\s*\{", css):
+        if match.start() < i:
+            continue
+        out.append(css[i:match.start()])
+        depth, j = 1, match.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            j += 1
+        i = j
+    out.append(css[i:])
+    return "".join(out)
+
+
+def colour_tokens(css: str) -> tuple[dict, dict]:
+    """The --tokens in a stylesheet's first :root block, and in its dark-mode :root block."""
+    def tokens(block: str) -> dict:
+        return dict(re.findall(r"(--[a-z-]+)\s*:\s*([^;]+);", block))
+    light = re.search(r":root\s*\{(.*?)\}", css, flags=re.S).group(1)
+    dark = re.search(r"prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{(.*?)\}", css, flags=re.S).group(1)
+    return tokens(light), tokens(dark)
+
+
+# ------------------------------------------------------------- the library page
+def test_library_page_shows_every_agent_and_category():
+    page = client.get("/agents")
+    assert page.status_code == 200
+    assert page.headers["cache-control"] == "no-cache"
+    for agent in AGENTS:
+        assert html.escape(agent["name"]) in page.text, agent["slug"]
+        assert f'href="/agents/{agent["slug"]}"' in page.text
+        assert html.escape(agent["tagline"]) in page.text
+    for category in CATALOGUE["categories"]:
+        assert html.escape(category["name"]) in page.text
+        assert html.escape(category["blurb"]) in page.text
+    assert page.text.count('class="card agent-card"') == len(AGENTS)
+    assert f"Free · {len(AGENTS)} agents · no sign-up" in page.text
+    assert not re.search(r"\{\{[A-Z_]+\}\}", page.text)
+
+
+def test_library_page_reads_in_order_without_javascript():
+    page = client.get("/agents").text
+    found = headings(page)
+    assert [h for h in found if h[0] == 1] == [(1, "Agent Library")]
+    levels = [level for level, _ in found]
+    assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), "headings skip a level"
+    order = ['id="title"', 'class="ticker"', 'id="browse"', 'id="how-to"', "What is an agent?",
+             "Download all", "Good to know", "<footer>"]
+    places = [page.index(marker) for marker in order]
+    assert places == sorted(places)
+    # The filters and search only appear when the script runs; every card is there without it.
+    assert re.search(r'<div class="tools" data-tools hidden>', page)
+    assert 'aria-pressed="true">All</button>' in page
+    assert 'placeholder="Find an agent, e.g. bills, CV, packing"' in page
+    assert "No agents match that. Try 'money' or 'letter'." in page
+    assert 'role="status" data-count>Showing 24 agents' in page
+    # Skip link, top bar and footer, with the library marked as the current page.
+    assert 'href="#main"' in page and 'id="main"' in page
+    assert page.count('href="/agents" aria-current="page"') == 2
+    assert 'href="/agents/download-all"' in page and f"Download all {len(AGENTS)} (zip)" in page
+    assert "Claude calls them skills." in page and 'href="/#free"' in page
+
+
+def test_library_page_wording_from_the_brief():
+    page = client.get("/agents").text
+    for words in [
+        "Ready-made AI helpers for everyday life.",
+        "Download one, add it to Claude or paste it into any AI chat, and it&#x27;s ready in two minutes.",
+        "Code execution and file creation", "Create and edit files", "Upload a skill", "Don't unzip it first.",
+        "Menus change from time to time. If a step looks different, search your app's help for 'skills' or 'custom instructions'.",
+        "Claude needs one zip per agent, so use each agent's own download for Claude.",
+        "AI can make mistakes, so check anything important.",
+        "This is general help, not professional financial, legal or medical advice.",
+        "Don't paste passwords, PINs or full bank details into any AI chat.",
+        "The agents are plain text files. They don't collect or send anything.",
+        "They're free to use, share and change.",
+    ]:
+        assert words in page or words.replace("&#x27;", "'") in page, words
+
+
+def test_ticker_names_every_agent_for_screen_readers_too():
+    page = client.get("/agents").text
+    sentence = re.search(r'<p class="visually-hidden">(.*?)</p>', page).group(1)
+    for agent in AGENTS:
+        assert html.escape(agent["name"]) in sentence
+    track = re.search(r'<div class="ticker-track" aria-hidden="true">(.*?)</div>', page, flags=re.S).group(1)
+    assert track.count(html.escape(AGENTS[0]["name"])) == 2   # twice, so the loop is seamless
+
+
+def test_robots_on_the_library_page_are_hidden_from_screen_readers():
+    page = client.get("/agents").text
+    robots = re.findall(r'<svg[^>]*class="robot [^"]*"[^>]*>', page)
+    assert len(robots) == len(AGENTS) + len(library.PARADE)
+    assert all('aria-hidden="true"' in tag for tag in robots)
+    assert 'role="img"' not in page   # names sit next to every robot here
+
+
+def test_library_page_makes_no_third_party_requests_and_sets_no_cookies():
+    page = client.get("/agents")
+    assert "set-cookie" not in page.headers
+    assert "site-consent.js" not in page.text and "googletagmanager" not in page.text
+    for tag in re.findall(r"<(?:script|img|link|iframe)\b[^>]*>", page.text):
+        if 'rel="canonical"' in tag:
+            continue
+        for url in re.findall(r'(?:src|href)="([^"]+)"', tag):
+            assert url.startswith(("/", "data:")), tag
+
+
+def test_library_files_are_served():
+    for path, kind in [("/agents/library.css", "text/css"), ("/agents/robots.css", "text/css"),
+                       ("/agents/library.js", "text/javascript")]:
+        reply = client.get(path)
+        assert reply.status_code == 200 and reply.headers["content-type"].startswith(kind), path
+        assert reply.headers["cache-control"] == "no-cache"
+    assert client.get("/agents/robots.css").text == (LIBRARY / "robots.css").read_text(encoding="utf-8")
+
+
+def test_library_colours_match_the_home_page():
+    """library.css copies the home page's colours. If the home page's change, this says so."""
+    home = (ROOT / "scout" / "static" / "site" / "index.html").read_text(encoding="utf-8")
+    ours = (ROOT / "scout" / "static" / "library" / "library.css").read_text(encoding="utf-8")
+    for theirs, mine in zip(colour_tokens(home), colour_tokens(ours)):
+        for name, value in theirs.items():
+            assert mine.get(name) == value, f"{name} is {value} on the home page but {mine.get(name)} in library.css"
+
+
+@pytest.mark.parametrize("css_file", [LIBRARY / "robots.css", ROOT / "scout" / "static" / "library" / "library.css"])
+def test_everything_that_moves_respects_reduced_motion(css_file):
+    css = css_file.read_text(encoding="utf-8")
+    rest = re.sub(r"@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", without_motion_blocks(css))
+    assert not re.search(r"\banimation(-[a-z-]+)?\s*:", rest), f"{css_file.name} has movement outside the motion blocks"
+
+
+def test_words_from_agents_json_are_escaped(tmp_path, monkeypatch):
+    """An agent whose name is a script shows as text. Placeholders in its words stay as words."""
+    (tmp_path / "robots").mkdir()
+    shutil.copy(LIBRARY / "robots" / "bill-buster.svg", tmp_path / "robots" / "sneaky.svg")
+    (tmp_path / "sneaky").mkdir()
+    (tmp_path / "sneaky" / "SKILL.md").write_text("---\nname: sneaky\ndescription: Test.\n---\n\n<b>Hi</b>\n")
+    (tmp_path / "sneaky" / "README.md").write_text("# Sneaky\n")
+    agent = {
+        "slug": "sneaky", "name": "<script>alert(1)</script>", "category": "money", "order": 1,
+        "tagline": 'Says "{{FOOTER}}" & <b>bold</b> things', "what": "<img src=x onerror=alert(2)>",
+        "how": ["<i>1</i>", "2", "3", "4"], "examples": [{"you": "<u>hi</u>", "it": "<u>yo</u>"}] * 2,
+        "starter": "<em>go</em>", "goodToKnow": "<s>no</s>", "skillDescription": "Test.",
+        "robot": {"file": "robots/sneaky.svg", "alt": '"><script>alert(3)</script>'},
+        "files": {"skill": "sneaky/SKILL.md", "guide": "sneaky/README.md"},
+    }
+    (tmp_path / "agents.json").write_text(json.dumps({
+        "categories": [{"id": "money", "name": "Money <b>&</b> bills", "blurb": "<marquee>x</marquee>"}],
+        "agents": [agent]}))
+    monkeypatch.setattr(library, "LIBRARY", tmp_path)
+
+    page = client.get("/agents").text
+    assert "<script>alert(1)</script>" not in page and "&lt;script&gt;alert(1)&lt;/script&gt;" in page
+    for unsafe in ["<b>bold</b>", "<img src=x", "<marquee>", "<b>&</b>", "<b>Hi</b>"]:
+        assert unsafe not in page
+    assert "Money &lt;b&gt;&amp;&lt;/b&gt; bills" in page
+    assert "{{FOOTER}}" in page and page.count("<footer>") == 1   # shown as words, never filled in
+
+
+def test_a_broken_agent_is_left_out_rather_than_breaking_the_page(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    shutil.rmtree(tmp_path / "library" / "bill-buster")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    page = client.get("/agents")
+    assert page.status_code == 200
+    assert 'href="/agents/bill-buster"' not in page.text and 'href="/agents/budget-buddy"' in page.text
+    assert f"Free · {len(AGENTS) - 1} agents" in page.text
+
+
+# ------------------------------------------------------------------ the agents
+def front_matter(text: str) -> dict:
+    assert text.startswith("---\n"), "SKILL.md must start with front matter"
+    block = text[4:text.index("\n---", 4)]
+    fields = {}
+    for line in block.splitlines():
+        key, _, value = line.partition(":")
+        value = value.strip()
+        if value.startswith('"'):
+            value = json.loads(value)
+        elif value.startswith("'"):
+            value = value[1:-1].replace("''", "'")
+        fields[key.strip()] = value
+    return fields
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_every_agent_follows_the_agent_skills_rules(slug):
+    text = (LIBRARY / slug / "SKILL.md").read_text(encoding="utf-8")
+    fields = front_matter(text)
+    name, description = fields.get("name", ""), fields.get("description", "")
+    assert name == slug, "the name must match the folder's name"
+    assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) and len(name) <= 64
+    assert "claude" not in name and "anthropic" not in name
+    assert 1 <= len(description) <= 1024 and "<" not in description and ">" not in description
+    assert len(text.splitlines()) < 500
+
+
+def test_agents_json_and_the_folders_agree():
+    categories = {c["id"] for c in CATALOGUE["categories"]}
+    assert len(SLUGS) == len(set(SLUGS)), "two agents share a slug"
+    folders = {p.name for p in LIBRARY.iterdir() if p.is_dir() and p.name != "robots"}
+    assert folders == set(SLUGS), "every folder needs an entry in agents.json, and every entry a folder"
+    for agent in AGENTS:
+        slug = agent["slug"]
+        assert agent["category"] in categories, slug
+        assert (LIBRARY / slug / "SKILL.md").is_file() and (LIBRARY / slug / "README.md").is_file(), slug
+        assert agent["robot"]["file"] == f"robots/{slug}.svg" and (LIBRARY / agent["robot"]["file"]).is_file(), slug
+        assert agent["files"] == {"skill": f"{slug}/SKILL.md", "guide": f"{slug}/README.md"}, slug
+        assert len(agent["examples"]) >= 2 and all(e["you"] and e["it"] for e in agent["examples"]), slug
+        assert agent["starter"] and len(agent["how"]) == 4 and agent["robot"]["alt"], slug
+    robots = {p.stem for p in (LIBRARY / "robots").glob("*.svg")}
+    assert robots == set(SLUGS), "every robot needs an agent, and every agent a robot"
+    assert library.Catalogue().agents == sorted(AGENTS, key=lambda a: a["order"])   # nothing left out
+
+
+def test_every_robot_is_hidden_from_screen_readers():
+    for slug in SLUGS:
+        svg = (LIBRARY / "robots" / f"{slug}.svg").read_text(encoding="utf-8")
+        opening = svg[:svg.index(">")]
+        assert 'aria-hidden="true"' in opening and 'focusable="false"' in opening, slug
+        assert " id=" not in svg, f"{slug}: an id would clash when the robot appears twice on a page"
