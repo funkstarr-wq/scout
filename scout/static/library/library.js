@@ -1,12 +1,20 @@
 /* The Agent Library's extras, for /agents and every agent's page.
    The pages work fully without this script: every agent, every word and every download.
-   This only adds the filters, the search box, the copy buttons, the "Watch it work" player
-   and some motion. It never calls an AI, never stores anything and never sends anything. */
+   This adds the filters, the search box, the copy buttons, the "Watch it work" player and
+   the motion. It never calls an AI, never stores anything and never sends anything.
+   With "reduce motion" switched on, nothing moves: everything shows finished. */
 (() => {
   "use strict";
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const watch = (targets, options, seen) => {   // call seen(element, index) as each comes into view, once
+    if (!("IntersectionObserver" in window)) return targets.forEach((t) => seen(t, 0));
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); seen(e.target, i); });
+    }, options);
+    targets.forEach((t) => io.observe(t));
+  };
 
   /* Tell screen readers something, politely (the page has a hidden status line for this). */
   const status = $("[data-announce]");
@@ -16,20 +24,49 @@
     setTimeout(() => (status.textContent = text), 60);
   }
 
-  /* A robot's happy jump (robots.css), started afresh each time. */
-  function happy(robot) {
-    if (!robot || still) return;
+  /* A robot's happy jump (robots.css), or a wave of its arms. */
+  function happy(robot, restart = true) {
+    if (!robot || still || (!restart && robot.classList.contains("is-happy"))) return;
     robot.classList.remove("is-happy");
-    void robot.getBoundingClientRect();   // restart the jump if it's already jumping
+    void robot.getBoundingClientRect();   // start the jump again if it's already jumping
     robot.classList.add("is-happy");
     clearTimeout(robot.happyTimer);
     robot.happyTimer = setTimeout(() => robot.classList.remove("is-happy"), 1500);
+  }
+  function wave(robot) {
+    if (!robot || still) return;
+    robot.classList.remove("is-waving");
+    void robot.getBoundingClientRect();
+    robot.classList.add("is-waving");
+    clearTimeout(robot.waveTimer);
+    robot.waveTimer = setTimeout(() => robot.classList.remove("is-waving"), 1000);
+  }
+  const heroRobot = $(".hero-bot") || $(".robot[data-front]");
+
+  /* ---------- Cards: they rise in to say hello, hop when you point at them, and their
+     robot travels with you to the agent's page ---------- */
+  const cards = $$(".agent-card");
+  for (const card of cards) {
+    const robot = $(".robot", card), link = $("h3 a", card);
+    card.addEventListener("pointerenter", () => happy(robot, false));
+    card.addEventListener("focusin", () => happy(robot, false));
+    card.addEventListener("animationend", (e) => { if (e.animationName === "card-rise") card.classList.add("has-risen"); });
+    link.addEventListener("click", () => {
+      const slug = link.getAttribute("href").split("/").pop();
+      if (/^[a-z0-9-]+$/.test(slug)) robot.style.viewTransitionName = "robot-" + slug;
+    });
+  }
+  if (!still && cards.length && "IntersectionObserver" in window) {
+    document.body.classList.add("js-rise");
+    watch(cards, { rootMargin: "0px 0px -8% 0px" }, (card, i) => {
+      card.style.setProperty("--rise-delay", `${Math.min(i, 6) * 0.08}s`);
+      card.classList.add("is-in");
+    });
   }
 
   /* ---------- Browse: the category chips and the search box ---------- */
   const tools = $("[data-tools]");
   if (tools) {
-    const cards = $$(".agent-card");
     const sections = $$("[data-cat]");
     const chips = $$("[data-filter]", tools);
     const input = $("#find");
@@ -44,7 +81,7 @@
         const fits = (filter === "all" || card.dataset.category === filter)
           && words.every((word) => card.dataset.search.includes(word));
         card.hidden = !fits;
-        if (fits) shown++;
+        if (fits) { shown++; card.classList.add("is-in", "has-risen"); }
       }
       for (const section of sections) section.hidden = !$$(".agent-card", section).some((c) => !c.hidden);
       none.hidden = shown > 0;
@@ -55,19 +92,74 @@
       }, 400);
     }
 
-    for (const chip of chips) {
-      chip.addEventListener("click", () => {
-        filter = chip.dataset.filter;
-        for (const c of chips) c.setAttribute("aria-pressed", String(c === chip));
+    // Choosing a chip: the cards that stay slide into their new places (or fade in, in browsers
+    // without View Transitions), then wave.
+    function choose(chip) {
+      filter = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      const after = () => cards.filter((c) => !c.hidden).slice(0, 12).forEach((c) => wave($(".robot", c)));
+      if (still) return show();
+      if (document.startViewTransition) {
+        cards.forEach((c, i) => (c.style.viewTransitionName = `card-${i}`));
+        const move = document.startViewTransition(show);
+        move.finished.finally(() => { cards.forEach((c) => (c.style.viewTransitionName = "")); after(); });
+      } else {
         show();
-      });
+        cards.filter((c) => !c.hidden).forEach((c) => {
+          c.classList.remove("is-fading-in");
+          void c.offsetWidth;
+          c.classList.add("is-fading-in");
+        });
+        after();
+      }
     }
+
+    chips.forEach((chip) => chip.addEventListener("click", () => choose(chip)));
     input.addEventListener("input", show);
     tools.hidden = false;
   }
 
+  /* ---------- Download: confetti, a happy jump and "Downloaded ✓". The download itself
+     goes ahead straight away, untouched. ---------- */
+  const COLOURS = ["#da7757", "#1d3a9c", "#2e5bd8", "#f4b942", "#ffffff"];
+  function confetti(from) {
+    if (still || !from.animate) return;
+    const box = from.getBoundingClientRect();
+    const layer = document.createElement("div");
+    layer.className = "confetti";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 26; i++) {
+      const bit = document.createElement("i");
+      bit.style.background = COLOURS[i % COLOURS.length];
+      bit.style.left = `${box.left + box.width / 2}px`;
+      bit.style.top = `${box.top + box.height / 2}px`;
+      layer.append(bit);
+      const angle = (i / 26) * Math.PI * 2 + Math.random() * 0.4, reach = 70 + Math.random() * 80;
+      const x = Math.cos(angle) * reach, y = Math.sin(angle) * reach * 0.7 - 30;
+      bit.animate([
+        { transform: "translate(-50%, -50%) rotate(0)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y + 50}px)) rotate(${(Math.random() - 0.5) * 600}deg)`, opacity: 0 },
+      ], { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
+    }
+    document.body.append(layer);
+    setTimeout(() => layer.remove(), 950);
+  }
+  for (const link of $$("[data-download]")) {
+    const label = link.textContent;
+    link.addEventListener("click", (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      confetti(link);
+      happy(heroRobot);
+      link.textContent = "Downloading…";
+      say("Your download has started.");
+      clearTimeout(link.doneTimer);
+      clearTimeout(link.resetTimer);
+      link.doneTimer = setTimeout(() => (link.textContent = "Downloaded ✓"), 1200);
+      link.resetTimer = setTimeout(() => (link.textContent = label), 5000);
+    });
+  }
+
   /* ---------- Copy buttons: the instructions, and the first message to try ---------- */
-  const heroRobot = $(".hero-bot");
   if (navigator.clipboard && window.isSecureContext) {
     for (const button of $$("[data-copy]")) {
       const source = document.getElementById(button.dataset.copy);
@@ -83,7 +175,12 @@
         }
         button.textContent = "Copied!";
         say("Copied. Paste it into your AI chat.");
-        happy(heroRobot);
+        if (button.closest(".agent-hero")) happy(heroRobot);
+        else if (!still) {
+          button.classList.remove("copy-hop");
+          void button.offsetWidth;
+          button.classList.add("copy-hop");
+        }
         clearTimeout(button.copyTimer);
         button.copyTimer = setTimeout(() => (button.textContent = label), 2000);
       });
@@ -135,7 +232,7 @@
         }
         typed.remove();
         said.classList.remove("visually-hidden");
-        dots.hidden = false;   // the robot thinks...
+        dots.hidden = false;   // the robot thinks, its prop moving faster...
         speed(2.2);
         await pause(1400, id);
         dots.hidden = true;
@@ -154,14 +251,13 @@
     player.classList.add("is-live");
     $("[data-picker]", player).hidden = false;
     pairs.forEach((p, k) => (p.hidden = k !== 0));
-    // Play the first example the first time the player scrolls into view.
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(current); }
-      }, { threshold: 0.5 });
-      io.observe(player);
-    }
+    watch([player], { threshold: 0.5 }, () => play(current));   // the first time it scrolls into view
   }
+
+  /* ---------- How it works: each step lights up in turn as it comes into view ---------- */
+  const steps = $$(".step");
+  if (still) steps.forEach((s) => s.classList.add("is-lit"));
+  else watch(steps, { threshold: 0.6 }, (step, i) => setTimeout(() => step.classList.add("is-lit"), 150 + i * 420));
 
   /* ---------- Eyes that follow the pointer (the hero robots) ---------- */
   const lookers = $$("[data-eyes-follow] .robot, .robot[data-front]")
@@ -189,5 +285,15 @@
       px = e.clientX; py = e.clientY;
       if (!frame) frame = requestAnimationFrame(look);
     }, { passive: true });
+  }
+
+  /* ---------- Anything off screen stops moving, to save phones' batteries ---------- */
+  if (!still && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting));
+    }, { rootMargin: "100px" });
+    $$(".robot, .ticker, .parade-art, .step-art, .how-steps")
+      .filter((el) => !el.closest(".parade-art") || el.matches(".parade-art"))
+      .forEach((el) => io.observe(el));
   }
 })();

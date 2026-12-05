@@ -36,7 +36,7 @@ def headings(page: str) -> list[tuple[int, str]]:
 def without_motion_blocks(css: str) -> str:
     """The CSS with every "prefers-reduced-motion" block taken out, braces matched properly."""
     out, i = [], 0
-    for match in re.finditer(r"@media\s*\(prefers-reduced-motion:\s*(no-preference|reduce)\)\s*\{", css):
+    for match in re.finditer(r"@media\s*\(prefers-reduced-motion:\s*(no-preference|reduce)\)[^{]*\{", css):
         if match.start() < i:
             continue
         out.append(css[i:match.start()])
@@ -165,7 +165,9 @@ def test_library_colours_match_the_home_page():
 def test_everything_that_moves_respects_reduced_motion(css_file):
     css = css_file.read_text(encoding="utf-8")
     rest = re.sub(r"@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", without_motion_blocks(css))
-    assert not re.search(r"\banimation(-[a-z-]+)?\s*:", rest), f"{css_file.name} has movement outside the motion blocks"
+    for name, value in re.findall(r"\b(animation(?:-[a-z-]+)?)\s*:\s*([^;}]+)", rest):
+        stops = value.strip().startswith("none") or (name == "animation-play-state" and "paused" in value)
+        assert stops, f"{css_file.name} has movement outside the motion blocks: {name}: {value}"
 
 
 def test_words_from_agents_json_are_escaped(tmp_path, monkeypatch):
@@ -465,3 +467,30 @@ def test_no_zip_files_are_kept_in_the_project():
     """The zips are made on request, so none are saved in the project."""
     assert not [p for folder in ("scout", "docs", "tests", "book") for p in (ROOT / folder).rglob("*.zip")]
     assert not list(ROOT.glob("*.zip"))
+
+
+# ------------------------------------------------------------------- motion
+def test_pages_stay_light():
+    """The brief's budget, not counting the fonts the site already loads."""
+    shared = sum(len(client.get(p).content) for p in ("/agents/library.css", "/agents/robots.css", "/agents/library.js"))
+    assert len(client.get("/agents").content) + shared < 250_000
+    for slug in SLUGS:
+        assert len(client.get(f"/agents/{slug}").content) + shared < 120_000, slug
+    assert len(client.get("/agents/library.js").content) < 15_500
+
+
+def test_the_parade_has_one_robot_from_each_category():
+    page = client.get("/agents").text
+    art = page[page.index('<svg class="parade-art"'):page.index("</svg>\n      </div>")]
+    paraded = re.findall(r'class="robot parade-bot parade-bot-\d robot--([a-z0-9-]+)"', art)
+    assert len(paraded) == len(CATALOGUE["categories"])
+    assert {next(a["category"] for a in AGENTS if a["slug"] == s) for s in paraded} == {c["id"] for c in CATALOGUE["categories"]}
+    assert art.count("data-front") == 1 and 'class="wire' in art and 'class="pulse' in art
+
+
+def test_the_robot_can_travel_from_card_to_page():
+    css = (ROOT / "scout" / "static" / "library" / "library.css").read_text(encoding="utf-8")
+    assert "@view-transition { navigation: auto; }" in css
+    assert "@view-transition" not in without_motion_blocks(css)   # never with reduced motion
+    page = client.get("/agents/party-planner").text
+    assert re.search(r'<svg style="view-transition-name:robot-party-planner" class="robot hero-bot ', page)

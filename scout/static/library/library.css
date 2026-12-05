@@ -373,10 +373,22 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
    Motion. All of it is decoration, and all of it sits in this block.
    ============================================================================ */
 @media (prefers-reduced-motion: no-preference) {
+  /* The robot travels with you: a card's robot grows into the agent page's big robot. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.3, 0.8, 0.3, 1); }
+
   /* The parade: wires draw themselves in, then pulses run along them. */
   .parade-art .wire { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s 0.2s ease-out forwards; }
   .parade-art .wire:not(:first-of-type) { animation-delay: 0.9s; animation-duration: 1s; }
   .parade-art .pulse { animation: run 2.6s linear infinite; }
+
+  /* Cards come in to say hello, a little apart (the script adds "js-rise" and "is-in"). */
+  .js-rise .agent-card:not(.is-in) { opacity: 0; }
+  .js-rise .agent-card.is-in:not(.has-risen) { animation: card-rise 0.6s ease-out backwards; animation-delay: var(--rise-delay, 0s); }
+  .agent-card.is-fading-in { animation: fade-in 0.35s ease-out; }
+  /* ...and wave when you point at them, or after a filter. */
+  .agent-card:is(:hover, :focus-within) .r-arms, .robot.is-waving .r-arms {
+    transform-box: fill-box; transform-origin: 50% 50%; animation: arms-wave 0.9s ease-in-out; }
 
   /* How to use them: the three little scenes. */
   .art-pick .c2 { animation: pick 3.2s ease-in-out infinite; }
@@ -386,9 +398,28 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
   .art-add .bot-in { transform-box: fill-box; transform-origin: 50% 50%; animation: pop-in 3.6s ease-out infinite; }
   .art-add .spark { transform-box: fill-box; transform-origin: 50% 50%; animation: twinkle 1.8s ease-in-out infinite; }
   .art-add .s2 { animation-delay: -0.9s; }
+
+  /* Watch it work: the robot's thinking dots. */
+  .thinking i { animation: think 1s ease-in-out infinite; }
+  .thinking i:nth-child(2) { animation-delay: 0.15s; }
+  .thinking i:nth-child(3) { animation-delay: 0.3s; }
+
+  /* How it works: the dotted wire marches from step to step. */
+  .how-steps::before { animation: march-down 1.2s linear infinite; }
+  .copy-hop { animation: hop 0.5s cubic-bezier(0.3, 1.6, 0.6, 1); }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 52rem) {
+  .how-steps::before { animation-name: march-across; }
+}
+/* Anything off screen stops moving, so phones don't waste battery (the script adds the class). */
+.is-offscreen, .is-offscreen *, .is-offscreen::before { animation-play-state: paused !important; }
+
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes run { 0% { offset-distance: 0%; opacity: 0; } 8%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes card-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes arms-wave { 0%, 40%, 80%, 100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-8px) rotate(-3deg); }
+                       60% { transform: translateY(-6px) rotate(3deg); } }
 @keyframes pick { 0%, 30% { transform: translateY(0); } 42%, 85% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
 @keyframes point { 0% { transform: translate(34px, 22px); opacity: 0; } 15% { opacity: 1; } 32% { transform: translate(0, 0); }
                    38% { transform: translate(0, 3px); } 42%, 85% { transform: translate(0, -9px); opacity: 1; } 100% { transform: translate(34px, 22px); opacity: 0; } }
@@ -396,6 +427,18 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 @keyframes nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @keyframes pop-in { 0%, 8% { transform: scale(0); } 22% { transform: scale(1.12); } 30%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
 @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes think { 0%, 70%, 100% { transform: translateY(0); opacity: 0.45; } 35% { transform: translateY(-4px); opacity: 1; } }
+@keyframes march-down { to { background-position: 50% 22px; } }
+@keyframes march-across { to { background-position: 22px 50%; } }
+@keyframes hop { 40% { transform: translateY(-8px); } }
+
+/* Download confetti: a short burst from the button, made by the script. */
+.confetti { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; border: 1.5px solid var(--black); }
+
+@media print {
+  .js-rise .agent-card { opacity: 1 !important; animation: none !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
