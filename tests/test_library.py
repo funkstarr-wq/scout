@@ -18,7 +18,21 @@ LIBRARY = ROOT / "scout" / "library"
 CATALOGUE = json.loads((LIBRARY / "agents.json").read_text(encoding="utf-8"))
 AGENTS = CATALOGUE["agents"]
 SLUGS = [a["slug"] for a in AGENTS]
+SECTIONS = CATALOGUE["sections"]
+CATEGORY = {c["id"]: c for c in CATALOGUE["categories"]}
 client = TestClient(app)
+
+
+def full_name(agent: dict) -> str:
+    return f"{agent['firstName']} the {agent['name']}"
+
+
+PLACE = {c["id"]: ([s["id"] for s in SECTIONS].index(c["section"]), i) for i, c in enumerate(CATALOGUE["categories"])}
+SHOWN = sorted(AGENTS, key=lambda a: (*PLACE[a["category"]], a["order"]))   # by section, then category, then order
+
+
+def in_section(section_id: str) -> list[dict]:
+    return [a for a in SHOWN if CATEGORY[a["category"]]["section"] == section_id]
 
 
 @pytest.fixture(autouse=True)
@@ -65,14 +79,78 @@ def test_library_page_shows_every_agent_and_category():
     assert page.headers["cache-control"] == "no-cache"
     for agent in AGENTS:
         assert html.escape(agent["name"]) in page.text, agent["slug"]
+        assert html.escape(full_name(agent)) in page.text, agent["slug"]
         assert f'href="/agents/{agent["slug"]}"' in page.text
         assert html.escape(agent["tagline"]) in page.text
     for category in CATALOGUE["categories"]:
         assert html.escape(category["name"]) in page.text
         assert html.escape(category["blurb"]) in page.text
+    for section in SECTIONS:
+        assert f'<h2 id="{section["id"]}-title">{html.escape(section["name"])}</h2>' in page.text
+        assert html.escape(section["blurb"]) in page.text
     assert page.text.count('class="card agent-card"') == len(AGENTS)
     assert f"Free · {len(AGENTS)} agents · no sign-up" in page.text
     assert not re.search(r"\{\{[A-Z_]+\}\}", page.text)
+
+
+def test_each_section_holds_its_own_categories_and_agents():
+    page = client.get("/agents").text
+    shelves = {m.group(1): m.group(0) for m in re.finditer(
+        r'<section class="shelf shelf-([a-z0-9-]+)" id="\1" data-shelf="\1".*?\n</div></section>', page, flags=re.S)}
+    assert list(shelves) == [s["id"] for s in SECTIONS]
+    for section in SECTIONS:
+        shelf, agents = shelves[section["id"]], in_section(section["id"])
+        assert f'<p class="kicker">{len(agents)} agents</p>' in shelf
+        assert re.findall(r'href="/agents/([a-z0-9-]+)"', shelf) == [a["slug"] for a in agents]
+        cats = [c["id"] for c in CATALOGUE["categories"] if c["section"] == section["id"]]
+        assert re.findall(r'<section class="cat" id="([a-z0-9-]+)"', shelf) == cats
+        assert all(f'data-section="{section["id"]}"' in card for card in re.findall(r'<li class="card agent-card"[^>]*>', shelf))
+    # Everyday life sits on a paper band; At work on a black band with its row of robots.
+    assert '<div class="shelf-head band-alt">' in shelves["life"] and "data-work-row" not in shelves["life"]
+    assert '<div class="shelf-head band-night">' in shelves["work"]
+    row = re.search(r'<div class="work-row" aria-hidden="true" data-work-row>(.*?)</div>', shelves["work"], flags=re.S).group(1)
+    assert re.findall(r'class="robot robot--([a-z0-9-]+)"', row) == list(library.WORK_ROW)
+    assert all(CATEGORY[next(a for a in AGENTS if a["slug"] == s)["category"]]["section"] == "work" for s in library.WORK_ROW)
+
+
+def test_sections_and_categories_can_be_linked_to():
+    """/agents#work opens At work, and /agents#people its People & leadership category, so each
+    needs an id; the script then shows just that part."""
+    page = client.get("/agents").text
+    for section in SECTIONS:
+        assert f'id="{section["id"]}" data-shelf="{section["id"]}"' in page
+        assert f'<a class="switch" href="#{section["id"]}">{html.escape(section["name"])}' in page   # without JavaScript
+        assert f'data-switch="{section["id"]}"' in page and f'data-chips="{section["id"]}"' in page
+    for category in CATALOGUE["categories"]:
+        assert f'<section class="cat" id="{category["id"]}" data-cat="{category["id"]}"' in page
+    ids = re.findall(r'\sid="([^"]+)"', page)
+    assert len(ids) == len(set(ids)), "two parts of the page share an id, so a link could go to the wrong one"
+
+
+def test_no_number_of_agents_is_typed_into_the_library_page(tmp_path, monkeypatch):
+    """Every number on the page is counted from agents.json, so a new agent changes them all."""
+    def numbers(page: str) -> list[str]:
+        return re.findall(r"Free · (\d+) agents|Download all (\d+) \(zip\)|<span aria-hidden=\"true\"> · </span>(\d+)<"
+                          r"|<p class=\"kicker\">(\d+) agents</p>|data-count>Showing (\d+) agents", page)
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
+    twin = dict(next(a for a in data["agents"] if a["slug"] == "scrum-master"), slug="scrum-twin", firstName="Tam")
+    twin["robot"] = dict(twin["robot"], file="robots/scrum-twin.svg")
+    twin["files"] = {"skill": "scrum-twin/SKILL.md", "guide": "scrum-twin/README.md"}
+    data["agents"].append(twin)
+    (tmp_path / "library" / "agents.json").write_text(json.dumps(data), encoding="utf-8")
+    shutil.copytree(LIBRARY / "scrum-master", tmp_path / "library" / "scrum-twin")
+    shutil.copy(LIBRARY / "robots" / "scrum-master.svg", tmp_path / "library" / "robots" / "scrum-twin.svg")
+
+    before = numbers(client.get("/agents").text)
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    after = numbers(client.get("/agents").text)
+    counts = {"all": len(AGENTS), "life": len(in_section("life")), "work": len(in_section("work"))}
+    as_found = lambda found: ["".join(match) for match in found]
+    places = ("all", "life", "work", "life", "work", "all", "life", "work", "all")   # hero, links, switches, count, bands, button
+    assert as_found(before) == [str(counts[k]) for k in places]
+    assert as_found(after) == [str(counts[k] + (k != "life")) for k in places]   # the twin is At work
+    assert "Tam the Scrum Master" in client.get("/agents").text
 
 
 def test_library_page_reads_in_order_without_javascript():
@@ -81,27 +159,37 @@ def test_library_page_reads_in_order_without_javascript():
     assert [h for h in found if h[0] == 1] == [(1, "Agent Library")]
     levels = [level for level, _ in found]
     assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), "headings skip a level"
-    order = ['id="title"', 'class="ticker"', 'id="browse"', 'id="how-to"', "What is an agent?",
-             "Download all", "Good to know", "<footer>"]
+    order = ['id="title"', 'class="ticker"', 'id="browse"', 'data-jump', 'data-tools', 'id="life"', 'id="work"',
+             'id="how-to"', "What is an agent?", "Download all", "Good to know", "<footer>"]
     places = [page.index(marker) for marker in order]
     assert places == sorted(places)
-    # The filters and search only appear when the script runs; every card is there without it.
+    # Sections are h2s, their categories h3s, and the agents' names h4s.
+    assert [text for level, text in found if level == 2][:len(SECTIONS)] == [html.escape(s["name"]) for s in SECTIONS]
+    assert [text for level, text in found if level == 3][:len(CATALOGUE["categories"])] == [html.escape(c["name"]) for c in CATALOGUE["categories"]]
+    assert [text for level, text in found if level == 4] == [html.escape(full_name(a)) for a in SHOWN]
+    # The switches, chips and search only appear when the script runs; every card is there without
+    # it, and the section names are plain links down the page.
     assert re.search(r'<div class="tools" data-tools hidden>', page)
-    assert 'aria-pressed="true">All</button>' in page
-    assert 'placeholder="Find an agent, e.g. bills, CV, packing"' in page
-    assert "No agents match that. Try 'money' or 'letter'." in page
+    assert re.search(r'<p class="jump" data-jump>\s*<a class="switch" href="#life">', page)
+    assert page.count('aria-pressed="true">All</button>') == len(SECTIONS)
+    assert re.findall(r'data-chips="([a-z]+)"( hidden)?>', page) == [("life", ""), ("work", " hidden")]
+    assert re.findall(r'data-switch="([a-z]+)" aria-pressed="(true|false)"', page) == [("life", "true"), ("work", "false")]
+    assert 'placeholder="Find an agent, e.g. bills, CV, scrum, packing"' in page
+    assert "No agents match that. Try 'money', 'meeting' or 'letter'." in page
     assert f'role="status" data-count>Showing {len(AGENTS)} agents' in page
     # Skip link, top bar and footer, with the library marked as the current page.
     assert 'href="#main"' in page and 'id="main"' in page
     assert page.count('href="/agents" aria-current="page"') == 2
     assert 'href="/agents/download-all"' in page and f"Download all {len(AGENTS)} (zip)" in page
+    assert '<a class="btn btn-line" href="/agents/download/life" data-download>Everyday life agents (zip)</a>' in page
+    assert '<a class="btn btn-line" href="/agents/download/work" data-download>At work agents (zip)</a>' in page
     assert "Claude calls them skills." in page and 'href="/#free"' in page
 
 
 def test_library_page_wording_from_the_brief():
     page = client.get("/agents").text
     for words in [
-        "Ready-made AI helpers for everyday life.",
+        "Ready-made AI helpers for everyday life, and for work.",
         "Download one, add it to Claude or paste it into any AI chat, and it&#x27;s ready in two minutes.",
         "Code execution and file creation", "Create and edit files", "Upload a skill", "Don't unzip it first.",
         "Menus change from time to time. If a step looks different, search your app's help for 'skills' or 'custom instructions'.",
@@ -111,6 +199,7 @@ def test_library_page_wording_from_the_brief():
         "Don't paste passwords, PINs or full bank details into any AI chat.",
         "The agents are plain text files. They don't collect or send anything.",
         "They're free to use, share and change.",
+        "At work, follow your employer's rules on using AI tools, and leave out confidential information and other people's personal details.",
     ]:
         assert words in page or words.replace("&#x27;", "'") in page, words
 
@@ -119,15 +208,19 @@ def test_ticker_names_every_agent_for_screen_readers_too():
     page = client.get("/agents").text
     sentence = re.search(r'<p class="visually-hidden">(.*?)</p>', page).group(1)
     for agent in AGENTS:
-        assert html.escape(agent["name"]) in sentence
-    track = re.search(r'<div class="ticker-track" aria-hidden="true">(.*?)</div>', page, flags=re.S).group(1)
-    assert track.count(html.escape(AGENTS[0]["name"])) == 2   # twice, so the loop is seamless
+        assert html.escape(full_name(agent)) in sentence
+    found = re.search(r'<div class="ticker-track" aria-hidden="true" style="--ticker-time:(\d+)s">(.*?)</div>', page, flags=re.S)
+    seconds, track = int(found.group(1)), found.group(2)
+    assert track.count(html.escape(full_name(AGENTS[0]))) == 2   # twice, so the loop is seamless
+    # More names make a longer loop at the same speed, rather than a faster one.
+    letters = sum(len(full_name(a)) + 4 for a in AGENTS)
+    assert seconds == round(letters / library.TICKER_LETTERS_PER_SECOND)
 
 
 def test_robots_on_the_library_page_are_hidden_from_screen_readers():
     page = client.get("/agents").text
     robots = re.findall(r'<svg[^>]*class="robot [^"]*"[^>]*>', page)
-    assert len(robots) == len(AGENTS) + len(library.PARADE)
+    assert len(robots) == len(AGENTS) + len(library.PARADE) + len(library.WORK_ROW)
     assert all('aria-hidden="true"' in tag for tag in robots)
     assert 'role="img"' not in page   # names sit next to every robot here
 
@@ -178,7 +271,8 @@ def test_words_from_agents_json_are_escaped(tmp_path, monkeypatch):
     (tmp_path / "sneaky" / "SKILL.md").write_text("---\nname: sneaky\ndescription: Test.\n---\n\n<b>Hi</b>\n")
     (tmp_path / "sneaky" / "README.md").write_text("# Sneaky\n")
     agent = {
-        "slug": "sneaky", "name": "<script>alert(1)</script>", "category": "money", "order": 1,
+        "slug": "sneaky", "name": "<script>alert(1)</script>", "firstName": "<i>Sly</i>", "section": "life",
+        "category": "money", "order": 1,
         "tagline": 'Says "{{FOOTER}}" & <b>bold</b> things', "what": "<img src=x onerror=alert(2)>",
         "how": ["<i>1</i>", "2", "3", "4"], "examples": [{"you": "<u>hi</u>", "it": "<u>yo</u>"}] * 2,
         "starter": "<em>go</em>", "goodToKnow": "<s>no</s>", "skillDescription": "Test.",
@@ -186,15 +280,16 @@ def test_words_from_agents_json_are_escaped(tmp_path, monkeypatch):
         "files": {"skill": "sneaky/SKILL.md", "guide": "sneaky/README.md"},
     }
     (tmp_path / "agents.json").write_text(json.dumps({
-        "categories": [{"id": "money", "name": "Money <b>&</b> bills", "blurb": "<marquee>x</marquee>"}],
+        "sections": [{"id": "life", "name": "<u>Life</u>", "blurb": "<blink>b</blink>"}],
+        "categories": [{"id": "money", "section": "life", "name": "Money <b>&</b> bills", "blurb": "<marquee>x</marquee>"}],
         "agents": [agent]}))
     monkeypatch.setattr(library, "LIBRARY", tmp_path)
 
     page = client.get("/agents").text
     assert "<script>alert(1)</script>" not in page and "&lt;script&gt;alert(1)&lt;/script&gt;" in page
-    for unsafe in ["<b>bold</b>", "<img src=x", "<marquee>", "<b>&</b>", "<b>Hi</b>"]:
+    for unsafe in ["<b>bold</b>", "<img src=x", "<marquee>", "<b>&</b>", "<b>Hi</b>", "<i>Sly</i>", "<u>Life</u>", "<blink>"]:
         assert unsafe not in page
-    assert "Money &lt;b&gt;&amp;&lt;/b&gt; bills" in page
+    assert "Money &lt;b&gt;&amp;&lt;/b&gt; bills" in page and "&lt;i&gt;Sly&lt;/i&gt;" in page
     assert "{{FOOTER}}" in page and page.count("<footer>") == 1   # shown as words, never filled in
 
 
@@ -238,12 +333,20 @@ def test_every_agent_follows_the_agent_skills_rules(slug):
 
 def test_agents_json_and_the_folders_agree():
     categories = {c["id"] for c in CATALOGUE["categories"]}
+    sections = [s["id"] for s in SECTIONS]
+    assert sections == ["life", "work"], "the library has two sections: Everyday life, then At work"
+    assert len(categories) == len(CATALOGUE["categories"]), "two categories share an id"
+    for category in CATALOGUE["categories"]:
+        assert category["section"] in sections, f"{category['id']}: its section doesn't exist"
+        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", category["id"]) and category["name"] and category["blurb"]
     assert len(SLUGS) == len(set(SLUGS)), "two agents share a slug"
     folders = {p.name for p in LIBRARY.iterdir() if p.is_dir() and p.name != "robots"}
     assert folders == set(SLUGS), "every folder needs an entry in agents.json, and every entry a folder"
     for agent in AGENTS:
         slug = agent["slug"]
         assert agent["category"] in categories, slug
+        assert agent["section"] == CATEGORY[agent["category"]]["section"], f"{slug}: its section isn't its category's section"
+        assert isinstance(agent["order"], int), f"{slug}: order must be a whole number"
         assert (LIBRARY / slug / "SKILL.md").is_file() and (LIBRARY / slug / "README.md").is_file(), slug
         assert agent["robot"]["file"] == f"robots/{slug}.svg" and (LIBRARY / agent["robot"]["file"]).is_file(), slug
         assert agent["files"] == {"skill": f"{slug}/SKILL.md", "guide": f"{slug}/README.md"}, slug
@@ -251,7 +354,41 @@ def test_agents_json_and_the_folders_agree():
         assert agent["starter"] and len(agent["how"]) == 4 and agent["robot"]["alt"], slug
     robots = {p.stem for p in (LIBRARY / "robots").glob("*.svg")}
     assert robots == set(SLUGS), "every robot needs an agent, and every agent a robot"
-    assert library.Catalogue().agents == sorted(AGENTS, key=lambda a: a["order"])   # nothing left out
+    assert library.Catalogue().agents == SHOWN   # nothing left out, by section, then category, then order
+
+
+def test_every_agent_has_a_first_name_it_introduces_itself_by():
+    """Each agent has a first name ("Billie the Bill Buster"), used on the website, at the top of its
+    README.md and in its SKILL.md, which tells the AI to introduce itself by it."""
+    firsts = [a.get("firstName", "") for a in AGENTS]
+    assert all(re.fullmatch(r"[A-Z][a-z]+", f) for f in firsts), "every agent needs a first name, one word with a capital"
+    assert len(set(firsts)) == len(firsts), "two agents share a first name"
+    for agent in AGENTS:
+        slug, first = agent["slug"], agent["firstName"]
+        readme = (LIBRARY / slug / "README.md").read_text(encoding="utf-8")
+        assert readme.startswith(f"# {full_name(agent)}\n"), f"{slug}: README.md should start '# {full_name(agent)}'"
+        skill = (LIBRARY / slug / "SKILL.md").read_text(encoding="utf-8")
+        assert f"Your name is {first}. When you first reply, introduce yourself as {full_name(agent)}." in skill, slug
+
+
+def test_a_slip_in_agents_json_leaves_out_one_agent_not_the_page(tmp_path, monkeypatch):
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
+    by_slug = {a["slug"]: a for a in data["agents"]}
+    del by_slug["bill-buster"]["tagline"]                      # a missing word
+    by_slug["budget-buddy"]["examples"] = [{"you": "hi"}]      # an example without a reply
+    by_slug["scrum-master"]["order"] = "first"                 # an order that isn't a number
+    data["categories"].append({"id": "lost", "section": "nowhere", "name": "Lost", "blurb": "x"})
+    by_slug["ux-designer"]["category"] = "lost"                # a category in a section that doesn't exist
+    (tmp_path / "library" / "agents.json").write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    page = client.get("/agents")
+    assert page.status_code == 200
+    for slug in ("bill-buster", "budget-buddy", "scrum-master", "ux-designer"):
+        assert f'href="/agents/{slug}"' not in page.text, slug
+        assert client.get(f"/agents/{slug}").status_code == 404
+    assert 'href="/agents/fridge-raider"' in page.text and "Lost" not in page.text
+    assert f"Free · {len(AGENTS) - 4} agents" in page.text
 
 
 def test_the_read_me_first_note_and_agents_json_keep_up_with_the_agents():
@@ -375,7 +512,8 @@ def test_agent_page_words_are_escaped(tmp_path, monkeypatch):
     (tmp_path / "sneaky" / "SKILL.md").write_text("---\nname: sneaky\ndescription: Test.\n---\n\n</pre><script>alert(4)</script>\n")
     (tmp_path / "sneaky" / "README.md").write_text("# Sneaky\n")
     agent = {
-        "slug": "sneaky", "name": "<script>alert(1)</script>", "category": "money", "order": 1,
+        "slug": "sneaky", "name": "<script>alert(1)</script>", "firstName": "<i>Sly</i>", "section": "life",
+        "category": "money", "order": 1,
         "tagline": '"><script>alert(5)</script>', "what": "<img src=x onerror=alert(2)>",
         "how": ["<i>1</i>", "{{FOOTER}}", "3", "4"], "examples": [{"you": "<u>hi</u>", "it": "<u>yo</u>"}] * 2,
         "starter": "<em>go</em>", "goodToKnow": "<s>no</s>", "skillDescription": "Test.",
@@ -383,7 +521,8 @@ def test_agent_page_words_are_escaped(tmp_path, monkeypatch):
         "files": {"skill": "sneaky/SKILL.md", "guide": "sneaky/README.md"},
     }
     (tmp_path / "agents.json").write_text(json.dumps({
-        "categories": [{"id": "money", "name": "<b>Money</b>", "blurb": "x"}], "agents": [agent]}))
+        "sections": [{"id": "life", "name": "<u>Life</u>", "blurb": "x"}],
+        "categories": [{"id": "money", "section": "life", "name": "<b>Money</b>", "blurb": "x"}], "agents": [agent]}))
     monkeypatch.setattr(library, "LIBRARY", tmp_path)
 
     page = client.get("/agents/sneaky").text
@@ -487,7 +626,7 @@ def test_pages_stay_light():
     assert len(client.get("/agents").content) + shared < 450_000
     for slug in SLUGS:
         assert len(client.get(f"/agents/{slug}").content) + shared < 120_000, slug
-    assert len(client.get("/agents/library.js").content) < 15_500
+    assert len(client.get("/agents/library.js").content) < 15 * 1024
 
 
 def test_the_parade_has_the_six_robots_from_the_brief():
@@ -546,7 +685,7 @@ def test_a_slash_at_the_end_still_finds_the_page():
 def test_an_agent_alone_in_its_category_suggests_others(tmp_path, monkeypatch):
     shutil.copytree(LIBRARY, tmp_path / "library")
     data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
-    data["categories"].append({"id": "solo", "name": "Solo", "blurb": "Just one."})
+    data["categories"].append({"id": "solo", "section": "life", "name": "Solo", "blurb": "Just one."})
     next(a for a in data["agents"] if a["slug"] == "trip-planner")["category"] = "solo"
     (tmp_path / "library" / "agents.json").write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
