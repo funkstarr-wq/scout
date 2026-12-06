@@ -272,8 +272,10 @@ def chips(cat: Catalogue) -> str:
 
 
 def work_row(cat: Catalogue) -> str:
-    bots = [f'<span class="row-stage">{robot(slug, style=bob_delay(i + 2))}</span>'
-            for i, slug in enumerate(WORK_ROW) if cat.find(slug)]
+    """At work's row of robots. --i is each one's place, so they rise into view one after another."""
+    slugs = [slug for slug in WORK_ROW if cat.find(slug)]
+    bots = [f'<span class="row-stage" style="--i:{i}">{robot(slug, style=bob_delay(i + 2))}</span>'
+            for i, slug in enumerate(slugs)]
     return f'<div class="work-row" aria-hidden="true" data-work-row>{"".join(bots)}</div>' if bots else ""
 
 

@@ -415,6 +415,11 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.3, 0.8, 0.3, 1); }
 
+  /* At work's row of robots rises into place, one after another, as its band comes into view
+     (the script adds "will-rise", then swaps it for "is-up"). */
+  .work-row.will-rise .row-stage { opacity: 0; }
+  .work-row.is-up .row-stage { animation: row-rise 0.7s cubic-bezier(0.3, 1.4, 0.6, 1) calc(var(--i, 0) * 0.13s) backwards; }
+
   /* The parade: wires draw themselves in, then pulses run along them. */
   .parade-art .wire { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s 0.2s ease-out forwards; }
   .parade-art .wire:not(:first-of-type) { animation-delay: 0.9s; animation-duration: 1s; }
@@ -424,8 +429,8 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
   .js-rise .agent-card:not(.is-in) { opacity: 0; }
   .js-rise .agent-card.is-in:not(.has-risen) { animation: card-rise 0.6s ease-out backwards; animation-delay: var(--rise-delay, 0s); }
   .agent-card.is-fading-in { animation: fade-in 0.35s ease-out; }
-  /* ...and wave when you point at them, or after a filter. */
-  .agent-card:is(:hover, :focus-within) .r-arms, .robot.is-waving .r-arms {
+  /* ...and wave when you point at them, or after a filter (not on a calm agent's page). */
+  body:not([data-calm]) .agent-card:is(:hover, :focus-within) .r-arms, .robot.is-waving .r-arms {
     transform-box: fill-box; transform-origin: 50% 50%; animation: arms-wave 0.9s ease-in-out; }
 
   /* How to use them: the three little scenes. */
@@ -455,6 +460,7 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes run { 0% { offset-distance: 0%; opacity: 0; } 8%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes card-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes row-rise { from { opacity: 0; transform: translateY(46px) scale(0.75); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes arms-wave { 0%, 40%, 80%, 100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-8px) rotate(-3deg); }
                        60% { transform: translateY(-6px) rotate(3deg); } }
@@ -475,7 +481,7 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 .confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; border: 1.5px solid var(--black); }
 
 @media print {
-  .js-rise .agent-card { opacity: 1 !important; animation: none !important; }
+  .js-rise .agent-card, .work-row .row-stage { opacity: 1 !important; animation: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,12 +1,12 @@
-/* The Agent Library's extras, for /agents and every agent's page. The pages work fully without
-   this script: every agent, every word and every download. It adds the section switches, filters,
-   search, copy buttons, the "Watch it work" player and the motion. It never calls an AI, stores
-   anything or sends anything. With "reduce motion" on, nothing moves: everything shows finished. */
+/* The Agent Library's extras. The pages work fully without this script; it adds the section
+   switches, filters, search, copy buttons, the "Watch it work" player and the motion. It never
+   calls an AI, stores or sends anything. With "reduce motion" on, nothing moves. */
 (() => {
   "use strict";
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = document.body.hasAttribute("data-calm");   // no confetti, jumps or waves
   const watch = (targets, options, seen) => {   // call seen(element, index) as each comes into view, once
     if (!("IntersectionObserver" in window)) return targets.forEach((t) => seen(t, 0));
     const io = new IntersectionObserver((entries) => {
@@ -15,19 +15,15 @@
     targets.forEach((t) => io.observe(t));
   };
 
-  /* Tell screen readers something, politely (the page has a hidden status line for this). */
+  /* Tell screen readers something, politely. */
   const status = $("[data-announce]");
-  function say(text) {
-    if (!status) return;
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 60);
-  }
+  const say = (text) => { if (status) { status.textContent = ""; setTimeout(() => (status.textContent = text), 60); } };
 
   /* Play a class's animation again, even if it's already playing. */
   const again = (el, cls) => { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); };
-  /* A robot's happy jump ("is-happy", in robots.css), or a wave of its arms ("is-waving"). */
+  /* A robot's happy jump (robots.css), or a wave ("is-waving"). */
   function cheer(robot, cls = "is-happy", ms = 1500) {
-    if (!robot || still) return;
+    if (!robot || still || calm) return;
     again(robot, cls);
     clearTimeout(robot[cls]);
     robot[cls] = setTimeout(() => robot.classList.remove(cls), ms);
@@ -56,6 +52,13 @@
     });
   }
 
+  /* At work's row of robots rises into place, one after another, as its band comes into view. */
+  const row = $("[data-work-row]");
+  if (row && !still && "IntersectionObserver" in window) {
+    row.classList.add("will-rise");
+    watch([row], { threshold: 0.3 }, () => row.classList.replace("will-rise", "is-up"));
+  }
+
   /* Browse: the section switches, category chips and search box. One section shows at a time:
      Everyday life to start with, or the one the address points to (/agents#work, or
      /agents#people for a category). The search box looks through both sections. */
@@ -68,7 +71,7 @@
 
     function show(quietly) {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const searching = words.length > 0;   // a search looks through both sections, whatever is chosen
+      const searching = words.length > 0;   // searches both sections
       let shown = 0;
       for (const card of cards) {
         const fits = searching ? words.every((word) => card.dataset.search.includes(word))
@@ -90,8 +93,8 @@
       else announce = setTimeout(() => (count.textContent = said), 400);
     }
 
-    // Choosing a section or chip: the cards slide into their new places (or fade in, without View
-    // Transitions), then wave. The address changes to match, so it can be shared.
+    // Choosing a section or chip: cards slide into place (or fade in), then wave. The address
+    // changes to match, so it can be shared.
     function choose(newSection, newFilter) {
       section = newSection;
       filter = newFilter;
@@ -135,11 +138,10 @@
     if (target) target.scrollIntoView({ behavior: "instant" });
   }
 
-  /* Download: confetti, a happy jump and "Downloaded ✓". The download itself goes ahead
-     straight away, untouched. */
+  /* Download: confetti, a happy jump and "Downloaded ✓"; the download itself goes ahead untouched. */
   const COLOURS = ["#da7757", "#1d3a9c", "#2e5bd8", "#f4b942", "#ffffff"];
   function confetti(from) {
-    if (still || !from.animate) return;
+    if (still || calm || !from.animate) return;
     const box = from.getBoundingClientRect();
     const layer = document.createElement("div");
     layer.className = "confetti";
@@ -193,21 +195,18 @@
         button.textContent = "Copied!";
         say("Copied. Paste it into your AI chat.");
         if (button.closest(".agent-hero")) cheer(heroRobot);
-        else if (!still) again(button, "copy-hop");
+        else if (!still && !calm) again(button, "copy-hop");
         clearTimeout(button.copyTimer);
         button.copyTimer = setTimeout(() => (button.textContent = label), 2000);
       });
     }
   }
 
-  /* Watch it work: a pretend chat, played one example at a time. Nothing here calls an AI: it
-     plays the examples written in agents.json. */
+  /* Watch it work: a pretend chat, one example at a time, from agents.json. It never calls an AI. */
   const player = $("[data-player]");
   if (player) {
-    const pairs = $$("[data-pair]", player);
-    const chips = $$("[data-example]", player);
-    const dots = $("[data-thinking]", player);
-    const bot = $(".player-bot", player);
+    const pairs = $$("[data-pair]", player), chips = $$("[data-example]", player);
+    const dots = $("[data-thinking]", player), bot = $(".player-bot", player);
     let current = 0, run = 0;
 
     const speed = (rate) => bot && bot.getAnimations && bot.getAnimations({ subtree: true }).forEach((a) => (a.playbackRate = rate));
@@ -233,7 +232,7 @@
       const said = $(".said", you), words = said.textContent;
       try {
         reply.classList.add("is-waiting");
-        // Type the message into a copy that screen readers skip; they read the full message.
+        // Type into a copy screen readers skip; they read the full message.
         said.classList.add("visually-hidden");
         const typed = document.createElement("span");
         typed.className = "typed";
@@ -264,7 +263,7 @@
     player.classList.add("is-live");
     $("[data-picker]", player).hidden = false;
     pairs.forEach((p, k) => (p.hidden = k !== 0));
-    watch([player], { threshold: 0.5 }, () => play(current));   // the first time it scrolls into view
+    watch([player], { threshold: 0.5 }, () => play(current));   // when first in view
   }
 
   /* How it works: each step lights up in turn as it comes into view. */

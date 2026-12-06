@@ -699,6 +699,28 @@ def test_the_parade_has_the_six_robots_from_the_brief():
     assert art.count("data-front") == 1 and 'class="wire' in art and 'class="pulse' in art
 
 
+def test_the_work_robots_rise_one_after_another():
+    """At work's row: each robot knows its place (--i), so they rise into view in turn. The rising
+    only happens when motion is welcome; otherwise the row simply stands there."""
+    page = client.get("/agents").text
+    row = re.search(r'<div class="work-row" aria-hidden="true" data-work-row>(.*?)</div>', page, flags=re.S).group(1)
+    assert re.findall(r'<span class="row-stage" style="--i:(\d+)">', row) == [str(i) for i in range(len(library.WORK_ROW))]
+    css = (ROOT / "scout" / "static" / "library" / "library.css").read_text(encoding="utf-8")
+    assert ".work-row.is-up .row-stage { animation: row-rise" in css and "row-rise" not in without_motion_blocks(css).replace(
+        "@keyframes row-rise", "")
+    script = (ROOT / "scout" / "static" / "library" / "library.js").read_text(encoding="utf-8")
+    assert 'row.classList.add("will-rise")' in script and "!still" in script
+
+
+def test_a_calm_page_skips_the_celebrations():
+    """On a calm agent's page, the script skips confetti, jumps and waves, and the cards don't wave."""
+    script = (ROOT / "scout" / "static" / "library" / "library.js").read_text(encoding="utf-8")
+    assert 'const calm = document.body.hasAttribute("data-calm")' in script
+    assert "if (!robot || still || calm) return;" in script and "if (still || calm || !from.animate) return;" in script
+    css = (ROOT / "scout" / "static" / "library" / "library.css").read_text(encoding="utf-8")
+    assert "body:not([data-calm]) .agent-card:is(:hover, :focus-within) .r-arms" in css
+
+
 def test_the_robot_can_travel_from_card_to_page():
     css = (ROOT / "scout" / "static" / "library" / "library.css").read_text(encoding="utf-8")
     assert "@view-transition { navigation: auto; }" in css
