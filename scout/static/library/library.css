@@ -336,6 +336,7 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 .agent-hero h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(3.2rem, 9vw, 6.4rem); }
 .agent-hero h1 .w { color: var(--white); }
 .agent-hero h1 .b { color: var(--blue); }
+.agent-hero h1 .w + .b { font-size: 0.6em; letter-spacing: -0.03em; line-height: 1; margin-top: 0.12em; }   /* "the Bill Buster" */
 .agent-hero .subtitle { margin: 1.1rem 0 1.8rem; }
 .hero-note { margin: 1.1rem 0 0; font-weight: 500; }
 .hero-robot { max-width: 23rem; width: 100%; margin: 0 auto; }

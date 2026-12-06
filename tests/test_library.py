@@ -418,12 +418,13 @@ def meta(page: str, attribute: str, name: str) -> str:
 
 @pytest.mark.parametrize("agent", AGENTS, ids=SLUGS)
 def test_every_agent_has_a_page(agent):
-    slug, name, tagline = agent["slug"], html.escape(agent["name"]), html.escape(agent["tagline"])
+    slug, name, tagline = agent["slug"], html.escape(full_name(agent)), html.escape(agent["tagline"])
     reply = client.get(f"/agents/{slug}")
     assert reply.status_code == 200 and reply.headers["cache-control"] == "no-cache"
     page = reply.text
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, flags=re.S).group(1)
-    assert re.sub(r"<[^>]+>", "", h1).strip() == name
+    assert re.sub(r"<[^>]+>", "", h1).strip() == name   # "Billie the Bill Buster"
+    assert f'<span class="w">{html.escape(agent["firstName"])}</span>' in h1
     assert f"<title>{name}: {tagline} | Agent Library</title>" in page
     assert meta(page, "name", "description") == tagline
     assert meta(page, "property", "og:description") == tagline
@@ -439,6 +440,17 @@ def test_every_agent_has_a_page(agent):
     # ...and the download and the instructions are plain links.
     assert f'href="/agents/{slug}/download"' in page and f'href="/agents/{slug}/SKILL.md"' in page
     assert f"<code>{slug}.zip</code>" in page
+    # The breadcrumb: Agent Library › its section › its category, each a link back to that part.
+    category = CATEGORY[agent["category"]]
+    section = next(s for s in SECTIONS if s["id"] == category["section"])
+    crumbs = re.search(r'<nav class="crumbs" aria-label="Breadcrumb">(.*?)</nav>', page, flags=re.S).group(1)
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', crumbs) == [
+        ("/agents", "Agent Library"), (f"/agents#{section['id']}", html.escape(section["name"])),
+        (f"/agents#{category['id']}", html.escape(category["name"]))]
+    # The example chats are between You and the agent's first name.
+    assert page.count(f'<b class="who">{html.escape(agent["firstName"])}</b>') == len(agent["examples"])
+    # At work, there's an extra line about employers' rules.
+    assert (html.escape(library.WORK_RULES) in page) == (section["id"] == "work")
 
 
 def test_agent_page_reads_in_order():
@@ -453,7 +465,7 @@ def test_agent_page_reads_in_order():
     assert titles == ["What it does", "Watch it work", "How it works", "Try this first", "Add it to your AI",
                       "Good to know", html.escape(f"More in {category}")]
     assert '<nav class="crumbs" aria-label="Breadcrumb">' in page
-    assert '<a href="/agents">Agent Library</a>' in page and f'#cat-{agent["category"]}">' in page
+    assert '<a href="/agents">Agent Library</a>' in page and f'href="/agents#{agent["category"]}">' in page
     assert "An illustration of the kind of help you&#x27;ll get." in page or "An illustration of the kind of help you'll get." in page
     assert "AI can make mistakes, so check anything important. This is general help, not professional advice." in page
     assert page.index("<footer>") > page.index("All agents</a>")
@@ -484,6 +496,30 @@ def test_the_big_robot_is_a_picture_and_the_rest_are_hidden():
     for other in others:
         assert f'href="/agents/{other["slug"]}"' in page
     assert f'href="/agents/{agent["slug"]}"' not in page   # it doesn't list itself under "More in"
+
+
+def test_every_work_agent_reminds_people_of_their_employers_rules():
+    """Agents in the At work section tell people to follow their employer's rules on using AI, in
+    their instructions and on their page. Everyday agents don't need to."""
+    for agent in in_section("work"):
+        skill = (LIBRARY / agent["slug"] / "SKILL.md").read_text(encoding="utf-8")
+        assert "follow their employer's rules on using AI tools" in skill, agent["slug"]
+    good = lambda slug: re.search(r'<section class="good".*?</section>', client.get(f"/agents/{slug}").text, flags=re.S).group(0)
+    assert html.escape(library.WORK_RULES) in good(in_section("work")[0]["slug"])
+    assert html.escape(library.WORK_RULES) not in good(in_section("life")[0]["slug"])
+
+
+def test_a_calm_agent_has_a_quieter_page(tmp_path, monkeypatch):
+    """An agent for a sad or worrying job is marked "calm" in agents.json: its page skips the
+    confetti and jumping (library.js checks for data-calm)."""
+    assert '<body class="agent-page">' in client.get("/agents/party-planner").text
+    shutil.copytree(LIBRARY, tmp_path / "library")
+    data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
+    next(a for a in data["agents"] if a["slug"] == "appointment-prep")["calm"] = True
+    (tmp_path / "library" / "agents.json").write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
+    assert '<body class="agent-page" data-calm>' in client.get("/agents/appointment-prep").text
+    assert '<body class="agent-page">' in client.get("/agents/party-planner").text
 
 
 @pytest.mark.parametrize("path", [
@@ -527,7 +563,7 @@ def test_agent_page_words_are_escaped(tmp_path, monkeypatch):
 
     page = client.get("/agents/sneaky").text
     assert "<script>alert" not in page
-    for unsafe in ["<img src=x", "<u>", "<em>", "<s>", "<i>1</i>", "<b>Money</b>", "</pre><script>"]:
+    for unsafe in ["<img src=x", "<u>", "<em>", "<s>", "<i>1</i>", "<b>Money</b>", "</pre><script>", "<i>Sly</i>"]:
         assert unsafe not in page, unsafe
     assert 'aria-label="&quot;&gt;&lt;script&gt;alert(3)&lt;/script&gt;"' in page
     assert "{{FOOTER}}" in page and page.count("<footer>") == 1

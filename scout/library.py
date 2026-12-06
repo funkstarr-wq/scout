@@ -43,6 +43,9 @@ WORK_ROW = ("product-manager", "scrum-master", "ux-designer", "spreadsheet-wizar
             "team-leader-coach", "social-media-manager", "trades-office-manager")
 BOB_SECONDS = 3.2   # one robot bob in robots.css; neighbours start at different points of it
 TICKER_LETTERS_PER_SECOND = 5.2   # the ticker's speed, so more names make a longer loop, not a faster one
+# Under "Good to know" on the page of every agent in the At work section.
+WORK_RULES = ("Follow your employer's rules on using AI tools, and leave out confidential information and "
+              "other people's personal details.")
 
 
 def site() -> str:
@@ -364,8 +367,8 @@ def chip_label(text: str, most: int = 36) -> str:
 
 def examples(agent: dict) -> tuple[str, str]:
     """The example chats: a chip for each, and each pair of messages. Without JavaScript every
-    pair shows, as plain "You" and "{name}" messages; the script plays one at a time."""
-    name = esc(agent["name"])
+    pair shows, as plain "You" and "{first name}" messages; the script plays one at a time."""
+    name = esc(first_name(agent))
     chips, pairs = [], []
     for i, example in enumerate(agent["examples"]):
         chips.append(f'<button type="button" class="chip-btn" data-example="{i}" aria-pressed="{str(i == 0).lower()}">'
@@ -390,24 +393,31 @@ def agent_page(slug: str) -> str | None:
     agent = cat.find(slug)
     if agent is None:
         return None
-    category = cat.category[agent["category"]]
-    name, tagline, base = agent["name"], agent["tagline"], site()
+    category, section = cat.category[agent["category"]], cat.section_of(agent)
+    name, tagline, base = full_name(agent), agent["tagline"], site()
     chips_html, pairs_html = examples(agent)
     others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
     more_title = f"More in {category['name']}"
     if not others:   # the only agent in its category: suggest the first few from the rest of the library
         others, more_title = [a for a in cat.agents if a["slug"] != slug][:3], "More agents"
     first = cat.agents.index(others[0]) if others else 0
-    first_words, _, last_word = name.rpartition(" ")   # set like the cover: white, then the last word in blue
+    # Set like the cover: the first name in white, then "the Bill Buster" in blue.
+    if agent.get("firstName", "").strip():
+        title = f'<span class="w">{esc(first_name(agent))}</span> <span class="b">the {esc(agent["name"])}</span>'
+    else:
+        title = f'<span class="b">{esc(agent["name"])}</span>'
     return fill(
         "agent.html",
         TITLE=esc(f"{name}: {tagline} | Agent Library"),
         NAME=esc(name),
-        NAME_TITLE=(f'<span class="w">{esc(first_words)}</span> ' if first_words else "") + f'<span class="b">{esc(last_word)}</span>',
+        NAME_TITLE=title,
+        CALM=" data-calm" if agent.get("calm") is True else "",
         TAGLINE=esc(tagline),
         SLUG=esc(slug),
         CANONICAL=esc(f"{base}/agents/{slug}"),
         SITE=esc(base),
+        SECTION=esc(section["name"]),
+        SECTION_ID=esc(section["id"]),
         CATEGORY=esc(category["name"]),
         CATEGORY_ID=esc(category["id"]),
         TOPBAR=top_bar(on_library=False),
@@ -421,6 +431,7 @@ def agent_page(slug: str) -> str | None:
         STARTER=esc(agent["starter"]),
         ADD_TO_AI=add_to_ai(agent),
         GOOD_TO_KNOW=esc(agent["goodToKnow"]),
+        AT_WORK=f"<p>{esc(WORK_RULES)}</p>" if section["id"] == "work" else "",
         MORE_TITLE=esc(more_title),
         MORE="".join(card(cat, other, first + i, level=3) for i, other in enumerate(others)),
         FOOTER=footer(on_library=False),
