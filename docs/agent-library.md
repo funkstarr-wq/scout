@@ -100,7 +100,7 @@ the top of its `SKILL.md` that tells the AI its name. The tests check that all t
    | `calm` | Leave it out for most agents. Add `"calm": true` for one that helps with something sad or worrying (see below). |
 
    The categories, by section (the full list, with their names, is near the top of `agents.json`):
-   - **Everyday life:** `money`, `home`, `food-health`, `life-admin`, `travel-learning`
+   - **Everyday life:** `money`, `home`, `food-health`, `life-admin`, `paperwork`, `travel-learning`
    - **At work:** `product-projects`, `design-content`, `admin-ops`, `people`, `marketing-sales`,
      `business`, `career`
 
@@ -112,8 +112,8 @@ the top of its `SKILL.md` that tells the AI its name. The tests check that all t
    style as the other robots."* Claude Code knows to keep the parts that make robots move, and to
    keep each robot hidden from screen readers (the agent's name beside it says who it is).
 8. **List it in `scout/library/READ-ME-FIRST.md`,** under its section and category, in the same
-   style as the others (its full name in bold, its folder, then its tagline), and change "The full
-   library has 60 agents" to the new total.
+   style as the others (its full name in bold, its folder, then its tagline), and change the number
+   in "The full library has … agents" to the new total.
 9. **Run the tests:**
    ```bash
    python -m pytest -q

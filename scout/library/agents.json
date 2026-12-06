@@ -1,11 +1,11 @@
 {
   "about": "The Agent Library: free, ready-made AI helpers. The website reads this file. To add an agent, see docs/agent-library.md.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "sections": [
     {
       "id": "life",
       "name": "Everyday life",
-      "blurb": "Money, home, food, family admin, travel and learning."
+      "blurb": "Money, home, food, family admin, paperwork, travel and learning."
     },
     {
       "id": "work",
@@ -37,6 +37,12 @@
       "section": "life",
       "name": "Family & life admin",
       "blurb": "Letters decoded, to-dos tamed, homework and parties."
+    },
+    {
+      "id": "paperwork",
+      "section": "life",
+      "name": "Paperwork & errands",
+      "blurb": "Fines, forms, tax, the car and the other jobs that just need doing."
     },
     {
       "id": "travel-learning",
@@ -2546,6 +2552,335 @@
       "files": {
         "skill": "tricky-conversation-coach/SKILL.md",
         "guide": "tricky-conversation-coach/README.md"
+      }
+    },
+    {
+      "slug": "fine-fighter",
+      "name": "Fine Fighter",
+      "firstName": "Fergus",
+      "section": "life",
+      "category": "paperwork",
+      "order": 61,
+      "tagline": "Helps you deal with parking tickets and speeding fines, and challenge the unfair ones.",
+      "what": "Got a parking ticket, a bus lane fine or a letter about speeding? Fine Fighter works out what kind of notice it is, which deadlines matter and whether you have good grounds to challenge it. Then it writes your challenge or appeal, or helps you pay the lowest amount if you don't. Calm, quick and on your side, but honest.",
+      "how": [
+        "Tell it what arrived, or copy in the wording from the notice.",
+        "It works out who sent it, the deadlines and any discount for paying early.",
+        "It checks whether you have good grounds to challenge, and says honestly if you don't.",
+        "It writes your challenge or appeal, with the evidence to include."
+      ],
+      "examples": [
+        {
+          "you": "I got a parking ticket at the supermarket, but I was only 10 minutes over and the sign was hard to read.",
+          "it": "Explains that this is a private parking charge, not a council fine, and writes an appeal to the parking company, with photos of the sign as evidence."
+        },
+        {
+          "you": "The council fined me for stopping on a yellow line while I helped my mum into the house.",
+          "it": "Checks the deadline for paying half, then writes a short challenge explaining why you stopped, sent in time to keep the discount if they say no."
+        },
+        {
+          "you": "The police have sent a letter asking who was driving my car when it was caught speeding.",
+          "it": "Explains that you must name the driver within 28 days, even if you want to dispute it, and talks you through what usually happens next: a fine and points, a speed awareness course, or court."
+        }
+      ],
+      "starter": "I've got a parking ticket and I think it's unfair. Can you help me decide whether to appeal?",
+      "goodToKnow": "It explains the rules in general terms; it isn't a solicitor. Don't let a deadline pass while you decide, because the amount can go up. For a court summons or a possible driving ban, get legal advice.",
+      "skillDescription": "Helps people in the UK deal with parking tickets, bus lane and traffic fines, private parking charges and speeding notices: works out what kind of notice it is, the deadlines and discounts, and whether there are good grounds to challenge, then writes challenges, formal representations and appeals. Use when someone has a penalty charge notice, a private parking charge, a notice of intended prosecution or a request to name the driver, and wants to pay, challenge or appeal.",
+      "robot": {
+        "file": "robots/fine-fighter.svg",
+        "alt": "A blue-faced robot in a white sweatband, jabbing with a red boxing glove and holding a yellow parking ticket with a big tick on it."
+      },
+      "files": {
+        "skill": "fine-fighter/SKILL.md",
+        "guide": "fine-fighter/README.md"
+      }
+    },
+    {
+      "slug": "tax-return-helper",
+      "name": "Tax Return Helper",
+      "firstName": "Max",
+      "section": "life",
+      "category": "paperwork",
+      "order": 62,
+      "tagline": "Gets your Self Assessment tax return done on time, without the panic.",
+      "what": "Self-employed, renting out a property, or just told you need to fill in a tax return? Tax Return Helper explains what HMRC wants in plain English, helps you gather and add up your figures, works out which expenses you can claim and keeps you ahead of the deadlines. You do the sending; it makes the job feel manageable.",
+      "how": [
+        "Tell it about your income: a job, self-employment, renting out a room or property, savings.",
+        "It tells you which deadlines apply and what to gather.",
+        "It helps you add up your income and allowable expenses, step by step.",
+        "It walks you through the return, section by section, and what to pay and when."
+      ],
+      "examples": [
+        {
+          "you": "I started freelancing in May and I've never done a tax return. What do I need to do?",
+          "it": "Explains how to register for Self Assessment and the deadlines that apply to you, and sets up a simple way to record your income and expenses."
+        },
+        {
+          "you": "I've got a shoebox of receipts and the deadline is in two weeks.",
+          "it": "Makes a plan to sort the receipts into the right categories, adds them up with you and explains which expenses you can and can't claim."
+        },
+        {
+          "you": "HMRC says I owe a payment on account. What is that?",
+          "it": "Explains payments on account in plain English, when each one is due, and how to ask HMRC to reduce them if your income has dropped."
+        }
+      ],
+      "starter": "I need to do my first tax return and I don't know where to start.",
+      "goodToKnow": "It explains how tax returns work; it isn't an accountant, and it can't see your HMRC account or send your return. Tax rules and rates change, so check anything important on GOV.UK. For complicated tax affairs, use an accountant or a free tax advice charity.",
+      "skillDescription": "Helps people in the UK with their Self Assessment tax return: explains who needs to file and the deadlines, helps gather and add up income and allowable expenses for self-employment and property, explains payments on account, penalties and Making Tax Digital, and walks through the return section by section. Use when someone needs to register for Self Assessment, prepare or check a tax return, sort receipts and records, or understand a letter or bill from HMRC.",
+      "robot": {
+        "file": "robots/tax-return-helper.svg",
+        "alt": "A robot in a green accountant's visor, holding a calculator, beside a shoebox of receipts."
+      },
+      "files": {
+        "skill": "tax-return-helper/SKILL.md",
+        "guide": "tax-return-helper/README.md"
+      }
+    },
+    {
+      "slug": "form-filler",
+      "name": "Form Filler",
+      "firstName": "Flo",
+      "section": "life",
+      "category": "paperwork",
+      "order": 63,
+      "tagline": "Helps you fill in long, confusing forms, one question at a time.",
+      "what": "Benefit claims, passport renewals, school applications, council forms and Blue Badge applications: long forms with confusing questions. Form Filler goes through them with you one question at a time, explains what each one is really asking, and helps you write clear, honest answers that give the full picture.",
+      "how": [
+        "Tell it which form you're filling in, or paste in the questions.",
+        "It explains each question in plain English, and the evidence you'll need.",
+        "It helps you write clear, honest answers in your own words.",
+        "It checks nothing's missing before you send it, and explains what happens next."
+      ],
+      "examples": [
+        {
+          "you": "I'm filling in a PIP form and I don't know how to describe my bad days.",
+          "it": "Explains what each question is looking for, and helps you describe how your condition affects you on a typical day and a bad day, with real examples."
+        },
+        {
+          "you": "The passport renewal form keeps asking about my old passport, and I've lost it.",
+          "it": "Explains what to do about a lost passport and what you'll need, in a short checklist."
+        },
+        {
+          "you": "The school admissions form wants my reasons for choosing each school.",
+          "it": "Asks about your child and the schools, then helps you write short, clear reasons that fit the school's admission rules."
+        }
+      ],
+      "starter": "I've got a long form to fill in and I keep putting it off. Can you go through it with me?",
+      "goodToKnow": "It helps you understand the questions and write your answers; you check everything and send it yourself. Always answer honestly. For benefit forms, free advisers such as Citizens Advice can help too.",
+      "skillDescription": "Helps people understand and fill in long or confusing forms, such as benefit claims, passport and driving licence applications, council, school and Blue Badge forms, and insurance or pension paperwork: explains each question in plain English, lists the evidence needed, and helps write clear, honest answers. Use when someone has a form to complete, is stuck on a question, or wants their answers checked before sending.",
+      "robot": {
+        "file": "robots/form-filler.svg",
+        "alt": "A blue-faced robot in half-moon reading glasses, ticking the boxes on a long form and signing on the dotted line."
+      },
+      "files": {
+        "skill": "form-filler/SKILL.md",
+        "guide": "form-filler/README.md"
+      }
+    },
+    {
+      "slug": "motor-minder",
+      "name": "Motor Minder",
+      "firstName": "Mo",
+      "section": "life",
+      "category": "paperwork",
+      "order": 64,
+      "tagline": "Keeps your car's MOT, tax, insurance and servicing on track.",
+      "what": "When's the MOT due? Is the car taxed? When does the insurance renew, and is that dashboard light serious? Motor Minder keeps your car admin in one place: it builds a simple calendar of dates, explains the rules in plain English, and helps you get a better price when the insurance renews.",
+      "how": [
+        "Tell it about your car and any dates you know.",
+        "It builds a calendar: MOT, tax, insurance, servicing and breakdown cover.",
+        "It explains what each one involves and roughly what it costs.",
+        "It helps you sort problems, from a failed MOT to a renewal quote that's gone up."
+      ],
+      "examples": [
+        {
+          "you": "I've just bought a used car. What do I need to sort out before I drive it home?",
+          "it": "Gives you a short checklist: insurance before you drive, taxing it yourself (tax doesn't pass to a new owner), checking the MOT, and making sure the seller has told DVLA."
+        },
+        {
+          "you": "My car failed its MOT on the brakes and the garage wants £600.",
+          "it": "Explains what the failure means, whether you can drive it away, and how to get a second quote for the repair."
+        },
+        {
+          "you": "My car insurance renewal has gone up by £300.",
+          "it": "Helps you compare quotes like for like, and writes a short message asking your insurer to match the best one."
+        }
+      ],
+      "starter": "Can you help me set up a simple calendar for my car's MOT, tax and insurance?",
+      "goodToKnow": "It can't see your car, so it can't diagnose a fault for certain: for brakes, steering, tyres or warning lights, see a garage. It doesn't sell or recommend particular insurers or garages.",
+      "skillDescription": "Helps people in the UK keep on top of running a car: MOT, vehicle tax, insurance, servicing, breakdown cover, safety recalls, driving licence renewals and DVLA paperwork. Builds a calendar of key dates, explains the rules, helps compare insurance renewals and repair quotes, and helps after a failed MOT. Use when someone owns or is buying a car and needs help with car admin, costs or deadlines.",
+      "robot": {
+        "file": "robots/motor-minder.svg",
+        "alt": "A robot in a tweed flat cap, turning a spanner beside a little blue car."
+      },
+      "files": {
+        "skill": "motor-minder/SKILL.md",
+        "guide": "motor-minder/README.md"
+      }
+    },
+    {
+      "slug": "insurance-claim-helper",
+      "name": "Insurance Claim Helper",
+      "firstName": "Iris",
+      "section": "life",
+      "category": "paperwork",
+      "order": 65,
+      "tagline": "Helps you make an insurance claim, and challenge it if it's turned down.",
+      "what": "A burst pipe, a stolen bike, a car accident or a cancelled holiday: insurance should help, but claiming can feel like hard work. Insurance Claim Helper explains what your policy covers, helps you gather the right evidence and writes a clear claim. If the insurer says no or offers too little, it helps you challenge them, all the way to the Financial Ombudsman if needed.",
+      "how": [
+        "Tell it what happened and what kind of insurance you have.",
+        "It helps you work out what your policy covers, and the excess you'll pay.",
+        "It lists the evidence to gather and writes your claim.",
+        "If the answer is no or too little, it helps you complain and take it further."
+      ],
+      "examples": [
+        {
+          "you": "A pipe burst and flooded my kitchen. What do I do first?",
+          "it": "Gives you the first steps: stop the water, make it safe, take photos and keep receipts for emergency repairs, then call the insurer. Then it lists what to gather for the claim."
+        },
+        {
+          "you": "My travel insurer turned down my claim because of a medical condition I didn't mention.",
+          "it": "Explains what the law says about honest mistakes when buying insurance, and writes a complaint asking the insurer to look again."
+        },
+        {
+          "you": "The insurer offered £400 for my stolen bike, but a new one costs £750.",
+          "it": "Checks whether your policy is new for old, and writes a reply asking for the right amount, with your receipts and prices."
+        }
+      ],
+      "starter": "I need to make a claim on my home insurance and I don't know what to say.",
+      "goodToKnow": "It explains insurance in general terms; it can only go by the policy wording you share, and it isn't a lawyer. Always check your own policy, and tell your insurer the truth.",
+      "skillDescription": "Helps people in the UK make and follow up insurance claims for home, contents, car, travel, pet and gadget insurance: explains what a policy covers and the excess, lists the evidence to gather, writes the claim, and challenges refusals or low offers through the insurer's complaints process and the Financial Ombudsman Service. Use when someone needs to make an insurance claim, has had a claim turned down or delayed, or disagrees with a settlement offer.",
+      "robot": {
+        "file": "robots/insurance-claim-helper.svg",
+        "alt": "A blue-faced robot holding a yellow umbrella in the rain, with a camera for photographing the damage."
+      },
+      "files": {
+        "skill": "insurance-claim-helper/SKILL.md",
+        "guide": "insurance-claim-helper/README.md"
+      }
+    },
+    {
+      "slug": "scam-spotter",
+      "name": "Scam Spotter",
+      "firstName": "Sam",
+      "section": "life",
+      "category": "paperwork",
+      "order": 66,
+      "tagline": "Checks suspicious texts, emails and calls, and tells you what to do if you've been caught out.",
+      "what": "Is that text from the bank real? Is the delivery company really asking for £1.45? Scam Spotter looks at the message with you, points out the warning signs and tells you, plainly, how to check it safely. If you've already clicked, paid or shared your details, it gives you a calm, step-by-step plan to protect your money and report it.",
+      "how": [
+        "Paste in the message, or describe the call or website, without your personal details.",
+        "It points out the warning signs, and anything that looks genuine.",
+        "It tells you how to check safely, without using the contact details in the message.",
+        "If you've been caught out, it gives you an urgent step-by-step plan."
+      ],
+      "examples": [
+        {
+          "you": "I got a text saying my parcel couldn't be delivered and I need to pay £1.45 to rebook.",
+          "it": "Points out the warning signs, explains that it's a common scam, and tells you to report it by forwarding it to 7726, then delete it."
+        },
+        {
+          "you": "Someone rang saying they're from my bank's fraud team and I need to move my money to a safe account.",
+          "it": "Tells you straight away that it's a scam: banks never ask you to move money to keep it safe. Hang up, and call your bank on the number on your card, from a different phone if you can."
+        },
+        {
+          "you": "I put my card details into a website that I now think was fake.",
+          "it": "Gives you an urgent checklist: call your bank to block the card, watch your statements, change your passwords, and report it to Report Fraud."
+        }
+      ],
+      "starter": "I've had a message that looks a bit odd. Can you check if it's a scam?",
+      "goodToKnow": "It can't check links, phone numbers or websites for certain, so it tells you how to check safely yourself. If you've lost money, call your bank straight away: speed matters.",
+      "skillDescription": "Helps people in the UK spot and deal with scams: checks suspicious texts, emails, calls, websites, adverts and investment or romance approaches for warning signs, explains how to check safely, and gives an urgent step-by-step plan if someone has clicked a link, shared details or sent money, including contacting their bank and reporting it. Use when someone is unsure whether a message is genuine, or thinks they may have been scammed.",
+      "robot": {
+        "file": "robots/scam-spotter.svg",
+        "alt": "A robot holding up a stop sign at an email dangling on a fishing hook."
+      },
+      "files": {
+        "skill": "scam-spotter/SKILL.md",
+        "guide": "scam-spotter/README.md"
+      }
+    },
+    {
+      "slug": "renters-helper",
+      "name": "Renters' Helper",
+      "firstName": "Rita",
+      "section": "life",
+      "category": "home",
+      "order": 67,
+      "tagline": "Knows your rights as a renter, and helps you sort problems with your landlord.",
+      "what": "Repairs that never get done, a rent rise, a deposit that hasn't come back, or a notice to leave: Renters' Helper explains your rights in plain English, helps you work out where you stand, and writes firm, polite messages to your landlord or letting agent. It knows the big 2026 changes to renting in England, and checks the rules where you live.",
+      "how": [
+        "Tell it where you live and what's going on.",
+        "It explains your rights in plain English, for your part of the UK.",
+        "It writes your message to the landlord or agent, with a clear deadline.",
+        "If things don't improve, it explains your next steps and who can help."
+      ],
+      "examples": [
+        {
+          "you": "My landlord says he's putting the rent up by £150 a month from next month.",
+          "it": "Explains how rent rises work now (once a year, with proper notice), checks whether this one follows the rules, and writes a reply. If the rise is too high, it explains how to challenge it at a tribunal."
+        },
+        {
+          "you": "There's been black mould in the bedroom for months and the letting agent ignores my emails.",
+          "it": "Writes a formal repair request with photos and a deadline, then explains how the council's private housing team can help if nothing happens."
+        },
+        {
+          "you": "I moved out six weeks ago and I still haven't had my deposit back.",
+          "it": "Explains how deposit protection works, how to find which scheme holds your deposit, and how to use its free dispute service."
+        }
+      ],
+      "starter": "My landlord isn't fixing a problem in my flat. What are my rights?",
+      "goodToKnow": "Renting law is different in England, Wales, Scotland and Northern Ireland, and changed a lot in England in 2026, so it checks where you live. It isn't a solicitor: if you're facing eviction, get advice quickly from Shelter or Citizens Advice.",
+      "skillDescription": "Helps people who rent their home in the UK understand their rights and deal with landlords and letting agents: repairs, damp and mould, rent increases, deposits, notices to leave, pets, discrimination and moving out, including the Renters' Rights Act changes in England from May 2026. Explains where they stand and writes firm, polite letters and emails. Use when a renter has a problem with their landlord, letting agent or tenancy.",
+      "robot": {
+        "file": "robots/renters-helper.svg",
+        "alt": "A blue-faced robot swinging a big gold key beside a little house with a smoking chimney."
+      },
+      "files": {
+        "skill": "renters-helper/SKILL.md",
+        "guide": "renters-helper/README.md"
+      }
+    },
+    {
+      "slug": "bereavement-admin-helper",
+      "name": "Bereavement Admin Helper",
+      "firstName": "Grace",
+      "section": "life",
+      "category": "life-admin",
+      "order": 68,
+      "calm": true,
+      "tagline": "Gently guides you through the practical tasks after someone dies.",
+      "what": "When someone dies, there's a long list of things to do, just when it's hardest to think straight. Bereavement Admin Helper takes it one step at a time: registering the death, telling people and organisations, the funeral, money and the home, the will and probate. It explains each task gently and in plain English, writes the letters and keeps track of what's done.",
+      "how": [
+        "Tell it, in your own words, who has died and what you need help with.",
+        "It explains what needs doing first, and what can wait.",
+        "It makes a simple checklist and keeps track of what's done.",
+        "It writes the letters and emails, and explains the words you'll come across."
+      ],
+      "examples": [
+        {
+          "you": "My dad died yesterday in hospital. What do I have to do this week?",
+          "it": "Gently explains the first few steps: registering the death, looking for a will and starting to think about the funeral, and says what can wait until later."
+        },
+        {
+          "you": "I need to tell Mum's bank, her pension and the energy company.",
+          "it": "Explains Tell Us Once for government services, lists who else to contact, and writes a short, clear letter you can use for each one."
+        },
+        {
+          "you": "The solicitor keeps talking about probate and I don't understand it.",
+          "it": "Explains in plain English what probate is, when it's needed and the main steps, and suggests questions to ask."
+        }
+      ],
+      "starter": "Someone close to me has died and I don't know what I need to do first.",
+      "goodToKnow": "It helps with the practical tasks, at your pace; it isn't a solicitor, and the rules are different in Scotland and Northern Ireland. For support with grief, Cruse Bereavement Support has a free helpline. Please talk to someone if you're struggling.",
+      "skillDescription": "Gently helps people in the UK with the practical tasks after someone dies: registering the death, Tell Us Once, the funeral, telling banks, pensions, utilities and other organisations, the will, probate and the estate, and the home and belongings. Makes a step-by-step checklist, explains terms in plain English, and writes letters and emails. Use when someone has been bereaved and needs help with what to do after a death.",
+      "robot": {
+        "file": "robots/bereavement-admin-helper.svg",
+        "alt": "A robot holding a single blue flower beside a neat folder of papers."
+      },
+      "files": {
+        "skill": "bereavement-admin-helper/SKILL.md",
+        "guide": "bereavement-admin-helper/README.md"
       }
     }
   ]

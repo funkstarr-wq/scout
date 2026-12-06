@@ -1,0 +1,26 @@
+<svg class="robot robot--scam-spotter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-float">
+    <path d="M34 16 V98" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="10" y="112" width="48" height="34" rx="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M10 115 L34 133 L58 115" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M34 98 v18 a7 7 0 0 1 -14 0 v-3" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 98 v18 a7 7 0 0 1 -14 0 v-3" fill="none" stroke="#dfe5f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="114" r="8" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M55 110 v4 M55 118 v0.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M210 150 V206" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g class="a-beat">
+    <polygon points="232.2,137.2 219.2,150.2 200.8,150.2 187.8,137.2 187.8,118.8 200.8,105.8 219.2,105.8 232.2,118.8" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <polygon points="227.6,135.3 217.3,145.6 202.7,145.6 192.4,135.3 192.4,120.7 202.7,110.4 217.3,110.4 227.6,120.7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    <text x="210" y="133" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="13" fill="#ffffff">STOP</text>
+  </g>
+</g></svg>

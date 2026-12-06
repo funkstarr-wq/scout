@@ -408,6 +408,25 @@ def test_the_read_me_first_note_and_agents_json_keep_up_with_the_agents():
         assert agent["skillDescription"] == description, f"{agent['slug']}: skillDescription differs from SKILL.md"
 
 
+def test_agents_in_a_section_share_house_rules_and_each_guide_matches_its_page():
+    """Every agent in a section ends with the same house rules, word for word. And each agent's
+    README.md (the guide in its download) says what its web page says (from agents.json), so a new
+    agent added by following docs/agent-library.md matches the others."""
+    for section in SECTIONS:
+        endings = {(LIBRARY / a["slug"] / "SKILL.md").read_text(encoding="utf-8").partition("\n## House rules")[2]
+                   for a in in_section(section["id"])}
+        assert len(endings) == 1 and "" not in endings, f"{section['name']}: an agent's house rules differ from the others'"
+    for agent in AGENTS:
+        slug, name = agent["slug"], agent["name"]
+        readme = (LIBRARY / slug / "README.md").read_text(encoding="utf-8")
+        steps = "\n".join(f"{i}. {step}" for i, step in enumerate(agent["how"], 1))
+        tries = "\n\n".join(f'**You:** "{e["you"]}"\n\n**{name}:** {e["it"]}' for e in agent["examples"])
+        for part in (f"\n> {agent['tagline']}\n", f"## What it does\n{agent['what']}\n", f"## How it works\n{steps}\n",
+                     f"## Try it\n{tries}\n", f"\n> {agent['starter']}\n", f"## Good to know\n{agent['goodToKnow']}\n",
+                     f"Choose the `{slug}.zip` file", f"Claude uses {name} when it fits"):
+            assert part in readme, f"{slug}: README.md doesn't match agents.json here: {part.strip()[:60]}"
+
+
 def test_every_robot_is_hidden_from_screen_readers():
     for slug in SLUGS:
         svg = (LIBRARY / "robots" / f"{slug}.svg").read_text(encoding="utf-8")

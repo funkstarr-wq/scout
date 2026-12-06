@@ -1,0 +1,24 @@
+<svg class="robot robot--motor-minder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M62 100 C60 74 92 66 122 66 C154 66 182 78 180 100 Z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M84 86 l8 -4 M104 78 l8 -2 M132 78 l8 2 M152 84 l8 4" fill="none" stroke="#c15f3c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 98 Q122 128 180 98 Q122 108 64 98 Z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="122" cy="67" r="4" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-wiggle" style="--o:50% 100%">
+    <path d="M196 112 v10 a10 10 0 0 0 20 0 v-10 M206 132 V198" fill="none" stroke="#141414" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 112 v10 a10 10 0 0 0 20 0 v-10 M206 132 V198" fill="none" stroke="#dfe5f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="a-bounce">
+    <path d="M16 206 L26 188 h28 L64 206 Z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M40 188 V206" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <rect x="4" y="204" width="70" height="20" rx="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="66" cy="212" r="3.5" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="22" cy="226" r="8" fill="#141414"/><circle cx="22" cy="226" r="3" fill="#dfe5f0"/>
+    <circle cx="58" cy="226" r="8" fill="#141414"/><circle cx="58" cy="226" r="3" fill="#dfe5f0"/>
+  </g>
+</g></svg>

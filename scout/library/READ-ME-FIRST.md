@@ -3,7 +3,7 @@
 Thanks for downloading from the Agent Library! Each folder in this download is one agent: a set of
 instructions that turns a general AI assistant into a specialist, a bit like a recipe card.
 
-The full library has 60 agents, listed below. Depending on which download you chose, this zip
+The full library has 68 agents, listed below. Depending on which download you chose, this zip
 holds all of them or just one section.
 
 
@@ -20,6 +20,7 @@ holds all of them or just one section.
 - **Quinn the Quote Checker** (`quote-checker/`): Compares builders' and tradespeople's quotes and spots the red flags.
 - **Molly the Moving Day Planner** (`moving-day-planner/`): A calm, week-by-week plan for moving home.
 - **Tilly the Declutter Coach** (`declutter-coach/`): Clears the clutter one small step at a time, without the overwhelm.
+- **Rita the Renters' Helper** (`renters-helper/`): Knows your rights as a renter, and helps you sort problems with your landlord.
 
 **Food & wellbeing**
 - **Freddie the Fridge Raider** (`fridge-raider/`): Turns what's in your fridge into dinner tonight.
@@ -32,6 +33,15 @@ holds all of them or just one section.
 - **Percy the Plain English Translator** (`plain-english-translator/`): Explains confusing letters, forms and contracts in plain English.
 - **Hugo the Homework Helper** (`homework-helper/`): Helps children understand their homework, without doing it for them.
 - **Poppy the Party Planner** (`party-planner/`): Plans birthdays and get-togethers, from budget to cake.
+- **Grace the Bereavement Admin Helper** (`bereavement-admin-helper/`): Gently guides you through the practical tasks after someone dies.
+
+**Paperwork & errands**
+- **Fergus the Fine Fighter** (`fine-fighter/`): Helps you deal with parking tickets and speeding fines, and challenge the unfair ones.
+- **Max the Tax Return Helper** (`tax-return-helper/`): Gets your Self Assessment tax return done on time, without the panic.
+- **Flo the Form Filler** (`form-filler/`): Helps you fill in long, confusing forms, one question at a time.
+- **Mo the Motor Minder** (`motor-minder/`): Keeps your car's MOT, tax, insurance and servicing on track.
+- **Iris the Insurance Claim Helper** (`insurance-claim-helper/`): Helps you make an insurance claim, and challenge it if it's turned down.
+- **Sam the Scam Spotter** (`scam-spotter/`): Checks suspicious texts, emails and calls, and tells you what to do if you've been caught out.
 
 **Travel & learning**
 - **Tess the Trip Planner** (`trip-planner/`): Plans day-by-day trips that fit your pace and budget.
