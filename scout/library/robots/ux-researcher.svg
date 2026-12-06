@@ -1,0 +1,21 @@
+<svg class="robot robot--ux-researcher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="6" y="124" width="58" height="62" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="22" cy="142" r="8" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M11 164 a11 9 0 0 1 22 0 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M38 138 h18 M38 148 h18 M12 174 h44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-sweep">
+    <circle cx="44" cy="164" r="17" fill="#ffffff" fill-opacity="0.3" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M56 176 l14 14" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  </g>
+  <g class="a-float"><path d="M182 72 l-6 12 l16 -12" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="168" y="26" width="66" height="46" rx="10" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <text x="182" y="66" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="44" fill="#1d3a9c">“ ”</text></g>
+</g></svg>

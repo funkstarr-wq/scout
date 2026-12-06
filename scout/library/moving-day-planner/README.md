@@ -1,4 +1,4 @@
-# Moving Day Planner
+# Molly the Moving Day Planner
 
 > A calm, week-by-week plan for moving home.
 

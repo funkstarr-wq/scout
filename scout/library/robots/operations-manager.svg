@@ -1,0 +1,18 @@
+<svg class="robot robot--operations-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-spin" ><circle cx="204" cy="128" r="24" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="9.42 9.42"/><circle cx="204" cy="128" r="20" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="204" cy="128" r="7.0" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-spin-rev" ><circle cx="219" cy="166" r="16" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="6.28 6.28"/><circle cx="219" cy="166" r="12" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="219" cy="166" r="4.2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <rect x="4" y="212" width="74" height="13" rx="6.5" fill="#141414"/>
+  <circle cx="13" cy="218.5" r="4" fill="#dfe5f0"/><circle cx="41" cy="218.5" r="4" fill="#dfe5f0"/><circle cx="69" cy="218.5" r="4" fill="#dfe5f0"/>
+  <g class="a-convey"><rect x="6" y="190" width="24" height="22" rx="2" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M18 190 v22" stroke="#f4b942" stroke-width="4"/></g>
+  <g class="a-float"><rect x="10" y="116" width="42" height="52" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M18 130 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M18 142 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M18 154 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg>

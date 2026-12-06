@@ -1,4 +1,4 @@
-# Subscription Sweeper
+# Sid the Subscription Sweeper
 
 > Finds the subscriptions you forgot about and helps you cancel them.
 

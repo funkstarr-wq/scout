@@ -1,0 +1,17 @@
+<svg class="robot robot--seo-specialist" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V70" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="56" y="38" width="128" height="32" rx="16" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="78" cy="53" r="7" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M83 58 l6 6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-growx" style="--o:0% 50%"><path d="M98 54 h56" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <path class="a-type" d="M164 46 v16" stroke="#2e5bd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="182" y="110" width="54" height="76" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="188" y="118" width="42" height="16" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="130" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">1</text><path d="M204 126 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="188" y="140" width="42" height="16" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="152" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">2</text><path d="M204 148 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="188" y="162" width="42" height="16" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="174" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">3</text><path d="M204 170 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-bounce"><path d="M30 124 l20 24 h-11 v30 h-18 v-30 h-11 z" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+</g></svg>

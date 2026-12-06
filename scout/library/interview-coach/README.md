@@ -1,4 +1,4 @@
-# Interview Coach
+# Ivy the Interview Coach
 
 > Practises job interviews with you until you feel ready.
 

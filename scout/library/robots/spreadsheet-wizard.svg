@@ -1,0 +1,24 @@
+<svg class="robot robot--spreadsheet-wizard" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M74 102 Q104 66 116 30 Q122 12 142 18 Q128 28 132 46 L166 102 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <ellipse cx="120" cy="102" rx="58" ry="9" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M110 68 l3.2 4.8 l4.8 3.2 l-4.8 3.2 l-3.2 4.8 l-3.2 -4.8 l-4.8 -3.2 l4.8 -3.2 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M134 52 l2.4000000000000004 3.5999999999999996 l3.5999999999999996 2.4000000000000004 l-3.5999999999999996 2.4000000000000004 l-2.4000000000000004 3.5999999999999996 l-2.4000000000000004 -3.5999999999999996 l-3.5999999999999996 -2.4000000000000004 l3.5999999999999996 -2.4000000000000004 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <circle cx="98" cy="90" r="3" fill="#f4b942"/>
+  <rect x="6" y="118" width="58" height="56" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="6" y="118" width="58" height="14" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-pop" style="animation-delay:0s"><rect x="25" y="132" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:0.5s"><rect x="44" y="146" width="20" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:1.0s"><rect x="6" y="160" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <path d="M6 146 h58 M6 160 h58 M25 132 v42 M44 132 v42" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="a-swing" style="--o:100% 100%">
+    <path d="M232 198 L196 152" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+    <path d="M203 161 L196 152" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="a-twinkle" style="animation-delay:0s"><path d="M186 126 l4.0 6.0 l6.0 4.0 l-6.0 4.0 l-4.0 6.0 l-4.0 -6.0 l-6.0 -4.0 l6.0 -4.0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:0.6s"><path d="M206 113 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:1.2s"><path d="M176 153 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg class="robot robot--ux-designer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="186" y="96" width="46" height="84" rx="9" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M202 104 h14" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop"><rect x="194" y="114" width="30" height="16" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-pop" style="animation-delay:0.3s"><path d="M194 138 h30 M194 146 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-pop" style="animation-delay:0.6s"><rect x="194" y="156" width="30" height="13" rx="6.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-click"><path d="M212 162 v24 l6 -6 l6 11 l5 -3 l-6 -10 h9 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><rect x="8" y="112" width="26" height="26" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-0.9s"><rect x="30" y="140" width="26" height="26" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-1.8s"><rect x="8" y="170" width="26" height="26" rx="2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+</g></svg>

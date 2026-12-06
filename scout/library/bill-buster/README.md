@@ -1,4 +1,4 @@
-# Bill Buster
+# Billie the Bill Buster
 
 > Checks your household bills and finds ways to pay less.
 

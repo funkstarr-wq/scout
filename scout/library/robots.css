@@ -74,3 +74,44 @@
 @keyframes a-needle  { from { transform: rotate(-35deg); } to { transform: rotate(30deg); } }
 @keyframes a-glow    { from { opacity: 0.2; } to { opacity: 1; } }
 @keyframes a-tilt    { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* ---- movements added for the work agents ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .robot .a-spin      { animation: a-spin 6s linear infinite; }
+  .robot .a-spin-rev  { animation: a-spin 4.4s linear infinite reverse; }
+  .robot .a-spin-slow { animation: a-spin 16s linear infinite; }
+  .robot .a-growx     { animation: a-growx 2.6s ease-in-out infinite alternate; }
+  .robot .a-growy     { animation: a-growy 2.4s ease-in-out infinite alternate; }
+  .robot .a-kanban    { animation: a-kanban 4.5s ease-in-out infinite; }
+  .robot .a-turn      { animation: a-turn 3.2s ease-in-out infinite; }
+  .robot .a-click     { animation: a-click 1.8s ease-in-out infinite; }
+  .robot .a-snip-a    { animation: a-snip-a 0.7s ease-in-out infinite alternate; }
+  .robot .a-snip-b    { animation: a-snip-b 0.7s ease-in-out infinite alternate; }
+  .robot .a-staple    { animation: a-staple 1.4s ease-in-out infinite; }
+  .robot .a-convey    { animation: a-convey 2.8s linear infinite; }
+  .robot .a-rise      { animation: a-rise 2.8s ease-out infinite; }
+  .robot .a-ring      { animation: a-ring 2s ease-in-out infinite; }
+  .robot .a-flash     { animation: a-flash 2.6s ease-out infinite; }
+  .robot .a-arrow     { animation: a-arrow 2.6s ease-out infinite; }
+  .robot .a-stamp     { animation: a-stamp 1.8s ease-in infinite; }
+  .robot .a-inked     { animation: a-inked 1.8s ease-out infinite; }
+  .robot .a-point     { animation: a-point 1.5s ease-in-out infinite alternate; }
+}
+
+@keyframes a-spin    { to { transform: rotate(360deg); } }
+@keyframes a-growx   { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }
+@keyframes a-growy   { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes a-kanban  { 0% { transform: translateX(0); opacity: 0; } 8%, 22% { transform: translateX(0); opacity: 1; } 38%, 54% { transform: translateX(24px); } 70%, 90% { transform: translateX(48px); opacity: 1; } 100% { transform: translateX(48px); opacity: 0; } }
+@keyframes a-turn    { 0%, 70% { transform: rotate(0); } 85%, 100% { transform: rotate(180deg); } }
+@keyframes a-click   { 0%, 100% { transform: translate(6px, 10px); } 45% { transform: translate(0, 0); } 55% { transform: translate(0, 0) scale(0.85); } 65% { transform: translate(0, 0) scale(1); } }
+@keyframes a-snip-a  { from { transform: rotate(0); } to { transform: rotate(12deg); } }
+@keyframes a-snip-b  { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
+@keyframes a-staple  { 0%, 55%, 100% { transform: rotate(-16deg); } 70% { transform: rotate(0); } }
+@keyframes a-convey  { 0% { transform: translateX(-4px); opacity: 0; } 10%, 85% { opacity: 1; } 100% { transform: translateX(46px); opacity: 0; } }
+@keyframes a-rise    { 0% { transform: translateY(14px) scale(0.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-34px) scale(1.1); opacity: 0; } }
+@keyframes a-ring    { 0%, 50%, 100% { transform: rotate(0); } 55%, 65%, 75% { transform: rotate(-8deg); } 60%, 70%, 80% { transform: rotate(8deg); } }
+@keyframes a-flash   { 0%, 70%, 100% { transform: scale(0.2); opacity: 0; } 76% { transform: scale(1.3); opacity: 1; } 92% { transform: scale(1); opacity: 0; } }
+@keyframes a-arrow   { 0% { transform: translate(0, -40px); opacity: 0; } 20% { opacity: 1; } 35%, 80% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes a-stamp   { 0%, 40%, 100% { transform: translateY(-6px); } 55%, 62% { transform: translateY(8px); } }
+@keyframes a-inked   { 0%, 56% { transform: scale(0.6); opacity: 0; } 62%, 92% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+@keyframes a-point   { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }

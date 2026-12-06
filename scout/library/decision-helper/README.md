@@ -1,4 +1,4 @@
-# Decision Helper
+# Dex the Decision Helper
 
 > Helps you think through a tough choice, clearly and calmly.
 

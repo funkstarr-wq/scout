@@ -1,4 +1,4 @@
-# Weekly Meal Planner
+# Mel the Weekly Meal Planner
 
 > Plans a week of meals and writes one shopping list.
 

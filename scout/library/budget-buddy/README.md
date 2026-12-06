@@ -1,4 +1,4 @@
-# Budget Buddy
+# Penny the Budget Buddy
 
 > Builds a simple monthly budget you'll actually stick to.
 

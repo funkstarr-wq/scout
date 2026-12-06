@@ -1,4 +1,4 @@
-# Tricky Conversation Coach
+# Toby the Tricky Conversation Coach
 
 > Plans and rehearses the conversations you've been putting off.
 

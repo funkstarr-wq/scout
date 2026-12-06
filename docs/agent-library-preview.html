@@ -43,12 +43,22 @@ h1 .w { display:block; color:#fff; } h1 .b { display:block; color:var(--blue); }
 .ticker-track { display:flex; width:max-content; }
 .ticker-track span { white-space:nowrap; font-weight:800; font-size:1rem; letter-spacing:.08em; text-transform:uppercase; }
 .ticker-track i { font-style:normal; color:var(--clay); font-size:.5em; vertical-align:.25em; padding:0 1.1rem; }
-main { padding:3.5rem 0 4rem; }
+main { padding:3rem 0 2rem; }
+.sec-head { padding:3rem 0 2.5rem; margin-bottom:2.5rem; }
+.sec-head h2 { font-size:clamp(3rem,8vw,5.5rem); line-height:.9; letter-spacing:-.045em; margin:0 0 .6rem; }
+.sec-head .lede { font-size:1.25rem; max-width:40rem; margin:0; }
+.sec-life { background:var(--paper-alt); } .sec-life .kicker { color:var(--clay-deep); }
+.sec-work { background:var(--black); color:#f6ede5; margin-top:1rem; } .sec-work h2 { color:#fff; } .sec-work .kicker { color:var(--clay); } .sec-work .lede { color:#d8cbc0; }
+.row-bots { display:grid; grid-template-columns:repeat(7,1fr); gap:.6rem; margin-top:2rem; max-width:52rem; }
+.row-bots > div { background:var(--clay); border-radius:50%; border:2.5px solid #000; padding:.5rem; }
+.sec-body { padding-bottom:1rem; }
+.chips a { text-decoration:none; color:inherit; }
 .chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem; }
-.chip { font:500 .95rem var(--font); border:2px solid var(--text); border-radius:999px; padding:.45rem .95rem; }
+.chip { font:700 1.05rem var(--font); padding:.6rem 1.2rem !important; border:2px solid var(--text); border-radius:999px; padding:.45rem .95rem; }
 .chip.on { background:var(--black); color:#fff; border-color:var(--black); }
 .cat { margin-bottom:3.5rem; }
-h2 { font-size:clamp(2rem,4.5vw,3rem); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:0 0 .3rem; }
+h2 { font-weight:800; }
+h3 { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:0 0 .3rem; }
 .blurb { color:var(--muted); margin:0 0 1.4rem; }
 .cards { list-style:none; padding:0; margin:0; display:grid; gap:1.1rem; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); }
 .card { background:var(--card); border:2.5px solid var(--text); border-radius:22px; padding:1rem 1.2rem 1.2rem; transition:transform .2s, box-shadow .2s; cursor:pointer; }
@@ -56,7 +66,7 @@ h2 { font-size:clamp(2rem,4.5vw,3rem); font-weight:800; letter-spacing:-.03em; l
 .stage { background:var(--clay); border:2.5px solid var(--black); border-radius:18px; padding:.6rem 1.2rem .2rem; margin-bottom:.9rem; }
 .stage svg { max-width:11rem; margin:0 auto; }
 .tag { font-size:.75rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:0 0 .3rem; }
-h3 { font-size:1.35rem; margin:0 0 .35rem; letter-spacing:-.01em; }
+h4 { font-size:1.35rem; margin:0 0 .35rem; letter-spacing:-.01em; }
 .tl { margin:0 0 .8rem; font-size:1rem; }
 .cta { margin:0; font-weight:700; color:var(--blue-bright); font-size:.98rem; }
 @media (prefers-color-scheme: dark) { .cta { color:#a9b8ff; } .card { border-color:var(--line); } }
@@ -138,6 +148,47 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
 @keyframes a-glow    { from { opacity: 0.2; } to { opacity: 1; } }
 @keyframes a-tilt    { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
+/* ---- movements added for the work agents ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .robot .a-spin      { animation: a-spin 6s linear infinite; }
+  .robot .a-spin-rev  { animation: a-spin 4.4s linear infinite reverse; }
+  .robot .a-spin-slow { animation: a-spin 16s linear infinite; }
+  .robot .a-growx     { animation: a-growx 2.6s ease-in-out infinite alternate; }
+  .robot .a-growy     { animation: a-growy 2.4s ease-in-out infinite alternate; }
+  .robot .a-kanban    { animation: a-kanban 4.5s ease-in-out infinite; }
+  .robot .a-turn      { animation: a-turn 3.2s ease-in-out infinite; }
+  .robot .a-click     { animation: a-click 1.8s ease-in-out infinite; }
+  .robot .a-snip-a    { animation: a-snip-a 0.7s ease-in-out infinite alternate; }
+  .robot .a-snip-b    { animation: a-snip-b 0.7s ease-in-out infinite alternate; }
+  .robot .a-staple    { animation: a-staple 1.4s ease-in-out infinite; }
+  .robot .a-convey    { animation: a-convey 2.8s linear infinite; }
+  .robot .a-rise      { animation: a-rise 2.8s ease-out infinite; }
+  .robot .a-ring      { animation: a-ring 2s ease-in-out infinite; }
+  .robot .a-flash     { animation: a-flash 2.6s ease-out infinite; }
+  .robot .a-arrow     { animation: a-arrow 2.6s ease-out infinite; }
+  .robot .a-stamp     { animation: a-stamp 1.8s ease-in infinite; }
+  .robot .a-inked     { animation: a-inked 1.8s ease-out infinite; }
+  .robot .a-point     { animation: a-point 1.5s ease-in-out infinite alternate; }
+}
+
+@keyframes a-spin    { to { transform: rotate(360deg); } }
+@keyframes a-growx   { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }
+@keyframes a-growy   { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes a-kanban  { 0% { transform: translateX(0); opacity: 0; } 8%, 22% { transform: translateX(0); opacity: 1; } 38%, 54% { transform: translateX(24px); } 70%, 90% { transform: translateX(48px); opacity: 1; } 100% { transform: translateX(48px); opacity: 0; } }
+@keyframes a-turn    { 0%, 70% { transform: rotate(0); } 85%, 100% { transform: rotate(180deg); } }
+@keyframes a-click   { 0%, 100% { transform: translate(6px, 10px); } 45% { transform: translate(0, 0); } 55% { transform: translate(0, 0) scale(0.85); } 65% { transform: translate(0, 0) scale(1); } }
+@keyframes a-snip-a  { from { transform: rotate(0); } to { transform: rotate(12deg); } }
+@keyframes a-snip-b  { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
+@keyframes a-staple  { 0%, 55%, 100% { transform: rotate(-16deg); } 70% { transform: rotate(0); } }
+@keyframes a-convey  { 0% { transform: translateX(-4px); opacity: 0; } 10%, 85% { opacity: 1; } 100% { transform: translateX(46px); opacity: 0; } }
+@keyframes a-rise    { 0% { transform: translateY(14px) scale(0.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-34px) scale(1.1); opacity: 0; } }
+@keyframes a-ring    { 0%, 50%, 100% { transform: rotate(0); } 55%, 65%, 75% { transform: rotate(-8deg); } 60%, 70%, 80% { transform: rotate(8deg); } }
+@keyframes a-flash   { 0%, 70%, 100% { transform: scale(0.2); opacity: 0; } 76% { transform: scale(1.3); opacity: 1; } 92% { transform: scale(1); opacity: 0; } }
+@keyframes a-arrow   { 0% { transform: translate(0, -40px); opacity: 0; } 20% { opacity: 1; } 35%, 80% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes a-stamp   { 0%, 40%, 100% { transform: translateY(-6px); } 55%, 62% { transform: translateY(8px); } }
+@keyframes a-inked   { 0%, 56% { transform: scale(0.6); opacity: 0; } 62%, 92% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+@keyframes a-point   { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
 </style></head>
 <body>
 <p class="note">Preview sketch of the Agent Library's look. Hover a card to make its robot jump. The real pages are built from the brief.</p>
@@ -145,7 +196,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
 <nav class="nav"><span>How it works</span><span class="on">Agents</span><span>Live demo</span></nav></div></header>
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="kicker">Free · 24 agents · no sign-up</p>
+    <p class="kicker">Free · 60 agents · no sign-up</p>
     <h1><span class="w">Agent</span> <span class="b">Library</span></h1>
     <p class="sub">Ready-made AI helpers for everyday life.</p>
     <p>Download one, add it to Claude or paste it into any AI chat, and it's ready in two minutes.</p>
@@ -283,10 +334,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
 </g></svg></svg>
   </div>
 </div></section>
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Bill Buster<i>●</i>Budget Buddy<i>●</i>Subscription Sweeper<i>●</i>Complaint Champion<i>●</i>Home Fix Helper<i>●</i>Quote Checker<i>●</i>Moving Day Planner<i>●</i>Declutter Coach<i>●</i>Fridge Raider<i>●</i>Weekly Meal Planner<i>●</i>Appointment Prep<i>●</i>Habit Builder<i>●</i>CV Polisher<i>●</i>Interview Coach<i>●</i>Email Tamer<i>●</i>Tricky Conversation Coach<i>●</i>Life Admin Sorter<i>●</i>Plain English Translator<i>●</i>Homework Helper<i>●</i>Party Planner<i>●</i>Trip Planner<i>●</i>Packing Pro<i>●</i>Learn Anything Tutor<i>●</i>Decision Helper<i>●</i></span><span>Bill Buster<i>●</i>Budget Buddy<i>●</i>Subscription Sweeper<i>●</i>Complaint Champion<i>●</i>Home Fix Helper<i>●</i>Quote Checker<i>●</i>Moving Day Planner<i>●</i>Declutter Coach<i>●</i>Fridge Raider<i>●</i>Weekly Meal Planner<i>●</i>Appointment Prep<i>●</i>Habit Builder<i>●</i>CV Polisher<i>●</i>Interview Coach<i>●</i>Email Tamer<i>●</i>Tricky Conversation Coach<i>●</i>Life Admin Sorter<i>●</i>Plain English Translator<i>●</i>Homework Helper<i>●</i>Party Planner<i>●</i>Trip Planner<i>●</i>Packing Pro<i>●</i>Learn Anything Tutor<i>●</i>Decision Helper<i>●</i></span></div></div>
-<main id="browse"><div class="wrap">
-  <div class="chips"><span class="chip on">All</span><span class="chip">Money &amp; bills</span><span class="chip">Home &amp; moving</span><span class="chip">Food &amp; wellbeing</span><span class="chip">Work &amp; career</span><span class="chip">Family &amp; life admin</span><span class="chip">Travel &amp; learning</span></div>
-  <section class="cat"><h2>Money &amp; bills</h2><p class="blurb">Pay less, budget better and get your money back.</p>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Bill Buster<i>●</i>Budget Buddy<i>●</i>Subscription Sweeper<i>●</i>Complaint Champion<i>●</i>Home Fix Helper<i>●</i>Quote Checker<i>●</i>Moving Day Planner<i>●</i>Declutter Coach<i>●</i>Fridge Raider<i>●</i>Weekly Meal Planner<i>●</i>Appointment Prep<i>●</i>Habit Builder<i>●</i>Life Admin Sorter<i>●</i>Plain English Translator<i>●</i>Homework Helper<i>●</i>Party Planner<i>●</i>Trip Planner<i>●</i>Packing Pro<i>●</i>Learn Anything Tutor<i>●</i>Decision Helper<i>●</i>Product Manager<i>●</i>Scrum Master<i>●</i>Project Manager<i>●</i>Business Analyst<i>●</i>QA Tester<i>●</i>IT Helpdesk<i>●</i>UX Designer<i>●</i>UX Researcher<i>●</i>Graphic Designer<i>●</i>Content Designer<i>●</i>Copywriter<i>●</i>Technical Writer<i>●</i>Office Administrator<i>●</i>Executive Assistant<i>●</i>Minute Taker<i>●</i>Spreadsheet Wizard<i>●</i>Operations Manager<i>●</i>Bookkeeping Assistant<i>●</i>HR Advisor<i>●</i>Recruiter<i>●</i>Team Leader Coach<i>●</i>Performance Review Helper<i>●</i>Trainer<i>●</i>Internal Comms Writer<i>●</i>Marketing Manager<i>●</i>Social Media Manager<i>●</i>SEO Specialist<i>●</i>Sales Coach<i>●</i>Customer Service Pro<i>●</i>PR Writer<i>●</i>Small Business Adviser<i>●</i>Bid &amp; Grant Writer<i>●</i>Strategy Consultant<i>●</i>Finance Analyst<i>●</i>Data Analyst<i>●</i>Trades Office Manager<i>●</i>CV Polisher<i>●</i>Interview Coach<i>●</i>Email Tamer<i>●</i>Tricky Conversation Coach<i>●</i></span><span>Bill Buster<i>●</i>Budget Buddy<i>●</i>Subscription Sweeper<i>●</i>Complaint Champion<i>●</i>Home Fix Helper<i>●</i>Quote Checker<i>●</i>Moving Day Planner<i>●</i>Declutter Coach<i>●</i>Fridge Raider<i>●</i>Weekly Meal Planner<i>●</i>Appointment Prep<i>●</i>Habit Builder<i>●</i>Life Admin Sorter<i>●</i>Plain English Translator<i>●</i>Homework Helper<i>●</i>Party Planner<i>●</i>Trip Planner<i>●</i>Packing Pro<i>●</i>Learn Anything Tutor<i>●</i>Decision Helper<i>●</i>Product Manager<i>●</i>Scrum Master<i>●</i>Project Manager<i>●</i>Business Analyst<i>●</i>QA Tester<i>●</i>IT Helpdesk<i>●</i>UX Designer<i>●</i>UX Researcher<i>●</i>Graphic Designer<i>●</i>Content Designer<i>●</i>Copywriter<i>●</i>Technical Writer<i>●</i>Office Administrator<i>●</i>Executive Assistant<i>●</i>Minute Taker<i>●</i>Spreadsheet Wizard<i>●</i>Operations Manager<i>●</i>Bookkeeping Assistant<i>●</i>HR Advisor<i>●</i>Recruiter<i>●</i>Team Leader Coach<i>●</i>Performance Review Helper<i>●</i>Trainer<i>●</i>Internal Comms Writer<i>●</i>Marketing Manager<i>●</i>Social Media Manager<i>●</i>SEO Specialist<i>●</i>Sales Coach<i>●</i>Customer Service Pro<i>●</i>PR Writer<i>●</i>Small Business Adviser<i>●</i>Bid &amp; Grant Writer<i>●</i>Strategy Consultant<i>●</i>Finance Analyst<i>●</i>Data Analyst<i>●</i>Trades Office Manager<i>●</i>CV Polisher<i>●</i>Interview Coach<i>●</i>Email Tamer<i>●</i>Tricky Conversation Coach<i>●</i></span></div></div>
+<main id="browse">
+  <div class="wrap"><div class="chips"><a class="chip on" href="#life">Everyday life · 20</a><a class="chip" href="#work">At work · 40</a></div></div>
+  <div class="sec-head sec-life" id="life"><div class="wrap">
+  <p class="kicker">20 agents</p><h2>Everyday life</h2><p class="lede">Money, home, food, family admin, travel and learning.</p></div></div><div class="wrap sec-body"><section class="cat"><h3>Money &amp; bills</h3><p class="blurb">Pay less, budget better and get your money back.</p>
 <ul class="cards"><li class="card">
   <div class="stage" style="--r-delay:-0.37s"><svg class="robot robot--bill-buster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
@@ -312,7 +364,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-drop"><circle cx="120" cy="204" r="10" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
 </g></svg></div>
   <p class="tag">Money &amp; bills</p>
-  <h3>Bill Buster</h3>
+  <h4>Bill Buster</h4>
   <p class="tl">Checks your household bills and finds ways to pay less.</p>
   <p class="cta">Meet Bill Buster →</p>
 </li><li class="card">
@@ -341,7 +393,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Money &amp; bills</p>
-  <h3>Budget Buddy</h3>
+  <h4>Budget Buddy</h4>
   <p class="tl">Builds a simple monthly budget you&#x27;ll actually stick to.</p>
   <p class="cta">Meet Budget Buddy →</p>
 </li><li class="card">
@@ -365,7 +417,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Money &amp; bills</p>
-  <h3>Subscription Sweeper</h3>
+  <h4>Subscription Sweeper</h4>
   <p class="tl">Finds the subscriptions you forgot about and helps you cancel them.</p>
   <p class="cta">Meet Subscription Sweeper →</p>
 </li><li class="card">
@@ -391,10 +443,10 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-twinkle"><path d="M206 60 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
 </g></svg></div>
   <p class="tag">Money &amp; bills</p>
-  <h3>Complaint Champion</h3>
+  <h4>Complaint Champion</h4>
   <p class="tl">Writes firm, polite complaints that get results.</p>
   <p class="cta">Meet Complaint Champion →</p>
-</li></ul></section><section class="cat"><h2>Home &amp; moving</h2><p class="blurb">Fix things, compare quotes, move house and clear the clutter.</p>
+</li></ul></section><section class="cat"><h3>Home &amp; moving</h3><p class="blurb">Fix things, compare quotes, move house and clear the clutter.</p>
 <ul class="cards"><li class="card">
   <div class="stage" style="--r-delay:-1.85s"><svg class="robot robot--home-fix-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
@@ -417,7 +469,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Home &amp; moving</p>
-  <h3>Home Fix Helper</h3>
+  <h4>Home Fix Helper</h4>
   <p class="tl">Works out what&#x27;s wrong around the house, and whether to fix it yourself or call someone.</p>
   <p class="cta">Meet Home Fix Helper →</p>
 </li><li class="card">
@@ -442,7 +494,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-wiggle" style="--o:100% 100%"><path d="M18 200 l30 -30 l8 8 l-30 30 l-12 4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
 </g></svg></div>
   <p class="tag">Home &amp; moving</p>
-  <h3>Quote Checker</h3>
+  <h4>Quote Checker</h4>
   <p class="tl">Compares builders&#x27; and tradespeople&#x27;s quotes and spots the red flags.</p>
   <p class="cta">Meet Quote Checker →</p>
 </li><li class="card">
@@ -468,7 +520,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Home &amp; moving</p>
-  <h3>Moving Day Planner</h3>
+  <h4>Moving Day Planner</h4>
   <p class="tl">A calm, week-by-week plan for moving home.</p>
   <p class="cta">Meet Moving Day Planner →</p>
 </li><li class="card">
@@ -495,10 +547,10 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-twinkle" style="animation-delay:1.4s"><path d="M196 178 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
 </g></svg></div>
   <p class="tag">Home &amp; moving</p>
-  <h3>Declutter Coach</h3>
+  <h4>Declutter Coach</h4>
   <p class="tl">Clears the clutter one small step at a time, without the overwhelm.</p>
   <p class="cta">Meet Declutter Coach →</p>
-</li></ul></section><section class="cat"><h2>Food &amp; wellbeing</h2><p class="blurb">Dinner sorted, appointments prepared, habits that stick.</p>
+</li></ul></section><section class="cat"><h3>Food &amp; wellbeing</h3><p class="blurb">Dinner sorted, appointments prepared, habits that stick.</p>
 <ul class="cards"><li class="card">
   <div class="stage" style="--r-delay:-3.33s"><svg class="robot robot--fridge-raider" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
@@ -523,7 +575,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Food &amp; wellbeing</p>
-  <h3>Fridge Raider</h3>
+  <h4>Fridge Raider</h4>
   <p class="tl">Turns what&#x27;s in your fridge into dinner tonight.</p>
   <p class="cta">Meet Fridge Raider →</p>
 </li><li class="card">
@@ -555,7 +607,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Food &amp; wellbeing</p>
-  <h3>Weekly Meal Planner</h3>
+  <h4>Weekly Meal Planner</h4>
   <p class="tl">Plans a week of meals and writes one shopping list.</p>
   <p class="cta">Meet Weekly Meal Planner →</p>
 </li><li class="card">
@@ -584,7 +636,7 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Food &amp; wellbeing</p>
-  <h3>Appointment Prep</h3>
+  <h4>Appointment Prep</h4>
   <p class="tl">Gets you ready for a GP or hospital appointment, so nothing gets forgotten.</p>
   <p class="cta">Meet Appointment Prep →</p>
 </li><li class="card">
@@ -607,122 +659,12 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <path d="M192 206 h40 l-6 28 h-28 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
 </g></svg></div>
   <p class="tag">Food &amp; wellbeing</p>
-  <h3>Habit Builder</h3>
+  <h4>Habit Builder</h4>
   <p class="tl">Helps you start small habits that actually stick.</p>
   <p class="cta">Meet Habit Builder →</p>
-</li></ul></section><section class="cat"><h2>Work &amp; career</h2><p class="blurb">CVs, interviews, tricky emails and tricky conversations.</p>
+</li></ul></section><section class="cat"><h3>Family &amp; life admin</h3><p class="blurb">Letters decoded, to-dos tamed, homework and parties.</p>
 <ul class="cards"><li class="card">
-  <div class="stage" style="--r-delay:-4.81s"><svg class="robot robot--cv-polisher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
-  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
-  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
-  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
-  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <g class="r-eyes"><g class="r-blink">
-    <circle cx="98" cy="122" r="8" fill="#141414"/>
-    <circle cx="142" cy="122" r="8" fill="#141414"/>
-  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <path d="M120 188 l-22 -12 v24 z M120 188 l22 -12 v24 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-  <circle cx="120" cy="188" r="6" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-  <g>
-    <rect x="184" y="108" width="52" height="70" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-    <circle cx="198" cy="124" r="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-    <path d="M210 122 h18 M194 142 h34 M194 154 h34 M194 166 h22" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  </g>
-  <g class="a-sweep"><path d="M200 150 q12 -8 24 0 q4 10 -4 16 q-12 6 -22 -2 q-6 -6 2 -14 z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
-  <g class="a-twinkle"><path d="M180 98 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
-  <g class="a-twinkle" style="animation-delay:0.9s"><path d="M232 88 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
-</g></svg></div>
-  <p class="tag">Work &amp; career</p>
-  <h3>CV Polisher</h3>
-  <p class="tl">Turns your CV into one that gets you interviews.</p>
-  <p class="cta">Meet CV Polisher →</p>
-</li><li class="card">
-  <div class="stage" style="--r-delay:-5.18s"><svg class="robot robot--interview-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
-  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
-  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <g class="r-eyes"><g class="r-blink">
-    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
-    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
-  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <path d="M56 124 C56 62 184 62 184 124" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <rect x="46" y="110" width="20" height="34" rx="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-  <rect x="174" y="110" width="20" height="34" rx="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-  <path d="M56 144 q4 26 34 24" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-  <circle cx="94" cy="168" r="6" fill="#141414"/>
-  <g class="a-float">
-    <path d="M166 22 h56 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-34 l-14 14 v-14 h-8 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-    <text x="186" y="62" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="32" fill="#1d3a9c">?</text>
-  </g>
-  <g class="a-pop" style="animation-delay:0.6s"><path d="M14 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
-</g></svg></div>
-  <p class="tag">Work &amp; career</p>
-  <h3>Interview Coach</h3>
-  <p class="tl">Practises job interviews with you until you feel ready.</p>
-  <p class="cta">Meet Interview Coach →</p>
-</li><li class="card">
-  <div class="stage" style="--r-delay:-5.55s"><svg class="robot robot--email-tamer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
-  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
-  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <g class="r-eyes"><g class="r-blink">
-    <circle cx="98" cy="122" r="8" fill="#141414"/>
-    <circle cx="142" cy="122" r="8" fill="#141414"/>
-  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <rect x="88" y="44" width="64" height="52" rx="4" fill="#141414"/>
-  <rect x="88" y="76" width="64" height="12" fill="#da7757"/>
-  <rect x="72" y="92" width="96" height="12" rx="6" fill="#141414"/>
-  <ellipse cx="208" cy="140" rx="16" ry="36" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>
-  <ellipse cx="208" cy="140" rx="16" ry="36" fill="none" stroke="#f4b942" stroke-width="5" stroke-dasharray="10 8"/>
-  <g class="a-leap">
-    <rect x="194" y="130" width="30" height="20" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-    <path d="M195 132 l14 10 l14 -10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  </g>
-  <g>
-    <path d="M10 200 v24 a26 8 0 0 0 52 0 v-24" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-    <path d="M14 206 l8 18 l8 -18 l8 18 l8 -18 l8 18" fill="none" stroke="#f4b942" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="36" cy="200" rx="26" ry="8" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-  </g>
-  <g class="a-hop" style="animation-delay:-0.5s">
-    <rect x="24" y="176" width="26" height="18" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-    <path d="M25 178 l12 9 l12 -9" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  </g>
-</g></svg></div>
-  <p class="tag">Work &amp; career</p>
-  <h3>Email Tamer</h3>
-  <p class="tl">Writes tricky emails and replies, in your voice.</p>
-  <p class="cta">Meet Email Tamer →</p>
-</li><li class="card">
-  <div class="stage" style="--r-delay:-5.92s"><svg class="robot robot--tricky-conversation-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
-  <g class="a-swap">
-    <path d="M10 28 h60 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-36 l-14 12 v-12 h-10 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-    <circle class="a-type" style="animation-delay:0s" cx="26" cy="52" r="5" fill="#141414"/><circle class="a-type" style="animation-delay:0.2s" cx="42" cy="52" r="5" fill="#141414"/><circle class="a-type" style="animation-delay:0.4s" cx="58" cy="52" r="5" fill="#141414"/>
-  </g>
-  <g class="a-swap" style="animation-delay:2s">
-    <path d="M230 36 h-60 a10 10 0 0 0 -10 10 v26 a10 10 0 0 0 10 10 h36 l14 12 v-12 h10 a10 10 0 0 0 10 -10 v-26 a10 10 0 0 0 -10 -10 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-    <path d="M176 52 h40 M176 66 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-  </g>
-  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
-  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
-  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
-  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <g class="r-eyes"><g class="r-blink">
-    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
-    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
-  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
-  <path d="M96 182 q24 30 48 0" fill="none" stroke="#da7757" stroke-width="5" stroke-linecap="round"/>
-  <g class="a-wiggle" style="--o:50% 0%">
-    <rect x="106" y="206" width="28" height="16" rx="8" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-    <circle cx="128" cy="214" r="3" fill="#141414"/>
-  </g>
-</g></svg></div>
-  <p class="tag">Work &amp; career</p>
-  <h3>Tricky Conversation Coach</h3>
-  <p class="tl">Plans and rehearses the conversations you&#x27;ve been putting off.</p>
-  <p class="cta">Meet Tricky Conversation Coach →</p>
-</li></ul></section><section class="cat"><h2>Family &amp; life admin</h2><p class="blurb">Letters decoded, to-dos tamed, homework and parties.</p>
-<ul class="cards"><li class="card">
-  <div class="stage" style="--r-delay:-6.29s"><svg class="robot robot--life-admin-sorter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-4.81s"><svg class="robot robot--life-admin-sorter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M92 86 L156 50" stroke="#141414" stroke-width="13" stroke-linecap="round"/>
   <path d="M92 86 L156 50" stroke="#f4b942" stroke-width="6" stroke-linecap="round"/>
   <path d="M150 53 L158 49" stroke="#da7757" stroke-width="6" stroke-linecap="round"/>
@@ -743,11 +685,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
 
 </g></svg></div>
   <p class="tag">Family &amp; life admin</p>
-  <h3>Life Admin Sorter</h3>
+  <h4>Life Admin Sorter</h4>
   <p class="tl">Turns your overflowing to-do list into a short, doable plan.</p>
   <p class="cta">Meet Life Admin Sorter →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-6.66s"><svg class="robot robot--plain-english-translator" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-5.18s"><svg class="robot robot--plain-english-translator" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
   <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
@@ -771,11 +713,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Family &amp; life admin</p>
-  <h3>Plain English Translator</h3>
+  <h4>Plain English Translator</h4>
   <p class="tl">Explains confusing letters, forms and contracts in plain English.</p>
   <p class="cta">Meet Plain English Translator →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-7.03s"><svg class="robot robot--homework-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-5.55s"><svg class="robot robot--homework-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
   <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <g class="r-eyes"><g class="r-blink">
@@ -804,11 +746,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Family &amp; life admin</p>
-  <h3>Homework Helper</h3>
+  <h4>Homework Helper</h4>
   <p class="tl">Helps children understand their homework, without doing it for them.</p>
   <p class="cta">Meet Homework Helper →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-7.40s"><svg class="robot robot--party-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-5.92s"><svg class="robot robot--party-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <g class="a-fall" style="animation-delay:0s"><rect x="172" y="24" width="8" height="12" rx="2" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(20 176 30)"/></g><g class="a-fall" style="animation-delay:-0.7s"><rect x="204" y="40" width="8" height="12" rx="2" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(-30 208 46)"/></g><g class="a-fall" style="animation-delay:-1.4s"><rect x="226" y="14" width="8" height="12" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(45 230 20)"/></g><g class="a-fall" style="animation-delay:-2.1s"><rect x="186" y="70" width="8" height="12" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(-15 190 76)"/></g><g class="a-fall" style="animation-delay:-1.0s"><rect x="70" y="20" width="8" height="12" rx="2" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(30 74 26)"/></g><g class="a-fall" style="animation-delay:-1.8s"><rect x="160" y="6" width="8" height="12" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(-40 164 12)"/></g>
   <path d="M30 86 C26 110 46 130 42 160" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
   <g class="a-float">
@@ -835,12 +777,12 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Family &amp; life admin</p>
-  <h3>Party Planner</h3>
+  <h4>Party Planner</h4>
   <p class="tl">Plans birthdays and get-togethers, from budget to cake.</p>
   <p class="cta">Meet Party Planner →</p>
-</li></ul></section><section class="cat"><h2>Travel &amp; learning</h2><p class="blurb">Trips planned, bags packed, new things learned, decisions made.</p>
+</li></ul></section><section class="cat"><h3>Travel &amp; learning</h3><p class="blurb">Trips planned, bags packed, new things learned, decisions made.</p>
 <ul class="cards"><li class="card">
-  <div class="stage" style="--r-delay:-7.77s"><svg class="robot robot--trip-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-6.29s"><svg class="robot robot--trip-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
   <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <g class="r-eyes"><g class="r-blink">
@@ -866,11 +808,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Travel &amp; learning</p>
-  <h3>Trip Planner</h3>
+  <h4>Trip Planner</h4>
   <p class="tl">Plans day-by-day trips that fit your pace and budget.</p>
   <p class="cta">Meet Trip Planner →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-8.14s"><svg class="robot robot--packing-pro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-6.66s"><svg class="robot robot--packing-pro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
   <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
@@ -899,11 +841,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   </g>
 </g></svg></div>
   <p class="tag">Travel &amp; learning</p>
-  <h3>Packing Pro</h3>
+  <h4>Packing Pro</h4>
   <p class="tl">Makes the perfect packing list, so you never forget the charger again.</p>
   <p class="cta">Meet Packing Pro →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-8.51s"><svg class="robot robot--learn-anything-tutor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-7.03s"><svg class="robot robot--learn-anything-tutor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M120 96 V80" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <g class="a-glow"><path d="M120 14 L120 4" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M90 26 L82 18" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M150 26 L158 18" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M80 50 L70 50" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M160 50 L170 50" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
   <circle cx="120" cy="48" r="22" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
@@ -924,11 +866,11 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-twinkle" style="animation-delay:1.3s"><path d="M26 112 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
 </g></svg></div>
   <p class="tag">Travel &amp; learning</p>
-  <h3>Learn Anything Tutor</h3>
+  <h4>Learn Anything Tutor</h4>
   <p class="tl">A patient tutor for anything you&#x27;re curious about.</p>
   <p class="cta">Meet Learn Anything Tutor →</p>
 </li><li class="card">
-  <div class="stage" style="--r-delay:-8.88s"><svg class="robot robot--decision-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <div class="stage" style="--r-delay:-7.40s"><svg class="robot robot--decision-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
   <path d="M120 96 V52" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
   <g class="a-tilt" style="--o:50% 0%">
     <path d="M66 48 H174" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
@@ -949,11 +891,1198 @@ footer { background:var(--black); color:#d8cbc0; padding:3rem 0; } .fm { font-si
   <g class="a-float" style="animation-delay:-1.2s"><text x="210" y="196" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="58" fill="#f4b942" stroke="#141414" stroke-width="5" paint-order="stroke" stroke-linejoin="round">!</text></g>
 </g></svg></div>
   <p class="tag">Travel &amp; learning</p>
-  <h3>Decision Helper</h3>
+  <h4>Decision Helper</h4>
   <p class="tl">Helps you think through a tough choice, clearly and calmly.</p>
   <p class="cta">Meet Decision Helper →</p>
-</li></ul></section>
-</div></main>
+</li></ul></section></div><div class="sec-head sec-work" id="work"><div class="wrap">
+  <p class="kicker">40 agents</p><h2>At work</h2><p class="lede">Expert colleagues for your job, from product managers and scrum masters to bookkeepers and recruiters.</p><div class="row-bots"><div style="--r-delay:-0.00s"><svg class="robot robot--product-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="180" y="98" width="56" height="72" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path class="r-dots" d="M190 160 C200 150 192 136 206 132 S224 118 226 110" fill="none" stroke="#2e5bd8" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 8"/>
+  <g class="a-pop"><circle cx="190" cy="160" r="5" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g>
+  <g class="a-pop" style="animation-delay:0.5s"><circle cx="206" cy="132" r="5" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g>
+  <path d="M226 112 V78" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-wiggle" style="--o:0% 50%"><path d="M226 78 l18 7 l-18 7 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><rect x="8" y="116" width="32" height="32" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" transform="rotate(-6 24 132)"/>
+    <path d="M14 128 h18 M14 136 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float" style="animation-delay:-1.2s"><rect x="18" y="158" width="32" height="32" rx="3" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" transform="rotate(5 34 174)"/>
+    <path d="M24 170 h18 M24 178 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div><div style="--r-delay:-0.41s"><svg class="robot robot--scrum-master" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="164" y="104" width="72" height="72" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M188 108 v64 M212 108 v64" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="168" y="112" width="16" height="14" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="168" y="154" width="16" height="14" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="192" y="154" width="16" height="14" rx="2" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="216" y="112" width="16" height="14" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="216" y="154" width="16" height="14" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-kanban"><rect x="168" y="133" width="16" height="14" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <circle cx="30" cy="152" r="22" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="25" y="122" width="10" height="8" rx="2" fill="#141414"/>
+  <g class="a-spin" style="--o:50% 100%"><path d="M30 152 V136" stroke="#c15f3c" stroke-width="4" stroke-linecap="round"/></g>
+  <circle cx="30" cy="152" r="3" fill="#141414"/>
+</g></svg></div><div style="--r-delay:-0.82s"><svg class="robot robot--ux-designer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="186" y="96" width="46" height="84" rx="9" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M202 104 h14" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop"><rect x="194" y="114" width="30" height="16" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-pop" style="animation-delay:0.3s"><path d="M194 138 h30 M194 146 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-pop" style="animation-delay:0.6s"><rect x="194" y="156" width="30" height="13" rx="6.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-click"><path d="M212 162 v24 l6 -6 l6 11 l5 -3 l-6 -10 h9 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><rect x="8" y="112" width="26" height="26" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-0.9s"><rect x="30" y="140" width="26" height="26" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-1.8s"><rect x="8" y="170" width="26" height="26" rx="2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+</g></svg></div><div style="--r-delay:-1.23s"><svg class="robot robot--spreadsheet-wizard" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M74 102 Q104 66 116 30 Q122 12 142 18 Q128 28 132 46 L166 102 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <ellipse cx="120" cy="102" rx="58" ry="9" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M110 68 l3.2 4.8 l4.8 3.2 l-4.8 3.2 l-3.2 4.8 l-3.2 -4.8 l-4.8 -3.2 l4.8 -3.2 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M134 52 l2.4000000000000004 3.5999999999999996 l3.5999999999999996 2.4000000000000004 l-3.5999999999999996 2.4000000000000004 l-2.4000000000000004 3.5999999999999996 l-2.4000000000000004 -3.5999999999999996 l-3.5999999999999996 -2.4000000000000004 l3.5999999999999996 -2.4000000000000004 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <circle cx="98" cy="90" r="3" fill="#f4b942"/>
+  <rect x="6" y="118" width="58" height="56" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="6" y="118" width="58" height="14" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-pop" style="animation-delay:0s"><rect x="25" y="132" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:0.5s"><rect x="44" y="146" width="20" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:1.0s"><rect x="6" y="160" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <path d="M6 146 h58 M6 160 h58 M25 132 v42 M44 132 v42" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="a-swing" style="--o:100% 100%">
+    <path d="M232 198 L196 152" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+    <path d="M203 161 L196 152" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="a-twinkle" style="animation-delay:0s"><path d="M186 126 l4.0 6.0 l6.0 4.0 l-6.0 4.0 l-4.0 6.0 l-4.0 -6.0 l-6.0 -4.0 l6.0 -4.0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:0.6s"><path d="M206 113 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:1.2s"><path d="M176 153 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div><div style="--r-delay:-1.64s"><svg class="robot robot--team-leader-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M70 100 C70 74 170 74 170 100 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="66" y="92" width="108" height="10" rx="3" fill="#141414"/>
+  <path d="M74 104 Q120 122 166 104" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="120" cy="84" r="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-hop" style="animation-delay:0s"><path d="M18 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="18" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="6" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="13" cy="209" r="2.5" fill="#141414"/><circle cx="23" cy="209" r="2.5" fill="#141414"/></g><g class="a-hop" style="animation-delay:-0.45s"><path d="M46 207 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="46" cy="199" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="34" y="207" width="24" height="18" rx="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="41" cy="215" r="2.5" fill="#ffffff"/><circle cx="51" cy="215" r="2.5" fill="#ffffff"/></g><g class="a-hop" style="animation-delay:-0.9s"><path d="M74 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="74" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="62" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="69" cy="209" r="2.5" fill="#141414"/><circle cx="79" cy="209" r="2.5" fill="#141414"/></g>
+  <path d="M222 88 V200" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-wiggle" style="--o:100% 50%"><path d="M222 90 L188 104 L222 118 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <circle cx="222" cy="86" r="4" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</g></svg></div><div style="--r-delay:-2.05s"><svg class="robot robot--social-media-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="184" y="104" width="44" height="80" rx="9" fill="#141414"/>
+  <rect x="190" y="112" width="32" height="62" rx="3" fill="#ffffff"/>
+  <rect x="194" y="117" width="24" height="22" rx="2" fill="#da7757"/>
+  <path d="M194 146 h24 M194 153 h16" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M206 168 C200.0 164.4 202.4 159.6 206 162.4 C209.6 159.6 212.0 164.4 206 168 Z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <g class="a-rise"><path d="M196 99 C185.5 92.7 189.7 84.3 196 89.2 C202.3 84.3 206.5 92.7 196 99 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise" style="animation-delay:-0.9s"><path d="M216 88 C207.0 82.6 210.6 75.4 216 79.6 C221.4 75.4 225.0 82.6 216 88 Z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise" style="animation-delay:-1.8s"><path d="M230 106 C221.0 100.6 224.6 93.4 230 97.6 C235.4 93.4 239.0 100.6 230 106 Z" fill="#f5b5a7" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><text x="8" y="176" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="62" fill="#2e5bd8" stroke="#141414" stroke-width="5" paint-order="stroke" stroke-linejoin="round">#</text></g>
+</g></svg></div><div style="--r-delay:-2.46s"><svg class="robot robot--trades-office-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M66 102 C64 80 104 72 142 76 C168 80 184 90 182 102 Z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M84 92 q36 -10 80 -4" fill="none" stroke="#c15f3c" stroke-width="3"/>
+  <path d="M150 98 q28 -2 38 8 h-40 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M60 96 L96 80" stroke="#141414" stroke-width="11" stroke-linecap="round"/>
+  <path d="M60 96 L96 80" stroke="#f4b942" stroke-width="5" stroke-linecap="round"/>
+  <g class="a-growx" style="--o:100% 50%"><rect x="150" y="180" width="42" height="9" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M156 181 v4" stroke="#141414" stroke-width="2"/><path d="M163 181 v4" stroke="#141414" stroke-width="2"/><path d="M170 181 v4" stroke="#141414" stroke-width="2"/><path d="M177 181 v4" stroke="#141414" stroke-width="2"/><path d="M184 181 v4" stroke="#141414" stroke-width="2"/>
+    <rect x="146" y="176" width="6" height="16" fill="#141414"/></g>
+  <rect x="186" y="150" width="44" height="40" rx="12" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="208" cy="170" r="8" fill="#141414"/>
+  <rect x="6" y="118" width="56" height="74" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <text x="12" y="138" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="16" fill="#141414">£</text>
+  <path d="M24 132 h30 M12 148 h42 M12 158 h30" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop" style="animation-delay:0.4s"><g transform="rotate(-12 34 176)"><rect x="14" y="167" width="40" height="17" rx="3" fill="none" stroke="#c15f3c" stroke-width="3"/>
+    <text x="19" y="180" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#c15f3c">PAID</text></g></g>
+</g></svg></div></div></div></div><div class="wrap sec-body"><section class="cat"><h3>Product &amp; projects</h3><p class="blurb">Roadmaps, sprints, plans, requirements, testing and tech support.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-7.77s"><svg class="robot robot--product-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="180" y="98" width="56" height="72" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path class="r-dots" d="M190 160 C200 150 192 136 206 132 S224 118 226 110" fill="none" stroke="#2e5bd8" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 8"/>
+  <g class="a-pop"><circle cx="190" cy="160" r="5" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g>
+  <g class="a-pop" style="animation-delay:0.5s"><circle cx="206" cy="132" r="5" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g>
+  <path d="M226 112 V78" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-wiggle" style="--o:0% 50%"><path d="M226 78 l18 7 l-18 7 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><rect x="8" y="116" width="32" height="32" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" transform="rotate(-6 24 132)"/>
+    <path d="M14 128 h18 M14 136 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float" style="animation-delay:-1.2s"><rect x="18" y="158" width="32" height="32" rx="3" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" transform="rotate(5 34 174)"/>
+    <path d="M24 170 h18 M24 178 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>Product Manager</h4>
+  <p class="tl">Turns ideas into clear priorities, plans and specs your team can build.</p>
+  <p class="cta">Meet Product Manager →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-8.14s"><svg class="robot robot--scrum-master" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="164" y="104" width="72" height="72" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M188 108 v64 M212 108 v64" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="168" y="112" width="16" height="14" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="168" y="154" width="16" height="14" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="192" y="154" width="16" height="14" rx="2" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="216" y="112" width="16" height="14" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="216" y="154" width="16" height="14" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-kanban"><rect x="168" y="133" width="16" height="14" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <circle cx="30" cy="152" r="22" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="25" y="122" width="10" height="8" rx="2" fill="#141414"/>
+  <g class="a-spin" style="--o:50% 100%"><path d="M30 152 V136" stroke="#c15f3c" stroke-width="4" stroke-linecap="round"/></g>
+  <circle cx="30" cy="152" r="3" fill="#141414"/>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>Scrum Master</h4>
+  <p class="tl">Keeps your team&#x27;s sprints, stand-ups and retros running smoothly.</p>
+  <p class="cta">Meet Scrum Master →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-8.51s"><svg class="robot robot--project-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="172" y="104" width="64" height="68" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g class="a-growx" style="--o:0% 50%"><rect x="180" y="116" width="28" height="9" rx="3" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-growx" style="--o:0% 50%;animation-delay:-0.8s"><rect x="190" y="133" width="34" height="9" rx="3" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-growx" style="--o:0% 50%;animation-delay:-1.6s"><rect x="204" y="150" width="24" height="9" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <path d="M214 110 v58" stroke="#c15f3c" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <g class="a-turn">
+    <path d="M14 122 h36 M14 182 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M18 124 h28 c0 16 -11 20 -11 28 c0 8 11 12 11 28 h-28 c0 -16 11 -20 11 -28 c0 -8 -11 -12 -11 -28 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M23 128 h18 l-9 14 z" fill="#f4b942"/>
+    <path d="M21 178 l11 -9 l11 9 z" fill="#f4b942"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>Project Manager</h4>
+  <p class="tl">Plans your project, tracks the risks and writes the status reports.</p>
+  <p class="cta">Meet Project Manager →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-8.88s"><svg class="robot robot--business-analyst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="80" y="110" width="34" height="24" rx="7" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="126" y="110" width="34" height="24" rx="7" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M114 120 h12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="190" y="94" width="38" height="22" rx="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path class="r-dots" d="M209 116 V132 M209 156 V170" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 8"/>
+  <path d="M209 132 l17 12 l-17 12 l-17 -12 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="190" y="170" width="38" height="22" rx="4" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-pop"><rect x="8" y="124" width="22" height="22" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-pop" style="animation-delay:0.4s"><rect x="34" y="134" width="22" height="22" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-pop" style="animation-delay:0.8s"><rect x="14" y="156" width="22" height="22" rx="2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>Business Analyst</h4>
+  <p class="tl">Untangles how things work today and writes clear requirements for change.</p>
+  <p class="cta">Meet Business Analyst →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-9.25s"><svg class="robot robot--qa-tester" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M88 100 l-30 5 l30 6 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M152 100 l30 5 l-30 6 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M70 104 a50 40 0 0 1 100 0 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M96 74 v28 M120 66 v36 M144 74 v28 M78 92 h84" stroke="#c15f3c" stroke-width="3"/>
+  <path d="M112 66 l8 -9 l8 9" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-wiggle" style="--o:50% 50%">
+    <path d="M22 190 l-12 -8 M22 202 h-14 M22 214 l-12 8 M46 190 l12 -8 M46 202 h14 M46 214 l12 8 M30 176 l-6 -10 M38 176 l6 -10" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <ellipse cx="34" cy="202" rx="14" ry="19" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="34" cy="180" r="7" fill="#141414"/>
+    <path d="M34 186 v34" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <circle cx="28" cy="198" r="3" fill="#ffffff"/><circle cx="40" cy="208" r="3" fill="#ffffff"/>
+  </g>
+  <g class="a-sweep">
+    <circle cx="50" cy="190" r="21" fill="#ffffff" fill-opacity="0.3" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+    <path d="M65 205 l17 17" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  </g>
+  <rect x="186" y="118" width="48" height="62" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g class="a-pop"><path d="M194 134 l4 4 l8 -9" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="a-pop" style="animation-delay:0.5s"><path d="M195 150 l10 10 M205 150 l-10 10" stroke="#c15f3c" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="a-pop" style="animation-delay:1s"><path d="M194 170 l4 4 l8 -9" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M212 136 h16 M212 155 h16 M212 172 h16" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>QA Tester</h4>
+  <p class="tl">Finds the bugs before your customers do.</p>
+  <p class="cta">Meet QA Tester →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-9.62s"><svg class="robot robot--it-helpdesk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-glow" style="animation-delay:0s"><path d="M24 174.0 a10 10 0 0 1 20 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g><g class="a-glow" style="animation-delay:-0.4s"><path d="M14 172.0 a20 20 0 0 1 40 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g><g class="a-glow" style="animation-delay:-0.8s"><path d="M4 170.0 a30 30 0 0 1 60 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <circle cx="34" cy="180" r="5" fill="#141414"/>
+  <g class="a-spin" ><circle cx="206" cy="82" r="19" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="7.46 7.46"/><circle cx="206" cy="82" r="15" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="206" cy="82" r="5.2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <rect x="86" y="184" width="68" height="40" rx="4" fill="#141414"/>
+  <rect x="92" y="190" width="56" height="28" rx="2" fill="#2e5bd8"/>
+  <g class="a-beat" style="--o:50% 50%"><path d="M114 200 a8 8 0 1 0 12 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M120 196 v8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M72 224 h96 l-8 10 h-80 z" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</g></svg></div>
+  <p class="tag">Product &amp; projects</p>
+  <h4>IT Helpdesk</h4>
+  <p class="tl">Sorts out everyday computer and tech problems at work, step by step.</p>
+  <p class="cta">Meet IT Helpdesk →</p>
+</li></ul></section><section class="cat"><h3>Design &amp; content</h3><p class="blurb">UX, research, graphics and words that work.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-9.99s"><svg class="robot robot--ux-designer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="186" y="96" width="46" height="84" rx="9" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M202 104 h14" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop"><rect x="194" y="114" width="30" height="16" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-pop" style="animation-delay:0.3s"><path d="M194 138 h30 M194 146 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-pop" style="animation-delay:0.6s"><rect x="194" y="156" width="30" height="13" rx="6.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-click"><path d="M212 162 v24 l6 -6 l6 11 l5 -3 l-6 -10 h9 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><rect x="8" y="112" width="26" height="26" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-0.9s"><rect x="30" y="140" width="26" height="26" rx="2" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-float" style="animation-delay:-1.8s"><rect x="8" y="170" width="26" height="26" rx="2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>UX Designer</h4>
+  <p class="tl">Designs journeys and screens that people find easy to use.</p>
+  <p class="cta">Meet UX Designer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-10.36s"><svg class="robot robot--ux-researcher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="6" y="124" width="58" height="62" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="22" cy="142" r="8" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M11 164 a11 9 0 0 1 22 0 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M38 138 h18 M38 148 h18 M12 174 h44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-sweep">
+    <circle cx="44" cy="164" r="17" fill="#ffffff" fill-opacity="0.3" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M56 176 l14 14" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  </g>
+  <g class="a-float"><path d="M182 72 l-6 12 l16 -12" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="168" y="26" width="66" height="46" rx="10" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <text x="182" y="66" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="44" fill="#1d3a9c">“ ”</text></g>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>UX Researcher</h4>
+  <p class="tl">Plans user research and makes sense of it, so you build the right thing.</p>
+  <p class="cta">Meet UX Researcher →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-10.73s"><svg class="robot robot--graphic-designer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M68 104 C58 84 94 70 126 72 C162 74 186 88 170 104 Z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M124 73 l3 -12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M6 172 C6 140 44 128 62 150 C72 164 54 168 58 180 C64 198 40 208 26 202 C12 196 6 186 6 172 Z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="22" cy="158" r="6" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <circle cx="40" cy="150" r="6" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <circle cx="20" cy="182" r="6" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <circle cx="38" cy="188" r="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path class="a-draw" pathLength="1" d="M160 222 C178 200 200 236 232 208" fill="none" stroke="#2e5bd8" stroke-width="8" stroke-linecap="round"/>
+  <g class="a-swing" style="--o:100% 0%">
+    <path d="M232 92 L204 164" stroke="#141414" stroke-width="12" stroke-linecap="round"/>
+    <path d="M232 92 L204 164" stroke="#da7757" stroke-width="5" stroke-linecap="round"/>
+    <path d="M200 160 l10 4 l-3 8 l-10 -4 z" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M197 168 c-8 8 -6 20 2 22 c6 -4 8 -14 -2 -22 z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>Graphic Designer</h4>
+  <p class="tl">Gives you layouts, colours, fonts and feedback that look professional.</p>
+  <p class="cta">Meet Graphic Designer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-11.10s"><svg class="robot robot--content-designer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="180" y="100" width="56" height="80" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="188" y="110" width="30" height="8" rx="2" fill="#2e5bd8"/>
+  <g class="a-swap"><path d="M188 132 h40 M188 144 h40 M188 156 h40 M188 168 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-swap" style="animation-delay:2s"><path d="M188 132 h26 M188 144 h18 M188 156 h28" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-snip-a" style="--o:60% 40%">
+    <circle cx="12" cy="182" r="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M19 177 L64 150" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  </g>
+  <g class="a-snip-b" style="--o:60% 60%">
+    <circle cx="12" cy="146" r="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M19 151 L64 178" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  </g>
+  <circle cx="40" cy="164" r="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>Content Designer</h4>
+  <p class="tl">Rewrites web pages, forms and letters so anyone can understand them.</p>
+  <p class="cta">Meet Content Designer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-11.47s"><svg class="robot robot--copywriter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="98" y="182" width="44" height="18" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-growx" style="--o:0% 50%"><path d="M104 191 h30" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <rect x="84" y="196" width="72" height="10" rx="5" fill="#141414"/>
+  <path d="M76 204 h88 l8 28 h-104 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle class="a-type" style="animation-delay:0.0s" cx="92" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle class="a-type" style="animation-delay:0.15s" cx="103" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle class="a-type" style="animation-delay:0.3s" cx="114" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle class="a-type" style="animation-delay:0.44999999999999996s" cx="125" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle class="a-type" style="animation-delay:0.6s" cx="136" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle class="a-type" style="animation-delay:0.75s" cx="147" cy="220" r="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <g class="a-float"><text x="182" y="168" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="96" fill="#c15f3c" stroke="#141414" stroke-width="5" paint-order="stroke" stroke-linejoin="round">“</text></g>
+  <g class="a-twinkle" style="animation-delay:0.4s"><path d="M30 121 l4.4 6.6 l6.6 4.4 l-6.6 4.4 l-4.4 6.6 l-4.4 -6.6 l-6.6 -4.4 l6.6 -4.4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>Copywriter</h4>
+  <p class="tl">Writes words that sell: websites, ads, product descriptions and emails.</p>
+  <p class="cta">Meet Copywriter →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-11.84s"><svg class="robot robot--technical-writer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-glow"><path d="M128 100 L196 40 L214 70 Z" fill="#f4b942" fill-opacity="0.45"/></g>
+  <rect x="58" y="98" width="124" height="12" rx="6" fill="#141414"/>
+  <circle cx="120" cy="102" r="10" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="182" y="114" width="52" height="66" rx="4" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="188" y="122" width="40" height="52" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="193" y="140" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="11" fill="#1d3a9c">1</text><g class="a-growx" style="--o:0% 50%;animation-delay:0s"><path d="M204 136 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><text x="193" y="154" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="11" fill="#1d3a9c">2</text><g class="a-growx" style="--o:0% 50%;animation-delay:-0.6s"><path d="M204 150 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><text x="193" y="168" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="11" fill="#1d3a9c">3</text><g class="a-growx" style="--o:0% 50%;animation-delay:-1.2s"><path d="M204 164 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-spin" ><circle cx="30" cy="150" r="17" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="6.68 6.68"/><circle cx="30" cy="150" r="13" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="30" cy="150" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+</g></svg></div>
+  <p class="tag">Design &amp; content</p>
+  <h4>Technical Writer</h4>
+  <p class="tl">Turns complicated processes into clear guides, manuals and how-tos.</p>
+  <p class="cta">Meet Technical Writer →</p>
+</li></ul></section><section class="cat"><h3>Admin &amp; operations</h3><p class="blurb">Diaries, minutes, spreadsheets, processes and the books.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-12.21s"><svg class="robot robot--office-administrator" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-float"><path d="M8 138 h18 l5 -7 h23 v46 h-46 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M8 156 h18 l5 -7 h23 v46 h-46 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M8 174 h18 l5 -7 h23 v46 h-46 z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <rect x="182" y="198" width="54" height="12" rx="4" fill="#141414"/>
+  <g class="a-staple" style="--o:100% 100%"><path d="M182 186 h50 a6 6 0 0 1 0 12 h-46 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <path d="M204 150 c0 -12 18 -12 18 0 v22 c0 8 -12 8 -12 0 v-18" fill="none" stroke="#dfe5f0" stroke-width="4" stroke-linecap="round"/>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Office Administrator</h4>
+  <p class="tl">Keeps the office running: letters, rotas, records, bookings and checklists.</p>
+  <p class="cta">Meet Office Administrator →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-12.58s"><svg class="robot robot--executive-assistant" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="30" cy="70" r="22" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M30 70 V58" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-spin" style="--o:50% 100%"><path d="M30 70 V52" stroke="#c15f3c" stroke-width="3" stroke-linecap="round"/></g>
+  <circle cx="30" cy="70" r="3" fill="#141414"/>
+  <rect x="10" y="166" width="48" height="60" rx="4" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M46 166 v70" stroke="#da7757" stroke-width="5"/>
+  <rect x="17" y="178" width="22" height="10" rx="2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <g class="a-steam"><path d="M200 184 c-5 -7 5 -10 0 -17 c-5 -7 5 -10 0 -17" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-opacity="0.6"/></g>
+  <g class="a-steam" style="animation-delay:-1.2s"><path d="M214 184 c-5 -7 5 -10 0 -17 c-5 -7 5 -10 0 -17" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-opacity="0.6"/></g>
+  <path d="M224 198 a9 9 0 0 1 0 18" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M188 190 h36 l-4 36 h-28 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M189 202 h34" stroke="#da7757" stroke-width="7"/>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Executive Assistant</h4>
+  <p class="tl">Manages diaries, meetings, travel and inboxes like a pro.</p>
+  <p class="cta">Meet Executive Assistant →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-12.95s"><svg class="robot robot--minute-taker" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="176" y="150" width="58" height="76" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="186" cy="150" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="196" cy="150" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="206" cy="150" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="216" cy="150" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle cx="226" cy="150" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path class="a-draw" style="animation-delay:0s" pathLength="1" d="M184 172 h40" fill="none" stroke="#2e5bd8" stroke-width="3" stroke-linecap="round"/><path class="a-draw" style="animation-delay:-0.7s" pathLength="1" d="M184 186 h40" fill="none" stroke="#2e5bd8" stroke-width="3" stroke-linecap="round"/><path class="a-draw" style="animation-delay:-1.4s" pathLength="1" d="M184 200 h40" fill="none" stroke="#2e5bd8" stroke-width="3" stroke-linecap="round"/>
+  <g class="a-write"><path d="M216 206 l14 -32 l8 4 l-14 32 z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M216 206 l-1 9 l7 -5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-swap"><path d="M46 130 l6 12 l-16 -12" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="6" y="96" width="54" height="34" rx="10" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="22" cy="113" r="4" fill="#141414"/><circle cx="33" cy="113" r="4" fill="#141414"/><circle cx="44" cy="113" r="4" fill="#141414"/></g>
+  <g class="a-swap" style="animation-delay:2s"><path d="M52 174 l6 12 l-16 -12" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="12" y="140" width="54" height="34" rx="10" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M22 152 h34 M22 162 h22" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Minute Taker</h4>
+  <p class="tl">Turns meeting notes and transcripts into clear minutes and actions.</p>
+  <p class="cta">Meet Minute Taker →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-13.32s"><svg class="robot robot--spreadsheet-wizard" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M74 102 Q104 66 116 30 Q122 12 142 18 Q128 28 132 46 L166 102 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <ellipse cx="120" cy="102" rx="58" ry="9" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M110 68 l3.2 4.8 l4.8 3.2 l-4.8 3.2 l-3.2 4.8 l-3.2 -4.8 l-4.8 -3.2 l4.8 -3.2 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="r-still" style="animation-delay:0.0s"><path d="M134 52 l2.4000000000000004 3.5999999999999996 l3.5999999999999996 2.4000000000000004 l-3.5999999999999996 2.4000000000000004 l-2.4000000000000004 3.5999999999999996 l-2.4000000000000004 -3.5999999999999996 l-3.5999999999999996 -2.4000000000000004 l3.5999999999999996 -2.4000000000000004 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <circle cx="98" cy="90" r="3" fill="#f4b942"/>
+  <rect x="6" y="118" width="58" height="56" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="6" y="118" width="58" height="14" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-pop" style="animation-delay:0s"><rect x="25" y="132" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:0.5s"><rect x="44" y="146" width="20" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g><g class="a-pop" style="animation-delay:1.0s"><rect x="6" y="160" width="19" height="14" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <path d="M6 146 h58 M6 160 h58 M25 132 v42 M44 132 v42" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="a-swing" style="--o:100% 100%">
+    <path d="M232 198 L196 152" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+    <path d="M203 161 L196 152" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="a-twinkle" style="animation-delay:0s"><path d="M186 126 l4.0 6.0 l6.0 4.0 l-6.0 4.0 l-4.0 6.0 l-4.0 -6.0 l-6.0 -4.0 l6.0 -4.0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:0.6s"><path d="M206 113 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:1.2s"><path d="M176 153 l2.8000000000000003 4.2 l4.2 2.8000000000000003 l-4.2 2.8000000000000003 l-2.8000000000000003 4.2 l-2.8000000000000003 -4.2 l-4.2 -2.8000000000000003 l4.2 -2.8000000000000003 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Spreadsheet Wizard</h4>
+  <p class="tl">Writes formulas, fixes spreadsheets and explains them in plain English.</p>
+  <p class="cta">Meet Spreadsheet Wizard →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-13.69s"><svg class="robot robot--operations-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-spin" ><circle cx="204" cy="128" r="24" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="9.42 9.42"/><circle cx="204" cy="128" r="20" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="204" cy="128" r="7.0" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-spin-rev" ><circle cx="219" cy="166" r="16" fill="none" stroke="#141414" stroke-width="9" stroke-dasharray="6.28 6.28"/><circle cx="219" cy="166" r="12" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><circle cx="219" cy="166" r="4.2" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <rect x="4" y="212" width="74" height="13" rx="6.5" fill="#141414"/>
+  <circle cx="13" cy="218.5" r="4" fill="#dfe5f0"/><circle cx="41" cy="218.5" r="4" fill="#dfe5f0"/><circle cx="69" cy="218.5" r="4" fill="#dfe5f0"/>
+  <g class="a-convey"><rect x="6" y="190" width="24" height="22" rx="2" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M18 190 v22" stroke="#f4b942" stroke-width="4"/></g>
+  <g class="a-float"><rect x="10" y="116" width="42" height="52" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M18 130 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M18 142 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M18 154 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Operations Manager</h4>
+  <p class="tl">Makes processes smoother, faster and easier to repeat.</p>
+  <p class="cta">Meet Operations Manager →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-14.06s"><svg class="robot robot--bookkeeping-assistant" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M58 100 h124" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M70 100 h100 l-12 15 h-76 z" fill="#5fae7a" fill-opacity="0.85" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="184" y="118" width="52" height="72" rx="7" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="192" y="126" width="36" height="16" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="200" y="139" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">£42</text>
+  <circle class="a-type" style="animation-delay:0.0s" cx="196" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.23s" cx="209" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.46s" cx="222" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.6900000000000001s" cx="196" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.92s" cx="209" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:1.1500000000000001s" cx="222" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.18000000000000016s" cx="196" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.41000000000000014s" cx="209" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.6400000000000001s" cx="222" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="a-float">
+    <path d="M8 118 h42 v64 l-5 6 l-5 -6 l-5 6 l-6 -6 l-5 6 l-5 -6 l-5 6 l-6 -6 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <text x="14" y="138" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="16" fill="#c15f3c">£</text>
+    <path d="M26 132 h16 M14 148 h28 M14 160 h28 M14 172 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Admin &amp; operations</p>
+  <h4>Bookkeeping Assistant</h4>
+  <p class="tl">Helps you keep your books tidy, from receipts to VAT.</p>
+  <p class="cta">Meet Bookkeeping Assistant →</p>
+</li></ul></section><section class="cat"><h3>People &amp; leadership</h3><p class="blurb">HR, hiring, leading a team, reviews, training and staff comms.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-14.43s"><svg class="robot robot--hr-advisor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M96 184 L120 204 L144 184" fill="none" stroke="#da7757" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="a-swing" style="--o:50% 0%">
+    <rect x="106" y="200" width="28" height="32" rx="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="120" cy="212" r="5" fill="#2e5bd8"/>
+    <path d="M112 224 h16" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <rect x="8" y="128" width="48" height="62" rx="4" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M17 130 v58" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-beat" style="--o:50% 50%"><path d="M36 167 C22.5 158.9 27.9 148.1 36 154.4 C44.1 148.1 49.5 158.9 36 167 Z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise"><path d="M206 120 C194.0 112.8 198.8 103.2 206 108.8 C213.2 103.2 218.0 112.8 206 120 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise" style="animation-delay:-1.4s"><path d="M224 146 C215.0 140.6 218.6 133.4 224 137.6 C229.4 133.4 233.0 140.6 224 146 Z" fill="#f5b5a7" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>HR Advisor</h4>
+  <p class="tl">Helps with people questions, policies and tricky staff situations.</p>
+  <p class="cta">Meet HR Advisor →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-14.80s"><svg class="robot robot--recruiter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-sweep">
+    <rect x="76" y="104" width="38" height="38" rx="15" fill="#141414"/>
+    <rect x="126" y="104" width="38" height="38" rx="15" fill="#141414"/>
+    <rect x="110" y="114" width="20" height="14" fill="#141414"/>
+    <circle cx="95" cy="123" r="11" fill="#2e5bd8" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="145" cy="123" r="11" fill="#2e5bd8" stroke="#ffffff" stroke-width="3"/>
+    <path d="M89 118 l4 -4 M139 118 l4 -4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <circle cx="16" cy="196" r="7" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M4 220 a12 12 0 0 1 24 0 z" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="64" cy="196" r="7" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M52 220 a12 12 0 0 1 24 0 z" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-hop"><circle cx="40" cy="190" r="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M28 214 a12 12 0 0 1 24 0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-twinkle" style="animation-delay:0.3s"><path d="M40 158 l3.2 4.8 l4.8 3.2 l-4.8 3.2 l-3.2 4.8 l-3.2 -4.8 l-4.8 -3.2 l4.8 -3.2 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <rect x="182" y="118" width="52" height="66" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M190 146 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M190 156 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M190 166 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M190 176 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="196" cy="132" r="6" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-twinkle" style="animation-delay:0.8s"><path d="M226 105 l4.4 6.6 l6.6 4.4 l-6.6 4.4 l-4.4 6.6 l-4.4 -6.6 l-6.6 -4.4 l6.6 -4.4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>Recruiter</h4>
+  <p class="tl">Helps you hire well: job ads, shortlists, interview questions and offers.</p>
+  <p class="cta">Meet Recruiter →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-15.17s"><svg class="robot robot--team-leader-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M70 100 C70 74 170 74 170 100 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="66" y="92" width="108" height="10" rx="3" fill="#141414"/>
+  <path d="M74 104 Q120 122 166 104" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="120" cy="84" r="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-hop" style="animation-delay:0s"><path d="M18 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="18" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="6" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="13" cy="209" r="2.5" fill="#141414"/><circle cx="23" cy="209" r="2.5" fill="#141414"/></g><g class="a-hop" style="animation-delay:-0.45s"><path d="M46 207 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="46" cy="199" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="34" y="207" width="24" height="18" rx="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="41" cy="215" r="2.5" fill="#ffffff"/><circle cx="51" cy="215" r="2.5" fill="#ffffff"/></g><g class="a-hop" style="animation-delay:-0.9s"><path d="M74 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="74" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="62" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="69" cy="209" r="2.5" fill="#141414"/><circle cx="79" cy="209" r="2.5" fill="#141414"/></g>
+  <path d="M222 88 V200" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-wiggle" style="--o:100% 50%"><path d="M222 90 L188 104 L222 118 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <circle cx="222" cy="86" r="4" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>Team Leader Coach</h4>
+  <p class="tl">Helps new and busy managers lead their team with confidence.</p>
+  <p class="cta">Meet Team Leader Coach →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-15.54s"><svg class="robot robot--performance-review-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-pop" style="animation-delay:0s"><polygon points="172.0,58.0 175.2,65.6 183.4,66.3 177.1,71.7 179.1,79.7 172.0,75.4 164.9,79.7 166.9,71.7 160.6,66.3 168.8,65.6" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><g class="a-pop" style="animation-delay:0.4s"><polygon points="198.0,46.0 201.2,53.6 209.4,54.3 203.1,59.7 205.1,67.7 198.0,63.4 190.9,67.7 192.9,59.7 186.6,54.3 194.8,53.6" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><g class="a-pop" style="animation-delay:0.8s"><polygon points="224.0,58.0 227.2,65.6 235.4,66.3 229.1,71.7 231.1,79.7 224.0,75.4 216.9,79.7 218.9,71.7 212.6,66.3 220.8,65.6" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <rect x="180" y="104" width="56" height="76" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M188 116 h28" stroke="#2e5bd8" stroke-width="5" stroke-linecap="round"/>
+  <path class="a-draw" pathLength="1" d="M188 168 l12 -10 l10 6 l18 -26" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 138 l8 -2 l-1 8" fill="none" stroke="#5fae7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="a-write"><path d="M18 204 l26 -34 l8 6 l-26 34 z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M18 204 l-3 10 l9 -4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>Performance Review Helper</h4>
+  <p class="tl">Writes fair, specific performance reviews and self-assessments.</p>
+  <p class="cta">Meet Performance Review Helper →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-15.91s"><svg class="robot robot--trainer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M190 198 l-8 34 M226 198 l8 34 M208 198 v34" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="180" y="100" width="56" height="100" rx="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="176" y="94" width="64" height="10" rx="4" fill="#141414"/>
+  <path d="M188 118 h30" stroke="#2e5bd8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188 132 h22 M188 142 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path class="a-draw" pathLength="1" d="M188 188 L200 170 L212 178 L228 152" fill="none" stroke="#c15f3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="a-point" style="--o:0% 100%"><path d="M198 160 L216 176" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+    <path d="M198 160 L216 176" stroke="#da7757" stroke-width="4" stroke-linecap="round"/></g>
+  <rect x="8" y="128" width="50" height="58" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="20" cy="144" r="5" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M30 144 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop"><circle cx="20" cy="158" r="5" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><path d="M30 158 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="20" cy="172" r="5" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M30 172 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>Trainer</h4>
+  <p class="tl">Designs training sessions and workshops people actually enjoy.</p>
+  <p class="cta">Meet Trainer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-16.28s"><svg class="robot robot--internal-comms-writer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="164" y="128" width="14" height="18" rx="3" fill="#141414"/>
+  <path d="M190 146 v18" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M176 128 L212 110 V164 L176 146 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g class="a-pop" style="animation-delay:0s"><path d="M220 123.0 q7.8 13.0 0 26" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g><g class="a-pop" style="animation-delay:0.3s"><path d="M230 115.0 q12.6 21.0 0 42" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+  <g class="a-float">
+    <rect x="6" y="118" width="54" height="70" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <rect x="12" y="126" width="42" height="9" fill="#c15f3c"/>
+    <rect x="12" y="142" width="18" height="16" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path d="M34 144 h20 M34 152 h20 M12 166 h42 M12 176 h30" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</g></svg></div>
+  <p class="tag">People &amp; leadership</p>
+  <h4>Internal Comms Writer</h4>
+  <p class="tl">Writes staff updates, announcements and newsletters people actually read.</p>
+  <p class="cta">Meet Internal Comms Writer →</p>
+</li></ul></section><section class="cat"><h3>Marketing, sales &amp; customers</h3><p class="blurb">Plans, posts, search, selling, service and the press.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-16.65s"><svg class="robot robot--marketing-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="212" cy="178" r="26" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="212" cy="178" r="17" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="212" cy="178" r="9" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="212" cy="178" r="3.5" fill="#c15f3c"/>
+  <g class="a-arrow">
+    <path d="M214 120 L212 177" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M214 120 l-7 -7 M214 120 l7 -7 M214 128 l-7 -7 M214 128 l7 -7" stroke="#c15f3c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M6 206 h62 M6 206 v-72" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path class="a-draw" pathLength="1" d="M10 196 L26 180 L38 188 L60 152" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 152 h10 v10" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>Marketing Manager</h4>
+  <p class="tl">Builds a simple marketing plan that brings in customers.</p>
+  <p class="cta">Meet Marketing Manager →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-17.02s"><svg class="robot robot--social-media-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="184" y="104" width="44" height="80" rx="9" fill="#141414"/>
+  <rect x="190" y="112" width="32" height="62" rx="3" fill="#ffffff"/>
+  <rect x="194" y="117" width="24" height="22" rx="2" fill="#da7757"/>
+  <path d="M194 146 h24 M194 153 h16" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M206 168 C200.0 164.4 202.4 159.6 206 162.4 C209.6 159.6 212.0 164.4 206 168 Z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <g class="a-rise"><path d="M196 99 C185.5 92.7 189.7 84.3 196 89.2 C202.3 84.3 206.5 92.7 196 99 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise" style="animation-delay:-0.9s"><path d="M216 88 C207.0 82.6 210.6 75.4 216 79.6 C221.4 75.4 225.0 82.6 216 88 Z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-rise" style="animation-delay:-1.8s"><path d="M230 106 C221.0 100.6 224.6 93.4 230 97.6 C235.4 93.4 239.0 100.6 230 106 Z" fill="#f5b5a7" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-float"><text x="8" y="176" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="62" fill="#2e5bd8" stroke="#141414" stroke-width="5" paint-order="stroke" stroke-linejoin="round">#</text></g>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>Social Media Manager</h4>
+  <p class="tl">Plans your posts, writes the captions and grows your social media.</p>
+  <p class="cta">Meet Social Media Manager →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-17.39s"><svg class="robot robot--seo-specialist" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V70" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="56" y="38" width="128" height="32" rx="16" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="78" cy="53" r="7" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M83 58 l6 6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-growx" style="--o:0% 50%"><path d="M98 54 h56" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <path class="a-type" d="M164 46 v16" stroke="#2e5bd8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="182" y="110" width="54" height="76" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="188" y="118" width="42" height="16" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="130" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">1</text><path d="M204 126 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="188" y="140" width="42" height="16" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="152" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">2</text><path d="M204 148 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="188" y="162" width="42" height="16" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="193" y="174" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">3</text><path d="M204 170 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-bounce"><path d="M30 124 l20 24 h-11 v30 h-18 v-30 h-11 z" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></g>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>SEO Specialist</h4>
+  <p class="tl">Helps your website get found on Google.</p>
+  <p class="cta">Meet SEO Specialist →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-17.76s"><svg class="robot robot--sales-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M114 184 h12 l-2 8 h-8 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M116 192 h8 l6 26 l-10 10 l-10 -10 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M114 204 l12 -6 M112 214 l16 -8" stroke="#f4b942" stroke-width="3" stroke-linecap="round"/>
+  <rect x="6" y="182" width="62" height="44" rx="6" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M26 182 v-9 h22 v9" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M6 200 h62" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="33" y="195" width="10" height="10" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M178 196 h58 M178 196 v-76" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path class="a-draw" pathLength="1" d="M182 186 L198 166 L210 174 L232 134" fill="none" stroke="#5fae7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 134 h10 v10" fill="none" stroke="#5fae7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="a-twinkle" style="animation-delay:0.5s"><path d="M202 100 l4.0 6.0 l6.0 4.0 l-6.0 4.0 l-4.0 6.0 l-4.0 -6.0 l-6.0 -4.0 l6.0 -4.0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>Sales Coach</h4>
+  <p class="tl">Helps you find leads, pitch well and win work, without being pushy.</p>
+  <p class="cta">Meet Sales Coach →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-18.13s"><svg class="robot robot--customer-service-pro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-ring" style="--o:50% 100%">
+    <path d="M178 216 h56 l-7 -28 h-42 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="206" cy="202" r="8" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M176 184 q30 -20 60 0 l-9 7 q-21 -11 -42 0 z" fill="#141414" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <g class="a-pop"><path d="M172 166 l-7 -7 M240 166 l7 -7 M206 156 v-12" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-pop" style="animation-delay:0.6s"><path d="M50 142 l6 12 l-16 -12" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><rect x="6" y="96" width="58" height="46" rx="10" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="25" cy="113" r="3.5" fill="#141414"/><circle cx="45" cy="113" r="3.5" fill="#141414"/>
+    <path d="M23 124 q12 10 24 0" fill="none" stroke="#2e5bd8" stroke-width="4" stroke-linecap="round"/></g>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>Customer Service Pro</h4>
+  <p class="tl">Writes calm, helpful replies to customers, even the angry ones.</p>
+  <p class="cta">Meet Customer Service Pro →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-18.50s"><svg class="robot robot--pr-writer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <ellipse cx="120" cy="99" rx="64" ry="9" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M82 98 C80 62 160 62 158 98 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M104 70 q16 8 32 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="82" y="86" width="76" height="10" fill="#141414"/>
+  <g transform="rotate(12 140 80)"><rect x="126" y="70" width="30" height="17" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <text x="129.5" y="82" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="7.5" fill="#c15f3c">PRESS</text></g>
+  <g class="a-float">
+    <rect x="6" y="120" width="56" height="70" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <rect x="12" y="128" width="44" height="9" fill="#141414"/>
+    <rect x="12" y="144" width="20" height="18" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <path d="M36 146 h20 M36 154 h20 M12 170 h44 M12 180 h44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <rect x="184" y="130" width="16" height="10" rx="2" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="180" y="140" width="54" height="38" rx="6" fill="#141414"/>
+  <circle cx="208" cy="159" r="12" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="208" cy="159" r="6" fill="#2e5bd8"/>
+  <g class="a-flash" style="--o:50% 50%"><g class="r-still" style="animation-delay:0.0s"><path d="M192 98 l6.4 9.6 l9.6 6.4 l-9.6 6.4 l-6.4 9.6 l-6.4 -9.6 l-9.6 -6.4 l9.6 -6.4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g></g>
+</g></svg></div>
+  <p class="tag">Marketing, sales &amp; customers</p>
+  <h4>PR Writer</h4>
+  <p class="tl">Writes press releases and pitches that get you noticed.</p>
+  <p class="cta">Meet PR Writer →</p>
+</li></ul></section><section class="cat"><h3>Business &amp; specialist</h3><p class="blurb">Start-ups, funding bids, strategy, finance, data and the trades.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-18.87s"><svg class="robot robot--small-business-adviser" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="176" y="120" width="60" height="66" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M170 120 h72 l-7 -20 h-58 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M190 102 l-3 16 M206 102 v16 M222 102 l3 16" stroke="#ffffff" stroke-width="6"/>
+  <rect x="184" y="134" width="22" height="20" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <rect x="212" y="148" width="18" height="38" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-swing" style="--o:50% 0%"><path d="M221 138 l-8 8 M221 138 l8 8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="208" y="146" width="26" height="11" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <ellipse cx="30" cy="214" rx="20" ry="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <ellipse cx="30" cy="204" rx="20" ry="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <ellipse cx="30" cy="194" rx="20" ry="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-grow" style="--o:50% 100%">
+    <path d="M30 188 C30 172 28 164 30 150" fill="none" stroke="#5fae7a" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="20" cy="164" rx="10" ry="5" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="rotate(-30 20 164)"/>
+    <ellipse cx="40" cy="156" rx="10" ry="5" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" transform="rotate(30 40 156)"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Small Business Adviser</h4>
+  <p class="tl">Helps you start, run and grow a small business in the UK.</p>
+  <p class="cta">Meet Small Business Adviser →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-19.24s"><svg class="robot robot--bid-writer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="180" y="122" width="56" height="70" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M188 162 h40" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M188 170 h40" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M188 178 h40" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M188 186 h40" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-inked" style="--o:50% 50%"><circle cx="208" cy="144" r="13" fill="none" stroke="#c15f3c" stroke-width="4"/>
+    <path d="M201 144 l5 5 l10 -11" fill="none" stroke="#c15f3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="a-stamp">
+    <circle cx="208" cy="78" r="9" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <rect x="203" y="86" width="10" height="16" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <rect x="190" y="102" width="36" height="13" rx="3" fill="#141414"/>
+  </g>
+  <rect x="6" y="148" width="58" height="42" rx="4" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M8 152 L35 172 L62 152" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M46 192 l-4 16 l6 -3 l4 6 l2 -16 M54 192 l4 16 l-6 -3 l-4 6 l-2 -16" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <circle cx="50" cy="188" r="9" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Bid &amp; Grant Writer</h4>
+  <p class="tl">Helps you win tenders, grants and funding applications.</p>
+  <p class="cta">Meet Bid &amp; Grant Writer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-19.61s"><svg class="robot robot--strategy-consultant" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="186" y="204" width="46" height="11" rx="3" fill="#141414"/>
+  <g class="a-hop">
+    <path d="M194 204 h34 c0 -12 -6 -16 -4 -30 c2 -16 -8 -28 -22 -30 l-4 -9 l-5 11 c-9 6 -13 18 -11 25 l9 2 l9 -7 c2 10 -11 16 -6 38 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="206" cy="160" r="3" fill="#141414"/>
+  </g>
+  <rect x="8" y="122" width="56" height="56" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-pop"><rect x="36" y="122" width="28" height="28" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <path d="M36 122 v56 M8 150 h56" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="22" cy="136" r="3.5" fill="#da7757"/><circle cx="22" cy="164" r="3.5" fill="#2e5bd8"/><circle cx="50" cy="164" r="3.5" fill="#f4b942"/>
+  <g class="a-twinkle" style="animation-delay:0.5s"><path d="M50 128 l3.2 4.8 l4.8 3.2 l-4.8 3.2 l-3.2 4.8 l-3.2 -4.8 l-4.8 -3.2 l4.8 -3.2 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Strategy Consultant</h4>
+  <p class="tl">Helps you think through big business decisions with proven frameworks.</p>
+  <p class="cta">Meet Strategy Consultant →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-19.98s"><svg class="robot robot--finance-analyst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-spin-slow" style="--o:50% 50%">
+    <circle cx="206" cy="146" r="28" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M206 146 L206 118 A28 28 0 0 1 234 146 Z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M206 146 L234 146 A28 28 0 0 1 192 170.2 Z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+  <rect x="6" y="120" width="56" height="66" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <text x="12" y="140" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="18" fill="#c15f3c">£</text>
+  <path class="a-draw" pathLength="1" d="M12 176 L24 162 L36 168 L56 138" fill="none" stroke="#2e5bd8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Finance Analyst</h4>
+  <p class="tl">Builds budgets and forecasts, and explains the numbers in plain English.</p>
+  <p class="cta">Meet Finance Analyst →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-20.35s"><svg class="robot robot--data-analyst" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M182 196 h56 M182 196 v-84" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-growy" style="--o:50% 100%;animation-delay:0s"><rect x="186" y="166" width="10" height="30" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><g class="a-growy" style="--o:50% 100%;animation-delay:-0.5s"><rect x="200" y="144" width="10" height="52" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><g class="a-growy" style="--o:50% 100%;animation-delay:-1.0s"><rect x="214" y="156" width="10" height="40" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g><g class="a-growy" style="--o:50% 100%;animation-delay:-1.5s"><rect x="228" y="126" width="10" height="70" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <path d="M8 196 h60 M8 196 v-72" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-pop" style="animation-delay:0s"><circle cx="18" cy="184" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g><g class="a-pop" style="animation-delay:0.2s"><circle cx="26" cy="174" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g><g class="a-pop" style="animation-delay:0.4s"><circle cx="36" cy="178" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g><g class="a-pop" style="animation-delay:0.6s"><circle cx="44" cy="160" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g><g class="a-pop" style="animation-delay:0.8s"><circle cx="52" cy="156" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g><g class="a-pop" style="animation-delay:1.0s"><circle cx="60" cy="140" r="4.5" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></g>
+  <path class="a-draw" pathLength="1" d="M12 192 L64 136" fill="none" stroke="#c15f3c" stroke-width="3" stroke-linecap="round"/>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Data Analyst</h4>
+  <p class="tl">Finds the story in your data and shows it clearly.</p>
+  <p class="cta">Meet Data Analyst →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-20.72s"><svg class="robot robot--trades-office-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M66 102 C64 80 104 72 142 76 C168 80 184 90 182 102 Z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M84 92 q36 -10 80 -4" fill="none" stroke="#c15f3c" stroke-width="3"/>
+  <path d="M150 98 q28 -2 38 8 h-40 z" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M60 96 L96 80" stroke="#141414" stroke-width="11" stroke-linecap="round"/>
+  <path d="M60 96 L96 80" stroke="#f4b942" stroke-width="5" stroke-linecap="round"/>
+  <g class="a-growx" style="--o:100% 50%"><rect x="150" y="180" width="42" height="9" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M156 181 v4" stroke="#141414" stroke-width="2"/><path d="M163 181 v4" stroke="#141414" stroke-width="2"/><path d="M170 181 v4" stroke="#141414" stroke-width="2"/><path d="M177 181 v4" stroke="#141414" stroke-width="2"/><path d="M184 181 v4" stroke="#141414" stroke-width="2"/>
+    <rect x="146" y="176" width="6" height="16" fill="#141414"/></g>
+  <rect x="186" y="150" width="44" height="40" rx="12" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="208" cy="170" r="8" fill="#141414"/>
+  <rect x="6" y="118" width="56" height="74" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <text x="12" y="138" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="16" fill="#141414">£</text>
+  <path d="M24 132 h30 M12 148 h42 M12 158 h30" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g class="a-pop" style="animation-delay:0.4s"><g transform="rotate(-12 34 176)"><rect x="14" y="167" width="40" height="17" rx="3" fill="none" stroke="#c15f3c" stroke-width="3"/>
+    <text x="19" y="180" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#c15f3c">PAID</text></g></g>
+</g></svg></div>
+  <p class="tag">Business &amp; specialist</p>
+  <h4>Trades Office Manager</h4>
+  <p class="tl">Handles the paperwork for tradespeople: quotes, invoices and job admin.</p>
+  <p class="cta">Meet Trades Office Manager →</p>
+</li></ul></section><section class="cat"><h3>Career &amp; communication</h3><p class="blurb">CVs, interviews, tricky emails and tricky conversations.</p>
+<ul class="cards"><li class="card">
+  <div class="stage" style="--r-delay:-21.09s"><svg class="robot robot--cv-polisher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M120 188 l-22 -12 v24 z M120 188 l22 -12 v24 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="120" cy="188" r="6" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g>
+    <rect x="184" y="108" width="52" height="70" rx="5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="198" cy="124" r="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M210 122 h18 M194 142 h34 M194 154 h34 M194 166 h22" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <g class="a-sweep"><path d="M200 150 q12 -8 24 0 q4 10 -4 16 q-12 6 -22 -2 q-6 -6 2 -14 z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g class="a-twinkle"><path d="M180 98 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-twinkle" style="animation-delay:0.9s"><path d="M232 88 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Career &amp; communication</p>
+  <h4>CV Polisher</h4>
+  <p class="tl">Turns your CV into one that gets you interviews.</p>
+  <p class="cta">Meet CV Polisher →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-21.46s"><svg class="robot robot--interview-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M56 124 C56 62 184 62 184 124" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="46" y="110" width="20" height="34" rx="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="174" y="110" width="20" height="34" rx="9" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M56 144 q4 26 34 24" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="94" cy="168" r="6" fill="#141414"/>
+  <g class="a-float">
+    <path d="M166 22 h56 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-34 l-14 14 v-14 h-8 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <text x="186" y="62" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="32" fill="#1d3a9c">?</text>
+  </g>
+  <g class="a-pop" style="animation-delay:0.6s"><path d="M14 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg></div>
+  <p class="tag">Career &amp; communication</p>
+  <h4>Interview Coach</h4>
+  <p class="tl">Practises job interviews with you until you feel ready.</p>
+  <p class="cta">Meet Interview Coach →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-21.83s"><svg class="robot robot--email-tamer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="88" y="44" width="64" height="52" rx="4" fill="#141414"/>
+  <rect x="88" y="76" width="64" height="12" fill="#da7757"/>
+  <rect x="72" y="92" width="96" height="12" rx="6" fill="#141414"/>
+  <ellipse cx="208" cy="140" rx="16" ry="36" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>
+  <ellipse cx="208" cy="140" rx="16" ry="36" fill="none" stroke="#f4b942" stroke-width="5" stroke-dasharray="10 8"/>
+  <g class="a-leap">
+    <rect x="194" y="130" width="30" height="20" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M195 132 l14 10 l14 -10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M10 200 v24 a26 8 0 0 0 52 0 v-24" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M14 206 l8 18 l8 -18 l8 18 l8 -18 l8 18" fill="none" stroke="#f4b942" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="200" rx="26" ry="8" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  </g>
+  <g class="a-hop" style="animation-delay:-0.5s">
+    <rect x="24" y="176" width="26" height="18" rx="3" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M25 178 l12 9 l12 -9" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Career &amp; communication</p>
+  <h4>Email Tamer</h4>
+  <p class="tl">Writes tricky emails and replies, in your voice.</p>
+  <p class="cta">Meet Email Tamer →</p>
+</li><li class="card">
+  <div class="stage" style="--r-delay:-22.20s"><svg class="robot robot--tricky-conversation-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <g class="a-swap">
+    <path d="M10 28 h60 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-36 l-14 12 v-12 h-10 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle class="a-type" style="animation-delay:0s" cx="26" cy="52" r="5" fill="#141414"/><circle class="a-type" style="animation-delay:0.2s" cx="42" cy="52" r="5" fill="#141414"/><circle class="a-type" style="animation-delay:0.4s" cx="58" cy="52" r="5" fill="#141414"/>
+  </g>
+  <g class="a-swap" style="animation-delay:2s">
+    <path d="M230 36 h-60 a10 10 0 0 0 -10 10 v26 a10 10 0 0 0 10 10 h36 l14 12 v-12 h10 a10 10 0 0 0 10 -10 v-26 a10 10 0 0 0 -10 -10 z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M176 52 h40 M176 66 h26" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M96 182 q24 30 48 0" fill="none" stroke="#da7757" stroke-width="5" stroke-linecap="round"/>
+  <g class="a-wiggle" style="--o:50% 0%">
+    <rect x="106" y="206" width="28" height="16" rx="8" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="128" cy="214" r="3" fill="#141414"/>
+  </g>
+</g></svg></div>
+  <p class="tag">Career &amp; communication</p>
+  <h4>Tricky Conversation Coach</h4>
+  <p class="tl">Plans and rehearses the conversations you&#x27;ve been putting off.</p>
+  <p class="cta">Meet Tricky Conversation Coach →</p>
+</li></ul></section></div>
+</main>
 <footer><div class="wrap"><p class="fm">Building <b>Scout</b></p><p>Agent Library preview · free to use, share and change.</p></div></footer>
 <script>
 document.querySelectorAll(".card").forEach((el) => {

@@ -1,4 +1,4 @@
-# Habit Builder
+# Hattie the Habit Builder
 
 > Helps you start small habits that actually stick.
 

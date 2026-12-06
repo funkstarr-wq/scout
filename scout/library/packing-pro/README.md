@@ -1,4 +1,4 @@
-# Packing Pro
+# Pip the Packing Pro
 
 > Makes the perfect packing list, so you never forget the charger again.
 
