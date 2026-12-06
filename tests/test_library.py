@@ -755,6 +755,18 @@ def test_the_robot_can_travel_from_card_to_page():
 
 
 # ------------------------------------------------------- linked into the site
+def test_an_odd_address_never_stops_the_library_script():
+    """The script reads /agents#work or /agents#money to choose what to show. A mangled link
+    (/agents#%E0) would make the browser's decoder throw and stop every extra, so it's read inside
+    a try; v1's links said #cat-money, so "cat-" is dropped; and a library with no sections leaves
+    the browse tools alone."""
+    js = client.get("/agents/library.js").text
+    reads = [line.strip() for line in js.splitlines() if "decodeURIComponent" in line]
+    assert reads and all(line.startswith("try {") and "catch" in line for line in reads)
+    assert 'replace(/^cat-/, "")' in reads[0]
+    assert 'if (tools && $("[data-shelf]"))' in js
+
+
 def test_the_home_page_leads_to_the_library():
     page = client.get("/").text
     assert '<a class="navlink" href="/agents">Agents</a>' in page            # top bar (hidden on phones...)

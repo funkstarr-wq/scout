@@ -63,7 +63,7 @@
      Everyday life to start with, or the one the address points to (/agents#work, or
      /agents#people for a category). The search box looks through both sections. */
   const tools = $("[data-tools]");
-  if (tools) {
+  if (tools && $("[data-shelf]")) {
     const browse = $("#browse"), shelves = $$("[data-shelf]"), groups = $$("[data-cat]"), input = $("#find");
     const switches = $$("[data-switch]", tools), rows = $$("[data-chips]", tools), chips = $$("[data-filter]", tools);
     const count = $("[data-count]"), none = $("[data-no-match]");
@@ -114,7 +114,8 @@
     }
 
     function fromAddress() {
-      const id = decodeURIComponent(location.hash.slice(1));
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)).replace(/^cat-/, ""); } catch { return null; }   // v1 said #cat-money
       const shelf = shelves.find((s) => s.dataset.shelf === id);
       const group = groups.find((g) => g.dataset.cat === id);
       if (!shelf && !group) return null;
