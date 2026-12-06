@@ -283,19 +283,22 @@ def health():
 def home():
     page = (SITE / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{FAQ_HTML}}", seo.faq_html()).replace("{{JSON_LD}}", seo.home_json_ld())
-    robots, count = library_teaser()
-    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_COUNT}}", count))
+    robots, buttons, count = library_teaser()
+    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_BUTTONS}}", buttons)
+                            .replace("{{AGENT_COUNT}}", count))
 
 
-def library_teaser() -> tuple[str, str]:
-    """The home page's "Meet the Agent Library": its robots and the number of agents. A mistake in
-    scout/library/agents.json (a missing comma, say) only breaks the library's own pages: the home
-    page still works, counting the robots' files instead and showing no robots."""
+def library_teaser() -> tuple[str, str, str]:
+    """The home page's "Meet the Agent Library": its robots, a button for each section and the
+    number of agents. A mistake in scout/library/agents.json (a missing comma, say) only breaks the
+    library's own pages: the home page still works, counting the robots' files instead, with no
+    robots and one button to the library."""
     try:
-        return library.teaser_robots(), str(len(library.Catalogue().agents))
+        return library.teaser()
     except Exception:
         log.exception("Couldn't read the Agent Library for the home page; check scout/library/agents.json")
-        return "", str(len(list((library.LIBRARY / "robots").glob("*.svg"))))
+        return ("", '<a class="btn btn-clay" href="/agents">Browse the agents</a>',
+                str(len(list((library.LIBRARY / "robots").glob("*.svg")))))
 
 
 # Search engines' "prove you own this site" files, such as Google Search Console's

@@ -127,11 +127,16 @@ def test_sections_and_categories_can_be_linked_to():
     assert len(ids) == len(set(ids)), "two parts of the page share an id, so a link could go to the wrong one"
 
 
-def test_no_number_of_agents_is_typed_into_the_library_page(tmp_path, monkeypatch):
-    """Every number on the page is counted from agents.json, so a new agent changes them all."""
+def test_no_number_of_agents_is_typed_into_any_page(tmp_path, monkeypatch):
+    """Every number of agents is counted from agents.json, so a new agent changes them all: on the
+    library page, the home page and llms.txt."""
     def numbers(page: str) -> list[str]:
         return re.findall(r"Free · (\d+) agents|Download all (\d+) \(zip\)|<span aria-hidden=\"true\"> · </span>(\d+)<"
                           r"|<p class=\"kicker\">(\d+) agents</p>|data-count>Showing (\d+) agents", page)
+
+    def elsewhere() -> list[str]:
+        return [re.search(r"(\d+) free AI helpers for everyday life and for work", client.get("/").text).group(1),
+                re.search(r"\(https://buildingscout\.info/agents\): (\d+) free", client.get("/llms.txt").text).group(1)]
     shutil.copytree(LIBRARY, tmp_path / "library")
     data = json.loads((tmp_path / "library" / "agents.json").read_text(encoding="utf-8"))
     twin = dict(next(a for a in data["agents"] if a["slug"] == "scrum-master"), slug="scrum-twin", firstName="Tam")
@@ -142,9 +147,10 @@ def test_no_number_of_agents_is_typed_into_the_library_page(tmp_path, monkeypatc
     shutil.copytree(LIBRARY / "scrum-master", tmp_path / "library" / "scrum-twin")
     shutil.copy(LIBRARY / "robots" / "scrum-master.svg", tmp_path / "library" / "robots" / "scrum-twin.svg")
 
-    before = numbers(client.get("/agents").text)
+    before, before_elsewhere = numbers(client.get("/agents").text), elsewhere()
     monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
-    after = numbers(client.get("/agents").text)
+    after, after_elsewhere = numbers(client.get("/agents").text), elsewhere()
+    assert before_elsewhere == [str(len(AGENTS))] * 2 and after_elsewhere == [str(len(AGENTS) + 1)] * 2
     counts = {"all": len(AGENTS), "life": len(in_section("life")), "work": len(in_section("work"))}
     as_found = lambda found: ["".join(match) for match in found]
     places = ("all", "life", "work", "life", "work", "all", "life", "work", "all")   # hero, links, switches, count, bands, button
@@ -733,17 +739,23 @@ def test_the_robot_can_travel_from_card_to_page():
 def test_the_home_page_leads_to_the_library():
     page = client.get("/").text
     assert '<a class="navlink" href="/agents">Agents</a>' in page            # top bar (hidden on phones...)
-    assert f'<a class="btn btn-clay" href="/agents">Browse all {len(AGENTS)} agents</a>' in page   # ...so also this section
-    assert '<li><a href="/agents">Agent Library</a></li>' in page            # and the footer
+    assert '<li><a href="/agents">Agent Library</a></li>' in page            # ...and the footer
     assert "Meet the Agent Library" in page
-    assert f"{len(AGENTS)} free AI helpers for everyday life, each with its own robot." in page
+    assert f"{len(AGENTS)} free AI helpers for everyday life and for work, each with its own robot." in page
     assert '<link rel="stylesheet" href="/agents/robots.css">' in page
     assert not re.search(r"\{\{[A-Z_]+\}\}", page)
-    teaser = page[page.index('class="teaser-robots"'):page.index(f"Browse all {len(AGENTS)} agents")]
-    robots = re.findall(r'class="robot robot--([a-z0-9-]+)"', teaser)
-    assert len(robots) == 6 and 'aria-hidden="true" data-teaser' in page
-    assert set(robots) <= set(SLUGS)
-    # The new section comes straight after "See what Scout writes".
+    # A button for each section, named from agents.json, so phones (with no top bar link) get in too.
+    section = page[page.index('id="agents-title"'):page.index("</section>", page.index('id="agents-title"'))]
+    buttons = re.findall(r'<a class="btn btn-(clay|white)" href="([^"]+)">([^<]+)<span class="visually-hidden"> agents</span></a>', section)
+    assert buttons == [("clay", "/agents#life", "Everyday life"), ("white", "/agents#work", "At work")]
+    assert [(href, name) for _, href, name in buttons] == [(f"/agents#{s['id']}", html.escape(s["name"])) for s in SECTIONS]
+    # Six bobbing robots, three from each section, hidden from screen readers.
+    start = page.index('<div class="teaser-robots" aria-hidden="true" data-teaser>')
+    robots = re.findall(r'class="robot robot--([a-z0-9-]+)"', page[start:page.index("</div>", start)])
+    assert robots == list(library.TEASER)
+    sections = [CATEGORY[next(a for a in AGENTS if a["slug"] == slug)["category"]]["section"] for slug in robots]
+    assert sections == ["life"] * 3 + ["work"] * 3
+    # The section comes straight after "See what Scout writes".
     assert page.index("See what Scout writes") < page.index("Meet the Agent Library") < page.index("About the author")
 
 
@@ -753,8 +765,10 @@ def test_a_mistake_in_agents_json_never_breaks_the_home_page(tmp_path, monkeypat
     broken.write_text(broken.read_text(encoding="utf-8").replace("},\n    {", "}\n    {", 1), encoding="utf-8")  # a lost comma
     monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
     page = client.get("/")
-    assert page.status_code == 200
-    assert f"Browse all {len(AGENTS)} agents" in page.text and "{{" not in page.text
+    assert page.status_code == 200 and "{{" not in page.text
+    # The number comes from the robots' files instead, and one button leads to the library.
+    assert f"{len(AGENTS)} free AI helpers for everyday life and for work" in page.text
+    assert '<a class="btn btn-clay" href="/agents">Browse the agents</a>' in page.text
 
 
 def test_a_slash_at_the_end_still_finds_the_page():
@@ -788,10 +802,15 @@ def test_search_engines_and_ai_assistants_can_find_the_library():
     assert reply.status_code == 200 and reply.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in ElementTree.fromstring(reply.text).findall("s:url/s:loc", ns)]
-    assert locs == ["https://buildingscout.info/agents"] + [f"https://buildingscout.info/agents/{s}" for s in SLUGS]
+    assert locs == ["https://buildingscout.info/agents"] + [f"https://buildingscout.info/agents/{a['slug']}" for a in SHOWN]
     assert f"<lastmod>{CATALOGUE['updated']}</lastmod>" in reply.text
     assert "Sitemap: https://buildingscout.info/sitemap-agents.xml" in client.get("/robots.txt").text
     text = client.get("/llms.txt").text
     assert "## The Agent Library" in text and "](https://buildingscout.info/agents):" in text
-    for agent in AGENTS:
-        assert f"- [{agent['name']}](https://buildingscout.info/agents/{agent['slug']}): {agent['tagline']}" in text
+    # Each section's agents, by their full names, under the section's name.
+    part = text[text.index("## The Agent Library"):text.index("## Questions people ask")]
+    pieces = re.split(r"^### (.+)$", part, flags=re.M)
+    assert pieces[1::2] == [s["name"] for s in SECTIONS]
+    for section, piece in zip(SECTIONS, pieces[2::2]):
+        found = re.findall(r"^- \[(.+)\]\(https://buildingscout\.info/agents/([a-z0-9-]+)\): (.+)$", piece, flags=re.M)
+        assert found == [(full_name(a), a["slug"], a["tagline"]) for a in in_section(section["id"])]

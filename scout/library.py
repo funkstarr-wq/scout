@@ -41,6 +41,8 @@ PARADE = (
 # The row of work robots in the At work section's black band.
 WORK_ROW = ("product-manager", "scrum-master", "ux-designer", "spreadsheet-wizard",
             "team-leader-coach", "social-media-manager", "trades-office-manager")
+# The home page's "Meet the Agent Library": three robots from Everyday life, then three from At work.
+TEASER = ("bill-buster", "fridge-raider", "party-planner", "scrum-master", "spreadsheet-wizard", "ux-designer")
 BOB_SECONDS = 3.2   # one robot bob in robots.css; neighbours start at different points of it
 TICKER_LETTERS_PER_SECOND = 5.2   # the ticker's speed, so more names make a longer loop, not a faster one
 # Under "Good to know" on the page of every agent in the At work section.
@@ -350,12 +352,19 @@ def library_page() -> str:
     )
 
 
-def teaser_robots() -> str:
-    """The home page's "Meet the Agent Library": the parade's robots, each on a clay stage. They're
-    decoration (the words beside them say what they are)."""
+def teaser() -> tuple[str, str, str]:
+    """The home page's "Meet the Agent Library": its robots, a button for each section and the
+    number of agents. The robots (three from each section, each on a clay stage) are decoration:
+    the words beside them say what they are. The buttons are "Everyday life" (/agents#life) and
+    "At work" (/agents#work), named from agents.json; screen readers hear "Everyday life agents"."""
     cat = Catalogue()
-    return "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
-                   for i, (slug, *_place) in enumerate(PARADE) if cat.find(slug))
+    slugs = [slug for slug in TEASER if cat.find(slug)]
+    robots = "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
+                     for i, slug in enumerate(slugs))
+    buttons = "\n        ".join(
+        f'<a class="btn {"btn-clay" if i == 0 else "btn-white"}" href="/agents#{esc(s["id"])}">'
+        f'{esc(s["name"])}<span class="visually-hidden"> agents</span></a>' for i, s in enumerate(shown_sections(cat)))
+    return robots, buttons, str(len(cat.agents))
 
 
 # ------------------------------------------------------------- an agent's page
