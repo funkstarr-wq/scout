@@ -603,13 +603,30 @@ def test_download_all_holds_every_agent_and_nothing_else():
     assert files["agent-library/bill-buster/SKILL.md"] == (LIBRARY / "bill-buster" / "SKILL.md").read_bytes()
 
 
+@pytest.mark.parametrize("section", SECTIONS, ids=[s["id"] for s in SECTIONS])
+def test_each_section_downloads_as_one_zip(section):
+    """/agents/download/life and /agents/download/work: laid out like "Download all", with only
+    that section's agents."""
+    reply = client.get(f"/agents/download/{section['id']}")
+    assert reply.status_code == 200 and reply.headers["content-type"] == "application/zip"
+    name = {"life": "agent-library-everyday-life.zip", "work": "agent-library-at-work.zip"}[section["id"]]
+    assert reply.headers["content-disposition"] == f'attachment; filename="{name}"'
+    assert reply.headers["cache-control"] == "no-cache"
+    files = unzip(reply.content)
+    slugs = [a["slug"] for a in in_section(section["id"])]
+    assert set(files) == {"agent-library/READ-ME-FIRST.md"} | {f"agent-library/{s}/{n}" for s in slugs for n in ("SKILL.md", "README.md")}
+    assert files["agent-library/READ-ME-FIRST.md"] == (LIBRARY / "READ-ME-FIRST.md").read_bytes()
+    for slug in slugs:
+        assert files[f"agent-library/{slug}/SKILL.md"] == (LIBRARY / slug / "SKILL.md").read_bytes()
+
+
 def test_downloads_never_include_hidden_or_extra_files(tmp_path, monkeypatch):
     shutil.copytree(LIBRARY, tmp_path / "library")
     (tmp_path / "library" / "bill-buster" / ".DS_Store").write_bytes(b"\0\0\0\1Bud1")
     (tmp_path / "library" / "bill-buster" / "notes.txt").write_text("my notes")
     monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
     assert set(unzip(client.get("/agents/bill-buster/download").content)) == {"bill-buster/SKILL.md", "bill-buster/README.md"}
-    every = set(unzip(client.get("/agents/download-all").content))
+    every = set(unzip(client.get("/agents/download-all").content)) | set(unzip(client.get("/agents/download/life").content))
     assert not any(".DS_Store" in name or "notes.txt" in name or "robots" in name for name in every)
 
 
@@ -636,6 +653,8 @@ def test_the_instructions_read_as_plain_text(slug):
     "/agents/no-such-agent/download", "/agents/Bill-Buster/download", "/agents/%2e%2e/download",
     "/agents/no-such-agent/SKILL.md", "/agents/bill-buster/README.md", "/agents/bill-buster/skill.md",
     "/agents/%2e%2e/SKILL.md", "/agents/bill-buster/download/extra",
+    "/agents/download/fun", "/agents/download/LIFE", "/agents/download/Work", "/agents/download/%2e%2e",
+    "/agents/download/life/extra", "/agents/download/", "/agents/download", "/agents/download/everyday-life",
 ])
 def test_unknown_downloads_get_the_friendly_404_page(path):
     reply = client.get(path)
@@ -644,6 +663,7 @@ def test_unknown_downloads_get_the_friendly_404_page(path):
 
 def test_fixed_addresses_are_never_taken_for_agents():
     assert client.get("/agents/download-all").headers["content-type"] == "application/zip"
+    assert client.get("/agents/download/life").headers["content-type"] == "application/zip"
     assert client.get("/agents/robots.css").headers["content-type"].startswith("text/css")
     assert client.get("/agents/library.css").headers["content-type"].startswith("text/css")
     assert client.get("/agents/library.js").headers["content-type"].startswith("text/javascript")
@@ -657,9 +677,14 @@ def test_no_zip_files_are_kept_in_the_project():
 
 # ------------------------------------------------------------------- motion
 def test_pages_stay_light():
-    """The brief's budget, not counting the fonts the site already loads."""
-    shared = sum(len(client.get(p).content) for p in ("/agents/library.css", "/agents/robots.css", "/agents/library.js"))
-    assert len(client.get("/agents").content) + shared < 450_000
+    """The brief's budget, not counting the fonts the site already loads: the library page under
+    450 KB, and 130 KB once compressed; each agent's page under 120 KB."""
+    import gzip
+    files = [client.get(p).content for p in ("/agents/library.css", "/agents/robots.css", "/agents/library.js")]
+    shared = sum(len(f) for f in files)
+    page = client.get("/agents").content
+    assert len(page) + shared < 450_000
+    assert sum(len(gzip.compress(f, compresslevel=6)) for f in [page, *files]) < 130_000
     for slug in SLUGS:
         assert len(client.get(f"/agents/{slug}").content) + shared < 120_000, slug
     assert len(client.get("/agents/library.js").content) < 15 * 1024

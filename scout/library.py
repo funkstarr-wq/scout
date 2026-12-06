@@ -462,15 +462,26 @@ def agent_zip(agent: dict) -> bytes:
     return buffer.getvalue()
 
 
-def library_zip() -> bytes:
-    """agent-library.zip: READ-ME-FIRST.md, then every agent's folder."""
+def library_zip(agents: list[dict] | None = None) -> bytes:
+    """agent-library.zip: READ-ME-FIRST.md, then every agent's folder (or just the agents given)."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as zipped:
         add_file(zipped, LIBRARY / "READ-ME-FIRST.md", "agent-library/READ-ME-FIRST.md")
-        for agent in Catalogue().agents:
+        for agent in Catalogue().agents if agents is None else agents:
             for name in AGENT_FILES:
                 add_file(zipped, LIBRARY / agent["slug"] / name, f"agent-library/{agent['slug']}/{name}")
     return buffer.getvalue()
+
+
+def section_zip(section_id: str) -> tuple[bytes, str] | None:
+    """One section's agents, laid out like agent-library.zip, and the zip's name, taken from the
+    section's name (agent-library-everyday-life.zip). None if there's no such section."""
+    cat = Catalogue()
+    section = cat.section.get(section_id)
+    if section is None or not cat.in_section(section_id):
+        return None
+    name = re.sub(r"[^a-z0-9]+", "-", section["name"].lower()).strip("-") or section_id
+    return library_zip(cat.in_section(section_id)), f"agent-library-{name}.zip"
 
 
 def instructions(agent: dict) -> Path:
