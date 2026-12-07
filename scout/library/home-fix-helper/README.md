@@ -1,4 +1,4 @@
-# Home Fix Helper
+# Harvey the Home Fix Helper
 
 > Works out what's wrong around the house, and whether to fix it yourself or call someone.
 

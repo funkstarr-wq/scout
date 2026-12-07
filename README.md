@@ -9,11 +9,13 @@ This project also holds the book's website and a public **live demo** of Scout. 
 | `/demo` | Scout itself |
 | `/examples/<name>` | The saved questions' finished reports, which never call Claude |
 | `/privacy` | What the website and the live demo store |
-| `/agents` | The Agent Library: 24 free, ready-made AI helpers, each with its own robot. Never calls Claude |
+| `/agents` | The Agent Library: free, ready-made AI helpers for everyday life and for work, each with its own robot. Never calls Claude |
+| `/agents#life`, `/agents#work` | The library, opened at its Everyday life or At work section |
 | `/agents/<agent>` | One agent's page, such as `/agents/bill-buster` |
 | `/agents/<agent>/download` | That agent's zip, ready to upload into Claude |
 | `/agents/<agent>/SKILL.md` | That agent's instructions, as plain text |
 | `/agents/download-all` | Every agent in one zip |
+| `/agents/download/life`, `/agents/download/work` | One section's agents in one zip |
 | `/sitemap-agents.xml` | The Agent Library's pages, for search engines |
 | `/book` | The free-book form sends readers here, and they get their PDF and EPUB download links |
 | `/admin/readers` | Everyone who asked for the free book: totals, search, delete, spreadsheet downloads |
@@ -95,7 +97,7 @@ In Tag Manager, add a **Google Analytics: GA4 Configuration** (or **Google tag**
 
 ## The Agent Library
 
-The website's **Agent Library** (`/agents`) offers 24 free, ready-made AI helpers for everyday life, such as Bill Buster and Fridge Raider, each with its own animated robot. Visitors can download any agent to add to Claude, or copy its instructions into ChatGPT, Gemini or any other AI chat. The pages never call Claude, so they cost nothing to run, and they store nothing about visitors, set no cookies and never load Google Tag Manager. The downloads are made on the spot from the agents' files, so editing an agent updates its download straight away.
+The website's **Agent Library** (`/agents`) offers free, ready-made AI helpers in two sections: **Everyday life** (such as Billie the Bill Buster and Freddie the Fridge Raider) and **At work** (such as Saskia the Scrum Master). Each has a first name and its own animated robot. Visitors can download any agent to add to Claude, a whole section, or every agent at once, or copy an agent's instructions into ChatGPT, Gemini or any other AI chat. The pages never call Claude, so they cost nothing to run, and they store nothing about visitors, set no cookies and never load Google Tag Manager. The downloads are made on the spot from the agents' files, so editing an agent updates its download straight away. The number of agents shown everywhere is counted from `scout/library/agents.json`.
 
 To change an agent, or add a new one, see `docs/agent-library.md`.
 

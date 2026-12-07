@@ -1,0 +1,22 @@
+<svg class="robot robot--project-manager" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="172" y="104" width="64" height="68" rx="6" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <g class="a-growx" style="--o:0% 50%"><rect x="180" y="116" width="28" height="9" rx="3" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-growx" style="--o:0% 50%;animation-delay:-0.8s"><rect x="190" y="133" width="34" height="9" rx="3" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <g class="a-growx" style="--o:0% 50%;animation-delay:-1.6s"><rect x="204" y="150" width="24" height="9" rx="3" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></g>
+  <path d="M214 110 v58" stroke="#c15f3c" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <g class="a-turn">
+    <path d="M14 122 h36 M14 182 h36" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M18 124 h28 c0 16 -11 20 -11 28 c0 8 11 12 11 28 h-28 c0 -16 11 -20 11 -28 c0 -8 -11 -12 -11 -28 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <path d="M23 128 h18 l-9 14 z" fill="#f4b942"/>
+    <path d="M21 178 l11 -9 l11 9 z" fill="#f4b942"/>
+  </g>
+</g></svg>

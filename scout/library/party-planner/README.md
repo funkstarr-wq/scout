@@ -1,4 +1,4 @@
-# Party Planner
+# Poppy the Party Planner
 
 > Plans birthdays and get-togethers, from budget to cake.
 

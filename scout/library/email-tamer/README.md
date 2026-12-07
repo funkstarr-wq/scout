@@ -1,4 +1,4 @@
-# Email Tamer
+# Aimee the Email Tamer
 
 > Writes tricky emails and replies, in your voice.
 

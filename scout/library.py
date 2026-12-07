@@ -1,10 +1,11 @@
 """The Agent Library: free, ready-made AI helpers ("agents") that visitors download for Claude or
 paste into any AI chat.
 
-Everything the library shows comes from scout/library/agents.json. The server fills the pages in
-scout/static/library/ with words from that file, escaped, so the pages read fully without
-JavaScript and link previews show real text. The file is read again on every visit, so an edited
-agent shows up at once. Nothing here ever calls Claude.
+Everything the library shows comes from scout/library/agents.json: two sections (Everyday life and
+At work), their categories, and the agents, each with a first name ("Billie the Bill Buster"). The
+server fills the pages in scout/static/library/ with words from that file, escaped, so the pages
+read fully without JavaScript and link previews show real text. The file is read again on every
+visit, so an edited agent shows up at once. Nothing here ever calls Claude.
 """
 from __future__ import annotations
 
@@ -26,9 +27,9 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")   # lowercase words joined by sin
 PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)\}\}")
 ROBOT_HIDDEN = re.compile(r'\saria-hidden="true"')
 
-# The robot parade in the library's hero: one robot from each category, in two staggered rows,
-# each standing on the cover's wires. (slug, x, y, size) in the drawing's own units. The first is
-# in front, and its eyes follow the pointer.
+# The robot parade in the library's hero, in two staggered rows, each robot standing on the cover's
+# wires. (slug, x, y, size) in the drawing's own units. The first is in front, and its eyes follow
+# the pointer.
 PARADE = (
     ("bill-buster", 0, 228, 150),
     ("home-fix-helper", 122, 30, 150),
@@ -37,7 +38,16 @@ PARADE = (
     ("party-planner", 490, 214, 150),
     ("trip-planner", 604, 0, 130),
 )
+# The row of work robots in the At work section's black band.
+WORK_ROW = ("product-manager", "scrum-master", "ux-designer", "spreadsheet-wizard",
+            "team-leader-coach", "social-media-manager", "trades-office-manager")
+# The home page's "Meet the Agent Library": three robots from Everyday life, then three from At work.
+TEASER = ("bill-buster", "fridge-raider", "party-planner", "scrum-master", "spreadsheet-wizard", "ux-designer")
 BOB_SECONDS = 3.2   # one robot bob in robots.css; neighbours start at different points of it
+TICKER_LETTERS_PER_SECOND = 5.2   # the ticker's speed, so more names make a longer loop, not a faster one
+# Under "Good to know" on the page of every agent in the At work section.
+WORK_RULES = ("Follow your employer's rules on using AI tools, and leave out confidential information and "
+              "other people's personal details.")
 
 
 def site() -> str:
@@ -48,22 +58,51 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
+def words(value) -> bool:
+    """Some words: text that isn't blank."""
+    return isinstance(value, str) and value.strip() != ""
+
+
+def has_everything(agent: dict) -> bool:
+    """Every word the pages show about an agent, of the right kind, so a slip in agents.json leaves
+    that one agent out instead of breaking the whole page."""
+    how, examples, robot_info, order = agent.get("how"), agent.get("examples"), agent.get("robot"), agent.get("order")
+    return (all(words(agent.get(key)) for key in ("name", "tagline", "what", "starter", "goodToKnow"))
+            and isinstance(agent.get("firstName", ""), str)
+            and isinstance(order, (int, float)) and not isinstance(order, bool)
+            and isinstance(how, list) and bool(how) and all(words(step) for step in how)
+            and isinstance(examples, list) and bool(examples)
+            and all(isinstance(e, dict) and words(e.get("you")) and words(e.get("it")) for e in examples)
+            and isinstance(robot_info, dict) and words(robot_info.get("alt")))
+
+
 class Catalogue:
-    """The agents and categories in agents.json, in order. Only agents the site can show are
-    kept: each needs a known category, its folder (SKILL.md and README.md) and its robot. The
-    tests insist on all three, so on the real site nothing is ever left out."""
+    """The sections, categories and agents in agents.json, in the order the site shows them: by
+    section, then by category, then by each agent's `order`. Only what the site can show is kept:
+    a category needs a section that exists, and an agent needs a known category, all its words, its
+    folder (SKILL.md and README.md) and its robot. The tests insist on all of it, so on the real
+    site nothing is ever left out."""
 
     def __init__(self) -> None:
         data = json.loads((LIBRARY / "agents.json").read_text(encoding="utf-8"))
         self.updated: str = data.get("updated", "")   # the day agents.json was last changed, for the site map
-        self.categories: list[dict] = list(data["categories"])
+        self.sections: list[dict] = [s for s in data.get("sections", [])
+                                     if isinstance(s, dict) and SLUG.fullmatch(str(s.get("id", ""))) and words(s.get("name"))]
+        self.section = {s["id"]: s for s in self.sections}
+        self.categories: list[dict] = [c for c in data.get("categories", [])
+                                       if isinstance(c, dict) and SLUG.fullmatch(str(c.get("id", "")))
+                                       and words(c.get("name")) and c.get("section") in self.section]
         self.category = {c["id"]: c for c in self.categories}
-        self.agents: list[dict] = sorted((a for a in data["agents"] if self.complete(a)), key=lambda a: a["order"])
+        sections = list(self.section)
+        place = {c["id"]: (sections.index(c["section"]), i) for i, c in enumerate(self.categories)}
+        agents = [a for a in data.get("agents", []) if isinstance(a, dict) and self.complete(a)]
+        self.agents: list[dict] = sorted(agents, key=lambda a: (*place[a["category"]], a["order"]))
         self.by_slug = {a["slug"]: a for a in self.agents}
 
     def complete(self, agent: dict) -> bool:
-        slug = agent.get("slug", "")
-        return (bool(SLUG.fullmatch(slug)) and agent.get("category") in self.category
+        slug = agent.get("slug")
+        return (isinstance(slug, str) and bool(SLUG.fullmatch(slug)) and agent.get("category") in self.category
+                and has_everything(agent)
                 and (LIBRARY / slug / "SKILL.md").is_file() and (LIBRARY / slug / "README.md").is_file()
                 and robot_file(slug).is_file())
 
@@ -74,6 +113,32 @@ class Catalogue:
 
     def in_category(self, category_id: str) -> list[dict]:
         return [a for a in self.agents if a["category"] == category_id]
+
+    def in_section(self, section_id: str) -> list[dict]:
+        return [a for a in self.agents if self.category[a["category"]]["section"] == section_id]
+
+    def categories_in(self, section_id: str) -> list[dict]:
+        """The section's categories that have agents in them."""
+        return [c for c in self.categories if c["section"] == section_id and self.in_category(c["id"])]
+
+    def section_of(self, agent: dict) -> dict:
+        """The agent's section: its category decides it, so an agent always sits with its category."""
+        return self.section[self.category[agent["category"]]["section"]]
+
+
+def first_name(agent: dict) -> str:
+    """"Billie", or the agent's name if it has no first name."""
+    return agent.get("firstName", "").strip() or agent["name"]
+
+
+def full_name(agent: dict) -> str:
+    """"Billie the Bill Buster": the first name, then what the agent is. Just the name without one."""
+    first = agent.get("firstName", "").strip()
+    return f"{first} the {agent['name']}" if first else agent["name"]
+
+
+def count_words(n: int) -> str:
+    return f"{n} agent" if n == 1 else f"{n} agents"
 
 
 def robot_file(slug: str) -> Path:
@@ -121,25 +186,29 @@ def add_to_ai(agent: dict | None = None) -> str:
         return fill("add-to-ai.html", ZIP="the agent's zip file", AGENT="the agent",
                     COPY_STEP="Press <b>Copy instructions</b> on the agent's page, or open <code>SKILL.md</code> "
                               "from its download in any text editor.")
-    slug, name = esc(agent["slug"]), esc(agent["name"])
+    slug, name = esc(agent["slug"]), esc(full_name(agent))
     return fill("add-to-ai.html", ZIP=f"the <code>{slug}.zip</code> file", AGENT=name,
                 COPY_STEP=f'Press <b>Copy instructions</b> at the top of this page, or open '
                           f'<a href="/agents/{slug}/SKILL.md">the instructions</a> and copy them all.')
 
 
-def card(cat: Catalogue, agent: dict, index: int) -> str:
+def card(cat: Catalogue, agent: dict, index: int, level: int = 4) -> str:
     """One agent's card: its robot on a clay stage, its category, its name (a link that covers the
-    whole card), its tagline and "Meet {name}". The search box looks through data-search."""
-    slug, name = agent["slug"], agent["name"]
-    category = cat.category[agent["category"]]["name"]
-    search = " ".join([name, agent["tagline"], category, agent["what"]]).lower()
+    whole card), its tagline and "Meet {first name}". The search box looks through data-search.
+    `level` is the heading's level: 4 on the library page (under a category), 3 on an agent's page."""
+    slug, first = agent["slug"], agent.get("firstName", "").strip()
+    category = cat.category[agent["category"]]
+    search = " ".join([full_name(agent), agent["tagline"], category["name"], agent["what"]]).lower()
+    title = (f'<span class="first">{esc(first)}</span> <span class="role">the {esc(agent["name"])}</span>' if first
+             else f'<span class="first">{esc(agent["name"])}</span>')
     return (
-        f'<li class="card agent-card" data-category="{esc(agent["category"])}" data-search="{esc(search)}">'
+        f'<li class="card agent-card" data-section="{esc(category["section"])}" data-category="{esc(category["id"])}"'
+        f' data-search="{esc(search)}">'
         f'<div class="stage">{robot(slug, style=bob_delay(index))}</div>'
-        f'<p class="tag">{esc(category)}</p>'
-        f'<h3><a href="/agents/{esc(slug)}">{esc(name)}</a></h3>'
+        f'<p class="tag">{esc(category["name"])}</p>'
+        f'<h{level}><a href="/agents/{esc(slug)}">{title}</a></h{level}>'
         f'<p class="tl">{esc(agent["tagline"])}</p>'
-        f'<p class="card-cta">Meet {esc(name)}<span aria-hidden="true"> →</span></p>'
+        f'<p class="card-cta">Meet {esc(first_name(agent))}<span aria-hidden="true"> →</span></p>'
         "</li>"
     )
 
@@ -157,39 +226,93 @@ def parade(cat: Catalogue) -> str:
     return "\n".join(bots)
 
 
-def ticker(cat: Catalogue) -> tuple[str, str]:
-    """The scrolling names (twice, so the loop is seamless) and the sentence screen readers hear."""
-    names = [a["name"] for a in cat.agents]
+def ticker(cat: Catalogue) -> tuple[str, str, str]:
+    """The scrolling names (twice, so the loop is seamless), the sentence screen readers hear
+    instead, and how long one loop takes."""
+    names = [full_name(a) for a in cat.agents]
     run = "".join(f"{esc(n)}<i>●</i>" for n in names)
     listed = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
-    return f"<span>{run}</span><span>{run}</span>", esc(f"The library's agents are {listed}.")
+    seconds = max(30, round(sum(len(n) + 4 for n in names) / TICKER_LETTERS_PER_SECOND))
+    return f"<span>{run}</span><span>{run}</span>", esc(f"The library's agents are {listed}."), f"{seconds}s"
+
+
+def section_label(cat: Catalogue, section: dict) -> str:
+    """"Everyday life · 20", which screen readers hear as "Everyday life, 20 agents"."""
+    n = len(cat.in_section(section["id"]))
+    return (f'{esc(section["name"])}<span class="n"><span aria-hidden="true"> · </span>{n}'
+            f'<span class="visually-hidden"> {"agent" if n == 1 else "agents"}</span></span>')
+
+
+def shown_sections(cat: Catalogue) -> list[dict]:
+    return [s for s in cat.sections if cat.in_section(s["id"])]
+
+
+def jump_links(cat: Catalogue) -> str:
+    """Without JavaScript, the section switches are plain links down the page."""
+    return "\n        ".join(f'<a class="switch" href="#{esc(s["id"])}">{section_label(cat, s)}</a>'
+                             for s in shown_sections(cat))
+
+
+def switches(cat: Catalogue) -> str:
+    """With JavaScript, they're switches: the first section is chosen to start with."""
+    return "\n          ".join(
+        f'<button type="button" class="switch" data-switch="{esc(s["id"])}" aria-pressed="{str(i == 0).lower()}">'
+        f'{section_label(cat, s)}</button>' for i, s in enumerate(shown_sections(cat)))
 
 
 def chips(cat: Catalogue) -> str:
-    out = ['<button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>']
-    out += [f'<button type="button" class="chip" data-filter="{esc(c["id"])}" aria-pressed="false">{esc(c["name"])}</button>'
-            for c in cat.categories if cat.in_category(c["id"])]
-    return "\n          ".join(out)
+    """A row of category chips for each section. The script shows the chosen section's row."""
+    rows = []
+    for i, section in enumerate(shown_sections(cat)):
+        sid = esc(section["id"])
+        buttons = ['<button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>']
+        buttons += [f'<button type="button" class="chip" data-filter="{esc(c["id"])}" aria-pressed="false">{esc(c["name"])}</button>'
+                    for c in cat.categories_in(section["id"])]
+        rows.append(f'<div class="chips" role="group" aria-label="{esc(section["name"])} categories" data-chips="{sid}"'
+                    f'{" hidden" if i else ""}>' + "".join(buttons) + "</div>")
+    return "\n        ".join(rows)
 
 
-def categories(cat: Catalogue) -> str:
-    sections, index = [], 0
-    for c in cat.categories:
-        agents = cat.in_category(c["id"])
-        if not agents:
-            continue
-        cards = []
-        for agent in agents:
-            cards.append(card(cat, agent, index))
-            index += 1
-        cid = esc(c["id"])
-        sections.append(
-            f'<section class="cat" data-cat="{cid}" aria-labelledby="cat-{cid}">'
-            f'<h2 id="cat-{cid}">{esc(c["name"])}</h2>'
-            f'<p class="blurb">{esc(c["blurb"])}</p>'
-            f'<ul class="cards">{"".join(cards)}</ul></section>'
-        )
-    return "\n".join(sections)
+def work_row(cat: Catalogue) -> str:
+    """At work's row of robots. --i is each one's place, so they rise into view one after another."""
+    slugs = [slug for slug in WORK_ROW if cat.find(slug)]
+    bots = [f'<span class="row-stage" style="--i:{i}">{robot(slug, style=bob_delay(i + 2))}</span>'
+            for i, slug in enumerate(slugs)]
+    return f'<div class="work-row" aria-hidden="true" data-work-row>{"".join(bots)}</div>' if bots else ""
+
+
+def shelves(cat: Catalogue) -> str:
+    """Both sections, each opening with a full-width band (paper for Everyday life, black with a
+    row of robots for At work), then its categories, each with its cards."""
+    out, index = [], 0
+    for section in shown_sections(cat):
+        sid, at_work = esc(section["id"]), section["id"] == "work"
+        groups = []
+        for c in cat.categories_in(section["id"]):
+            agents = cat.in_category(c["id"])
+            cards = "".join(card(cat, agent, index + i) for i, agent in enumerate(agents))
+            index += len(agents)
+            cid = esc(c["id"])
+            groups.append(
+                f'<section class="cat" id="{cid}" data-cat="{cid}" aria-labelledby="{cid}-title">'
+                f'<h3 id="{cid}-title">{esc(c["name"])}</h3>'
+                f'<p class="blurb">{esc(c.get("blurb", ""))}</p>'
+                f'<ul class="cards">{cards}</ul></section>')
+        out.append(
+            f'<section class="shelf shelf-{sid}" id="{sid}" data-shelf="{sid}" aria-labelledby="{sid}-title">'
+            f'<div class="shelf-head {"band-night" if at_work else "band-alt"}"><div class="wrap">'
+            f'<p class="kicker">{count_words(len(cat.in_section(section["id"])))}</p>'
+            f'<h2 id="{sid}-title">{esc(section["name"])}</h2>'
+            f'<p class="lede">{esc(section.get("blurb", ""))}</p>'
+            f'{work_row(cat) if at_work else ""}</div></div>'
+            f'<div class="wrap shelf-body">\n' + "\n".join(groups) + "\n</div></section>")
+    return "\n".join(out)
+
+
+def section_downloads(cat: Catalogue) -> str:
+    return "\n          ".join(
+        f'<a class="btn btn-line" href="/agents/download/{esc(s["id"])}" data-download>{esc(s["name"])} agents (zip)</a>'
+        for s in shown_sections(cat))
 
 
 def recipe_card(cat: Catalogue, slug: str = "bill-buster", lines: int = 9) -> str:
@@ -200,13 +323,13 @@ def recipe_card(cat: Catalogue, slug: str = "bill-buster", lines: int = 9) -> st
     text = (LIBRARY / agent["slug"] / "SKILL.md").read_text(encoding="utf-8")
     start = "\n".join(text.splitlines()[:lines]).rstrip()
     return (f'<figure class="recipe"><pre>{esc(start)}\n…</pre>'
-            f'<figcaption>The start of {esc(agent["name"])}\'s instructions. '
+            f'<figcaption>The start of {esc(full_name(agent))}\'s instructions. '
             f'<a href="/agents/{esc(agent["slug"])}/SKILL.md">Read them all</a></figcaption></figure>')
 
 
 def library_page() -> str:
     cat = Catalogue()
-    track, sentence = ticker(cat)
+    track, sentence, loop = ticker(cat)
     base = site()
     return fill(
         "library.html",
@@ -217,20 +340,31 @@ def library_page() -> str:
         PARADE=parade(cat),
         TICKER=track,
         TICKER_SENTENCE=sentence,
+        TICKER_TIME=loop,
+        JUMP=jump_links(cat),
+        SWITCHES=switches(cat),
         CHIPS=chips(cat),
-        CATEGORIES=categories(cat),
+        SHELVES=shelves(cat),
         ADD_TO_AI=add_to_ai(),
         RECIPE=recipe_card(cat),
+        SECTION_DOWNLOADS=section_downloads(cat),
         FOOTER=footer(on_library=True),
     )
 
 
-def teaser_robots() -> str:
-    """The home page's "Meet the Agent Library": the parade's robots, one from each category, each on a
-    clay stage. They're decoration (the words beside them say what they are)."""
+def teaser() -> tuple[str, str, str]:
+    """The home page's "Meet the Agent Library": its robots, a button for each section and the
+    number of agents. The robots (three from each section, each on a clay stage) are decoration:
+    the words beside them say what they are. The buttons are "Everyday life" (/agents#life) and
+    "At work" (/agents#work), named from agents.json; screen readers hear "Everyday life agents"."""
     cat = Catalogue()
-    return "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
-                   for i, (slug, *_place) in enumerate(PARADE) if cat.find(slug))
+    slugs = [slug for slug in TEASER if cat.find(slug)]
+    robots = "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
+                     for i, slug in enumerate(slugs))
+    buttons = "\n        ".join(
+        f'<a class="btn {"btn-clay" if i == 0 else "btn-white"}" href="/agents#{esc(s["id"])}">'
+        f'{esc(s["name"])}<span class="visually-hidden"> agents</span></a>' for i, s in enumerate(shown_sections(cat)))
+    return robots, buttons, str(len(cat.agents))
 
 
 # ------------------------------------------------------------- an agent's page
@@ -244,8 +378,8 @@ def chip_label(text: str, most: int = 36) -> str:
 
 def examples(agent: dict) -> tuple[str, str]:
     """The example chats: a chip for each, and each pair of messages. Without JavaScript every
-    pair shows, as plain "You" and "{name}" messages; the script plays one at a time."""
-    name = esc(agent["name"])
+    pair shows, as plain "You" and "{first name}" messages; the script plays one at a time."""
+    name = esc(first_name(agent))
     chips, pairs = [], []
     for i, example in enumerate(agent["examples"]):
         chips.append(f'<button type="button" class="chip-btn" data-example="{i}" aria-pressed="{str(i == 0).lower()}">'
@@ -270,24 +404,31 @@ def agent_page(slug: str) -> str | None:
     agent = cat.find(slug)
     if agent is None:
         return None
-    category = cat.category[agent["category"]]
-    name, tagline, base = agent["name"], agent["tagline"], site()
+    category, section = cat.category[agent["category"]], cat.section_of(agent)
+    name, tagline, base = full_name(agent), agent["tagline"], site()
     chips_html, pairs_html = examples(agent)
     others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
     more_title = f"More in {category['name']}"
     if not others:   # the only agent in its category: suggest the first few from the rest of the library
         others, more_title = [a for a in cat.agents if a["slug"] != slug][:3], "More agents"
     first = cat.agents.index(others[0]) if others else 0
-    first_words, _, last_word = name.rpartition(" ")   # set like the cover: white, then the last word in blue
+    # Set like the cover: the first name in white, then "the Bill Buster" in blue.
+    if agent.get("firstName", "").strip():
+        title = f'<span class="w">{esc(first_name(agent))}</span> <span class="b">the {esc(agent["name"])}</span>'
+    else:
+        title = f'<span class="b">{esc(agent["name"])}</span>'
     return fill(
         "agent.html",
         TITLE=esc(f"{name}: {tagline} | Agent Library"),
         NAME=esc(name),
-        NAME_TITLE=(f'<span class="w">{esc(first_words)}</span> ' if first_words else "") + f'<span class="b">{esc(last_word)}</span>',
+        NAME_TITLE=title,
+        CALM=" data-calm" if agent.get("calm") is True else "",
         TAGLINE=esc(tagline),
         SLUG=esc(slug),
         CANONICAL=esc(f"{base}/agents/{slug}"),
         SITE=esc(base),
+        SECTION=esc(section["name"]),
+        SECTION_ID=esc(section["id"]),
         CATEGORY=esc(category["name"]),
         CATEGORY_ID=esc(category["id"]),
         TOPBAR=top_bar(on_library=False),
@@ -301,8 +442,9 @@ def agent_page(slug: str) -> str | None:
         STARTER=esc(agent["starter"]),
         ADD_TO_AI=add_to_ai(agent),
         GOOD_TO_KNOW=esc(agent["goodToKnow"]),
+        AT_WORK=f"<p>{esc(WORK_RULES)}</p>" if section["id"] == "work" else "",
         MORE_TITLE=esc(more_title),
-        MORE="".join(card(cat, other, first + i) for i, other in enumerate(others)),
+        MORE="".join(card(cat, other, first + i, level=3) for i, other in enumerate(others)),
         FOOTER=footer(on_library=False),
     )
 
@@ -331,15 +473,26 @@ def agent_zip(agent: dict) -> bytes:
     return buffer.getvalue()
 
 
-def library_zip() -> bytes:
-    """agent-library.zip: READ-ME-FIRST.md, then every agent's folder."""
+def library_zip(agents: list[dict] | None = None) -> bytes:
+    """agent-library.zip: READ-ME-FIRST.md, then every agent's folder (or just the agents given)."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as zipped:
         add_file(zipped, LIBRARY / "READ-ME-FIRST.md", "agent-library/READ-ME-FIRST.md")
-        for agent in Catalogue().agents:
+        for agent in Catalogue().agents if agents is None else agents:
             for name in AGENT_FILES:
                 add_file(zipped, LIBRARY / agent["slug"] / name, f"agent-library/{agent['slug']}/{name}")
     return buffer.getvalue()
+
+
+def section_zip(section_id: str) -> tuple[bytes, str] | None:
+    """One section's agents, laid out like agent-library.zip, and the zip's name, taken from the
+    section's name (agent-library-everyday-life.zip). None if there's no such section."""
+    cat = Catalogue()
+    section = cat.section.get(section_id)
+    if section is None or not cat.in_section(section_id):
+        return None
+    name = re.sub(r"[^a-z0-9]+", "-", section["name"].lower()).strip("-") or section_id
+    return library_zip(cat.in_section(section_id)), f"agent-library-{name}.zip"
 
 
 def instructions(agent: dict) -> Path:

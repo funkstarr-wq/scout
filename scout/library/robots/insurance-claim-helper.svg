@@ -1,0 +1,23 @@
+<svg class="robot robot--insurance-claim-helper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="a-drop" style="animation-delay:0s"><path d="M166 46 C168 51 171 54 171 57 A5 5 0 0 1 161 57 C161 54 164 51 166 46 Z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-drop" style="animation-delay:-1.2s"><path d="M232 46 C234 51 237 54 237 57 A5 5 0 0 1 227 57 C227 54 230 51 232 46 Z" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g class="a-tilt" style="--o:50% 100%">
+    <path d="M200 84 V182 a8 8 0 0 1 -16 0" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M160 84 A40 32 0 0 1 240 84 Q230 76 220 84 Q210 76 200 84 Q190 76 180 84 Q170 76 160 84 Z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M200 52 Q186 66 180 84 M200 52 V84 M200 52 Q214 66 220 84" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+    <path d="M200 52 v-8" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  </g>
+  <g class="a-flash"><path d="M16 120 l4 8 l9 3 l-9 3 l-4 8 l-4 -8 l-9 -3 l9 -3 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+  <g>
+    <rect x="10" y="143" width="13" height="9" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <rect x="4" y="150" width="56" height="40" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="34" cy="170" r="12" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <circle cx="30" cy="166" r="3.5" fill="#ffffff"/>
+  </g>
+</g></svg>

@@ -127,10 +127,16 @@ def agents_sitemap_xml() -> str:
 
 
 def llms_agents() -> str:
+    """The Agent Library in llms.txt: what it is, then each section's agents by their full names
+    ("Billie the Bill Buster"), under the section's name."""
     cat = library.Catalogue()
-    lines = [f"- [Agent Library]({site()}/agents): {len(cat.agents)} free, ready-made AI helpers for everyday life, "
-             "each a skill (a set of instructions) to download for Claude or paste into any AI chat. No sign-up."]
-    lines += [f"- [{a['name']}]({site()}/agents/{a['slug']}): {a['tagline']}" for a in cat.agents]
+    lines = [f"- [Agent Library]({site()}/agents): {len(cat.agents)} free, ready-made AI helpers for everyday life "
+             "and for work, each a skill (a set of instructions) to download for Claude or paste into any AI chat. "
+             "No sign-up."]
+    for section in library.shown_sections(cat):
+        lines += ["", f"### {section['name']}", ""]
+        lines += [f"- [{library.full_name(a)}]({site()}/agents/{a['slug']}): {a['tagline']}"
+                  for a in cat.in_section(section["id"])]
     return "\n".join(lines)
 
 

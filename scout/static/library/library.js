@@ -1,13 +1,12 @@
-/* The Agent Library's extras, for /agents and every agent's page.
-   The pages work fully without this script: every agent, every word and every download.
-   This adds the filters, the search box, the copy buttons, the "Watch it work" player and
-   the motion. It never calls an AI, never stores anything and never sends anything.
-   With "reduce motion" switched on, nothing moves: everything shows finished. */
+/* The Agent Library's extras. The pages work fully without this script; it adds the section
+   switches, filters, search, copy buttons, the "Watch it work" player and the motion. It never
+   calls an AI, stores or sends anything. With "reduce motion" on, nothing moves. */
 (() => {
   "use strict";
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = document.body.hasAttribute("data-calm");   // no confetti, jumps or waves
   const watch = (targets, options, seen) => {   // call seen(element, index) as each comes into view, once
     if (!("IntersectionObserver" in window)) return targets.forEach((t) => seen(t, 0));
     const io = new IntersectionObserver((entries) => {
@@ -16,40 +15,29 @@
     targets.forEach((t) => io.observe(t));
   };
 
-  /* Tell screen readers something, politely (the page has a hidden status line for this). */
+  /* Tell screen readers something, politely. */
   const status = $("[data-announce]");
-  function say(text) {
-    if (!status) return;
-    status.textContent = "";
-    setTimeout(() => (status.textContent = text), 60);
-  }
+  const say = (text) => { if (status) { status.textContent = ""; setTimeout(() => (status.textContent = text), 60); } };
 
-  /* A robot's happy jump (robots.css), or a wave of its arms. */
-  function happy(robot, restart = true) {
-    if (!robot || still || (!restart && robot.classList.contains("is-happy"))) return;
-    robot.classList.remove("is-happy");
-    void robot.getBoundingClientRect();   // start the jump again if it's already jumping
-    robot.classList.add("is-happy");
-    clearTimeout(robot.happyTimer);
-    robot.happyTimer = setTimeout(() => robot.classList.remove("is-happy"), 1500);
-  }
-  function wave(robot) {
-    if (!robot || still) return;
-    robot.classList.remove("is-waving");
-    void robot.getBoundingClientRect();
-    robot.classList.add("is-waving");
-    clearTimeout(robot.waveTimer);
-    robot.waveTimer = setTimeout(() => robot.classList.remove("is-waving"), 1000);
+  /* Play a class's animation again, even if it's already playing. */
+  const again = (el, cls) => { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); };
+  /* A robot's happy jump (robots.css), or a wave ("is-waving"). */
+  function cheer(robot, cls = "is-happy", ms = 1500) {
+    if (!robot || still || calm) return;
+    again(robot, cls);
+    clearTimeout(robot[cls]);
+    robot[cls] = setTimeout(() => robot.classList.remove(cls), ms);
   }
   const heroRobot = $(".hero-bot") || $(".robot[data-front]");
 
-  /* ---------- Cards: they rise in to say hello, hop when you point at them, and their
-     robot travels with you to the agent's page ---------- */
+  /* Cards: they rise in to say hello, hop when you point at them, and their robot travels with
+     you to the agent's page. */
   const cards = $$(".agent-card");
   for (const card of cards) {
-    const robot = $(".robot", card), link = $("h3 a", card);
-    card.addEventListener("pointerenter", () => happy(robot, false));
-    card.addEventListener("focusin", () => happy(robot, false));
+    const robot = $(".robot", card), link = $("a", card);
+    const hop = () => robot.classList.contains("is-happy") || cheer(robot);
+    card.addEventListener("pointerenter", hop);
+    card.addEventListener("focusin", hop);
     card.addEventListener("animationend", (e) => { if (e.animationName === "card-rise") card.classList.add("has-risen"); });
     link.addEventListener("click", () => {
       const slug = link.getAttribute("href").split("/").pop();
@@ -64,66 +52,97 @@
     });
   }
 
-  /* ---------- Browse: the category chips and the search box ---------- */
-  const tools = $("[data-tools]");
-  if (tools) {
-    const sections = $$("[data-cat]");
-    const chips = $$("[data-filter]", tools);
-    const input = $("#find");
-    const count = $("[data-count]");
-    const none = $("[data-no-match]");
-    let filter = "all", announce = 0;
+  /* At work's row of robots rises into place, one after another, as its band comes into view. */
+  const row = $("[data-work-row]");
+  if (row && !still && "IntersectionObserver" in window) {
+    row.classList.add("will-rise");
+    watch([row], { threshold: 0.3 }, () => row.classList.replace("will-rise", "is-up"));
+  }
 
-    function show() {
+  /* Browse: the section switches, category chips and search box. One section shows at a time:
+     Everyday life to start with, or the one the address points to (/agents#work, or
+     /agents#people for a category). The search box looks through both sections. */
+  const tools = $("[data-tools]");
+  if (tools && $("[data-shelf]")) {
+    const browse = $("#browse"), shelves = $$("[data-shelf]"), groups = $$("[data-cat]"), input = $("#find");
+    const switches = $$("[data-switch]", tools), rows = $$("[data-chips]", tools), chips = $$("[data-filter]", tools);
+    const count = $("[data-count]"), none = $("[data-no-match]");
+    let section = shelves[0].dataset.shelf, filter = "all", announce = 0;
+
+    function show(quietly) {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const searching = words.length > 0;   // searches both sections
       let shown = 0;
       for (const card of cards) {
-        const fits = (filter === "all" || card.dataset.category === filter)
-          && words.every((word) => card.dataset.search.includes(word));
+        const fits = searching ? words.every((word) => card.dataset.search.includes(word))
+          : card.dataset.section === section && (filter === "all" || card.dataset.category === filter);
         card.hidden = !fits;
-        if (fits) { shown++; card.classList.add("is-in", "has-risen"); }
+        if (fits) { shown++; if (!quietly) card.classList.add("is-in", "has-risen"); }
       }
-      for (const section of sections) section.hidden = !$$(".agent-card", section).some((c) => !c.hidden);
+      for (const box of [...groups, ...shelves]) box.hidden = !$$(".agent-card", box).some((c) => !c.hidden);
+      browse.classList.toggle("is-searching", searching);
+      switches.forEach((s) => s.setAttribute("aria-pressed", String(!searching && s.dataset.switch === section)));
+      rows.forEach((row) => (row.hidden = row.dataset.chips !== section));
+      chips.forEach((c) => c.setAttribute("aria-pressed",
+        String(!searching && c.parentElement.dataset.chips === section && c.dataset.filter === filter)));
       none.hidden = shown > 0;
+      const said = shown === 1 ? "Showing 1 agent" : `Showing ${shown} agents`;
       // Wait for a pause in typing, so screen readers hear the count once, not after every letter.
       clearTimeout(announce);
-      announce = setTimeout(() => {
-        count.textContent = shown === 1 ? "Showing 1 agent" : `Showing ${shown} agents`;
-      }, 400);
+      if (quietly) count.textContent = said;
+      else announce = setTimeout(() => (count.textContent = said), 400);
     }
 
-    // Choosing a chip: the cards that stay slide into their new places (or fade in, in browsers
-    // without View Transitions), then wave.
-    function choose(chip) {
-      filter = chip.dataset.filter;
-      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-      const after = () => cards.filter((c) => !c.hidden).slice(0, 12).forEach((c) => wave($(".robot", c)));
+    // Choosing a section or chip: cards slide into place (or fade in), then wave. The address
+    // changes to match, so it can be shared.
+    function choose(newSection, newFilter) {
+      section = newSection;
+      filter = newFilter;
+      input.value = "";
+      history.replaceState(null, "", "#" + (filter === "all" ? section : filter));
+      const after = () => cards.filter((c) => !c.hidden).slice(0, 12).forEach((c) => cheer($(".robot", c), "is-waving", 1000));
       if (still) return show();
       if (document.startViewTransition) {
         cards.forEach((c, i) => (c.style.viewTransitionName = `card-${i}`));
-        const move = document.startViewTransition(show);
+        const move = document.startViewTransition(() => show());
         move.finished.finally(() => { cards.forEach((c) => (c.style.viewTransitionName = "")); after(); });
       } else {
         show();
-        cards.filter((c) => !c.hidden).forEach((c) => {
-          c.classList.remove("is-fading-in");
-          void c.offsetWidth;
-          c.classList.add("is-fading-in");
-        });
+        cards.filter((c) => !c.hidden).forEach((c) => again(c, "is-fading-in"));
         after();
       }
     }
 
-    chips.forEach((chip) => chip.addEventListener("click", () => choose(chip)));
-    input.addEventListener("input", show);
+    function fromAddress() {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)).replace(/^cat-/, ""); } catch { return null; }   // v1 said #cat-money
+      const shelf = shelves.find((s) => s.dataset.shelf === id);
+      const group = groups.find((g) => g.dataset.cat === id);
+      if (!shelf && !group) return null;
+      section = shelf ? id : group.closest("[data-shelf]").dataset.shelf;
+      filter = shelf ? "all" : id;
+      input.value = "";
+      return shelf || group;
+    }
+
+    switches.forEach((s) => s.addEventListener("click", () => choose(s.dataset.switch, "all")));
+    chips.forEach((c) => c.addEventListener("click", () => choose(c.parentElement.dataset.chips, c.dataset.filter)));
+    input.addEventListener("input", () => show());
+    addEventListener("hashchange", () => {
+      const target = fromAddress();
+      if (target) { show(); target.scrollIntoView(); }
+    });
+    const target = fromAddress();
+    show(true);
+    $("[data-jump]").hidden = true;
     tools.hidden = false;
+    if (target) target.scrollIntoView({ behavior: "instant" });
   }
 
-  /* ---------- Download: confetti, a happy jump and "Downloaded ✓". The download itself
-     goes ahead straight away, untouched. ---------- */
+  /* Download: confetti, a happy jump and "Downloaded ✓"; the download itself goes ahead untouched. */
   const COLOURS = ["#da7757", "#1d3a9c", "#2e5bd8", "#f4b942", "#ffffff"];
   function confetti(from) {
-    if (still || !from.animate) return;
+    if (still || calm || !from.animate) return;
     const box = from.getBoundingClientRect();
     const layer = document.createElement("div");
     layer.className = "confetti";
@@ -149,7 +168,7 @@
     link.addEventListener("click", (e) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       confetti(link);
-      happy(heroRobot);
+      cheer(heroRobot);
       link.textContent = "Downloading…";
       say("Your download has started.");
       clearTimeout(link.doneTimer);
@@ -159,7 +178,7 @@
     });
   }
 
-  /* ---------- Copy buttons: the instructions, and the first message to try ---------- */
+  /* Copy buttons: the instructions, and the first message to try. */
   if (navigator.clipboard && window.isSecureContext) {
     for (const button of $$("[data-copy]")) {
       const source = document.getElementById(button.dataset.copy);
@@ -176,26 +195,19 @@
         }
         button.textContent = "Copied!";
         say("Copied. Paste it into your AI chat.");
-        if (button.closest(".agent-hero")) happy(heroRobot);
-        else if (!still) {
-          button.classList.remove("copy-hop");
-          void button.offsetWidth;
-          button.classList.add("copy-hop");
-        }
+        if (button.closest(".agent-hero")) cheer(heroRobot);
+        else if (!still && !calm) again(button, "copy-hop");
         clearTimeout(button.copyTimer);
         button.copyTimer = setTimeout(() => (button.textContent = label), 2000);
       });
     }
   }
 
-  /* ---------- Watch it work: a pretend chat, played one example at a time ----------
-     Nothing here calls an AI: it plays the examples written in agents.json. */
+  /* Watch it work: a pretend chat, one example at a time, from agents.json. It never calls an AI. */
   const player = $("[data-player]");
   if (player) {
-    const pairs = $$("[data-pair]", player);
-    const chips = $$("[data-example]", player);
-    const dots = $("[data-thinking]", player);
-    const bot = $(".player-bot", player);
+    const pairs = $$("[data-pair]", player), chips = $$("[data-example]", player);
+    const dots = $("[data-thinking]", player), bot = $(".player-bot", player);
     let current = 0, run = 0;
 
     const speed = (rate) => bot && bot.getAnimations && bot.getAnimations({ subtree: true }).forEach((a) => (a.playbackRate = rate));
@@ -221,7 +233,7 @@
       const said = $(".said", you), words = said.textContent;
       try {
         reply.classList.add("is-waiting");
-        // Type the message into a copy that screen readers skip; they read the full message.
+        // Type into a copy screen readers skip; they read the full message.
         said.classList.add("visually-hidden");
         const typed = document.createElement("span");
         typed.className = "typed";
@@ -252,15 +264,15 @@
     player.classList.add("is-live");
     $("[data-picker]", player).hidden = false;
     pairs.forEach((p, k) => (p.hidden = k !== 0));
-    watch([player], { threshold: 0.5 }, () => play(current));   // the first time it scrolls into view
+    watch([player], { threshold: 0.5 }, () => play(current));   // when first in view
   }
 
-  /* ---------- How it works: each step lights up in turn as it comes into view ---------- */
+  /* How it works: each step lights up in turn as it comes into view. */
   const steps = $$(".step");
   if (still) steps.forEach((s) => s.classList.add("is-lit"));
   else watch(steps, { threshold: 0.6 }, (step, i) => setTimeout(() => step.classList.add("is-lit"), 150 + i * 420));
 
-  /* ---------- Eyes that follow the pointer (the hero robots) ---------- */
+  /* Eyes that follow the pointer (the hero robots). */
   const lookers = $$("[data-eyes-follow] .robot, .robot[data-front]")
     .map((svg) => ({ svg, eyes: $(".r-eyes", svg), x: 0, y: 0 }))
     .filter((l) => l.eyes);
@@ -288,13 +300,11 @@
     }, { passive: true });
   }
 
-  /* ---------- Anything off screen stops moving, to save phones' batteries ---------- */
+  /* Anything off screen stops moving, to save phones' batteries. */
   if (!still && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting));
     }, { rootMargin: "100px" });
-    $$(".robot, .ticker, .parade-art, .step-art, .how-steps")
-      .filter((el) => !el.closest(".parade-art") || el.matches(".parade-art"))
-      .forEach((el) => io.observe(el));
+    $$(".robot:not(.parade-art .robot), .ticker, .parade-art, .step-art, .how-steps").forEach((el) => io.observe(el));
   }
 })();

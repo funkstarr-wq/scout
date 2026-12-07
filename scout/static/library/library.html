@@ -7,23 +7,23 @@
   scout/library/agents.json, escaped, so the whole page reads without JavaScript.
   Looks: /agents/library.css (the home page's colours, Outfit, bands and buttons)
   and /agents/robots.css (how the robots move). Extras: /agents/library.js
-  (filters, search and motion). Nothing on this page calls an AI or sets cookies.
+  (section switches, filters, search and motion). Nothing on this page calls an AI or sets cookies.
   ============================================================================
 -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Library: free AI helpers for everyday life | Building Scout</title>
-<meta name="description" content="{{COUNT}} free, ready-made AI helpers for money, home, food, work, family admin, travel and learning. Download one for Claude or paste it into any AI chat. No sign-up.">
+<title>Agent Library: free AI helpers for everyday life and work | Building Scout</title>
+<meta name="description" content="{{COUNT}} free, ready-made AI helpers for everyday life and for work, from bills and dinners to scrum masters and bookkeepers. Use them in Claude or any AI chat. No sign-up.">
 <link rel="canonical" href="{{CANONICAL}}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#da7757">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Building Scout">
-<meta property="og:title" content="Agent Library: free AI helpers for everyday life">
-<meta property="og:description" content="{{COUNT}} free, ready-made AI helpers for money, home, food, work, family admin, travel and learning. Download one for Claude or paste it into any AI chat.">
+<meta property="og:title" content="Agent Library: free AI helpers for everyday life and work">
+<meta property="og:description" content="{{COUNT}} free, ready-made AI helpers for everyday life and for work, from bills and dinners to scrum masters and bookkeepers. Use them in Claude or any AI chat.">
 <meta property="og:url" content="{{CANONICAL}}">
 <meta property="og:image" content="{{SITE}}/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -52,7 +52,7 @@
       <div>
         <p class="kicker">Free · {{COUNT}} agents · no sign-up</p>
         <h1 id="title"><span class="w">Agent</span> <span class="b">Library</span></h1>
-        <p class="subtitle">Ready-made AI helpers for everyday life.</p>
+        <p class="subtitle">Ready-made AI helpers for everyday life, and for work.</p>
         <p class="tagline">Download one, add it to Claude or paste it into any AI chat, and it's ready in two minutes.</p>
         <div class="actions">
           <a class="btn btn-black" href="#browse">Browse the agents</a>
@@ -84,25 +84,31 @@
   <!-- Ticker: every agent's name -->
   <div class="ticker">
     <p class="visually-hidden">{{TICKER_SENTENCE}}</p>
-    <div class="ticker-track" aria-hidden="true">{{TICKER}}</div>
+    <div class="ticker-track" aria-hidden="true" style="--ticker-time:{{TICKER_TIME}}">{{TICKER}}</div>
   </div>
 
-  <!-- Browse: every agent, grouped by category. Chips and search only appear with JavaScript. -->
+  <!-- Browse: the two sections, each grouped by category. Without JavaScript every card shows and
+       the section names are plain links down the page; the script turns them into switches and
+       adds the category chips and the search box. -->
   <section class="browse" id="browse" aria-label="The agents">
     <div class="wrap">
+      <p class="jump" data-jump>
+        {{JUMP}}
+      </p>
       <div class="tools" data-tools hidden>
-        <div class="chips" role="group" aria-label="Show the agents for">
-          {{CHIPS}}
+        <div class="switches" role="group" aria-label="Sections">
+          {{SWITCHES}}
         </div>
+        {{CHIPS}}
         <div class="find">
           <label class="visually-hidden" for="find">Find an agent</label>
-          <input id="find" class="search" type="search" placeholder="Find an agent, e.g. bills, CV, packing" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <input id="find" class="search" type="search" placeholder="Find an agent, e.g. bills, CV, scrum, packing" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <p class="count" role="status" data-count>Showing {{COUNT}} agents</p>
         </div>
       </div>
-      <p class="no-match" data-no-match hidden>No agents match that. Try 'money' or 'letter'.</p>
-{{CATEGORIES}}
+      <p class="no-match" data-no-match hidden>No agents match that. Try 'money', 'meeting' or 'letter'.</p>
     </div>
+{{SHELVES}}
   </section>
 
   <!-- How to use them -->
@@ -163,10 +169,13 @@
     <div class="wrap all-grid">
       <div>
         <h2 id="all-title">Want the lot?</h2>
-        <p class="lede">Every agent in one zip, with a guide to what's inside.</p>
+        <p class="lede">Every agent in one zip, or just one section, with a guide to what's inside.</p>
       </div>
-      <div>
+      <div class="all-buttons">
         <a class="btn btn-ink btn-big" href="/agents/download-all" data-download>Download all {{COUNT}} (zip)</a>
+        <p class="all-more">
+          {{SECTION_DOWNLOADS}}
+        </p>
         <p class="small all-note">Claude needs one zip per agent, so use each agent's own download for Claude.</p>
       </div>
     </div>
@@ -182,6 +191,7 @@
         <li>Don't paste passwords, PINs or full bank details into any AI chat.</li>
         <li>The agents are plain text files. They don't collect or send anything.</li>
         <li>They're free to use, share and change.</li>
+        <li>At work, follow your employer's rules on using AI tools, and leave out confidential information and other people's personal details.</li>
       </ul>
     </div>
   </section>

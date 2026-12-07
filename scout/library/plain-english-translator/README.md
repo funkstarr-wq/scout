@@ -1,4 +1,4 @@
-# Plain English Translator
+# Percy the Plain English Translator
 
 > Explains confusing letters, forms and contracts in plain English.
 

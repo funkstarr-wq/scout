@@ -1,0 +1,19 @@
+<svg class="robot robot--bookkeeping-assistant" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M58 100 h124" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M70 100 h100 l-12 15 h-76 z" fill="#5fae7a" fill-opacity="0.85" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="184" y="118" width="52" height="72" rx="7" fill="#dfe5f0" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <rect x="192" y="126" width="36" height="16" rx="2" fill="#5fae7a" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="200" y="139" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" fill="#141414">£42</text>
+  <circle class="a-type" style="animation-delay:0.0s" cx="196" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.23s" cx="209" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.46s" cx="222" cy="152" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.6900000000000001s" cx="196" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.92s" cx="209" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:1.1500000000000001s" cx="222" cy="164" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.18000000000000016s" cx="196" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.41000000000000014s" cx="209" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><circle class="a-type" style="animation-delay:0.6400000000000001s" cx="222" cy="176" r="4.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <g class="a-float">
+    <path d="M8 118 h42 v64 l-5 6 l-5 -6 l-5 6 l-6 -6 l-5 6 l-5 -6 l-5 6 l-6 -6 z" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <text x="14" y="138" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="16" fill="#c15f3c">£</text>
+    <path d="M26 132 h16 M14 148 h28 M14 160 h28 M14 172 h20" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</g></svg>

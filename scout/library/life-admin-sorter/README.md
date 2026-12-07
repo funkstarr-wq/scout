@@ -1,4 +1,4 @@
-# Life Admin Sorter
+# Lottie the Life Admin Sorter
 
 > Turns your overflowing to-do list into a short, doable plan.
 

@@ -1,4 +1,4 @@
-# Quote Checker
+# Quinn the Quote Checker
 
 > Compares builders' and tradespeople's quotes and spots the red flags.
 

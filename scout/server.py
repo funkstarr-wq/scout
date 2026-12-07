@@ -16,6 +16,7 @@ import csv
 import hashlib
 import hmac
 import html
+import inspect
 import io
 import ipaddress
 import logging
@@ -32,6 +33,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, R
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
+from starlette.middleware.gzip import GZipMiddleware
 
 from . import config, examples, library, seo, store
 from .graph import run_research
@@ -99,7 +101,22 @@ class AnswerHeadRequests:
         await self.inner({**scope, "method": "GET"}, receive, send_headers_only)
 
 
+def compression_settings() -> dict:
+    """Pages, styles and scripts are squeezed on the way out (the Agent Library's robots shrink to
+    about a quarter). Zips, pictures and fonts are already squeezed, so Starlette sends them as they
+    are, and so are the free book's PDF and EPUB. (Older Starlette versions can't skip types: they
+    then squeeze those too, which does no harm.)"""
+    settings = {"minimum_size": 1000, "compresslevel": 6}
+    skip = inspect.signature(GZipMiddleware.__init__).parameters.get("exclude_content_types")
+    if skip is not None:
+        settings["exclude_content_types"] = (*skip.default, "application/pdf", "application/epub+zip")
+    return settings
+
+
 app.add_middleware(AnswerHeadRequests)
+# Added last, so it's the outermost layer: a HEAD answer has no page to squeeze, so it keeps the page's
+# plain headers, including its length.
+app.add_middleware(GZipMiddleware, **compression_settings())
 
 
 def require_password(credentials: HTTPBasicCredentials | None = Depends(basic)):
@@ -266,19 +283,22 @@ def health():
 def home():
     page = (SITE / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{FAQ_HTML}}", seo.faq_html()).replace("{{JSON_LD}}", seo.home_json_ld())
-    robots, count = library_teaser()
-    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_COUNT}}", count))
+    robots, buttons, count = library_teaser()
+    return HTMLResponse(page.replace("{{AGENT_ROBOTS}}", robots).replace("{{AGENT_BUTTONS}}", buttons)
+                            .replace("{{AGENT_COUNT}}", count))
 
 
-def library_teaser() -> tuple[str, str]:
-    """The home page's "Meet the Agent Library": its robots and the number of agents. A mistake in
-    scout/library/agents.json (a missing comma, say) only breaks the library's own pages: the home
-    page still works, counting the robots' files instead and showing no robots."""
+def library_teaser() -> tuple[str, str, str]:
+    """The home page's "Meet the Agent Library": its robots, a button for each section and the
+    number of agents. A mistake in scout/library/agents.json (a missing comma, say) only breaks the
+    library's own pages: the home page still works, counting the robots' files instead, with no
+    robots and one button to the library."""
     try:
-        return library.teaser_robots(), str(len(library.Catalogue().agents))
+        return library.teaser()
     except Exception:
         log.exception("Couldn't read the Agent Library for the home page; check scout/library/agents.json")
-        return "", str(len(list((library.LIBRARY / "robots").glob("*.svg"))))
+        return ("", '<a class="btn btn-clay" href="/agents">Browse the agents</a>',
+                str(len(list((library.LIBRARY / "robots").glob("*.svg")))))
 
 
 # Search engines' "prove you own this site" files, such as Google Search Console's
@@ -415,6 +435,13 @@ def zip_download(content: bytes, filename: str) -> Response:
 @app.get("/agents/download-all")
 def download_every_agent():
     return zip_download(library.library_zip(), "agent-library.zip")
+
+
+@app.get("/agents/download/{section}")
+def download_a_section(section: str):
+    """/agents/download/life and /agents/download/work: one section's agents in one zip."""
+    found = library.section_zip(section)   # None for anything that isn't exactly a section's id
+    return no_such_agent() if found is None else zip_download(*found)
 
 
 @app.get("/agents/{slug}")

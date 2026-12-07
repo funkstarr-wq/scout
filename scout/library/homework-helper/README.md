@@ -1,4 +1,4 @@
-# Homework Helper
+# Hugo the Homework Helper
 
 > Helps children understand their homework, without doing it for them.
 

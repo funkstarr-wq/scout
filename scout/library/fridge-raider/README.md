@@ -1,4 +1,4 @@
-# Fridge Raider
+# Freddie the Fridge Raider
 
 > Turns what's in your fridge into dinner tonight.
 

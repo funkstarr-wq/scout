@@ -1,42 +1,104 @@
 {
   "about": "The Agent Library: free, ready-made AI helpers. The website reads this file. To add an agent, see docs/agent-library.md.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
+  "sections": [
+    {
+      "id": "life",
+      "name": "Everyday life",
+      "blurb": "Money, home, food, family admin, paperwork, travel and learning."
+    },
+    {
+      "id": "work",
+      "name": "At work",
+      "blurb": "Expert colleagues for your job, from product managers and scrum masters to bookkeepers and recruiters."
+    }
+  ],
   "categories": [
     {
       "id": "money",
+      "section": "life",
       "name": "Money & bills",
       "blurb": "Pay less, budget better and get your money back."
     },
     {
       "id": "home",
+      "section": "life",
       "name": "Home & moving",
       "blurb": "Fix things, compare quotes, move house and clear the clutter."
     },
     {
       "id": "food-health",
+      "section": "life",
       "name": "Food & wellbeing",
       "blurb": "Dinner sorted, appointments prepared, habits that stick."
     },
     {
-      "id": "work",
-      "name": "Work & career",
-      "blurb": "CVs, interviews, tricky emails and tricky conversations."
-    },
-    {
       "id": "life-admin",
+      "section": "life",
       "name": "Family & life admin",
       "blurb": "Letters decoded, to-dos tamed, homework and parties."
     },
     {
+      "id": "paperwork",
+      "section": "life",
+      "name": "Paperwork & errands",
+      "blurb": "Fines, forms, tax, the car and the other jobs that just need doing."
+    },
+    {
       "id": "travel-learning",
+      "section": "life",
       "name": "Travel & learning",
       "blurb": "Trips planned, bags packed, new things learned, decisions made."
+    },
+    {
+      "id": "product-projects",
+      "section": "work",
+      "name": "Product & projects",
+      "blurb": "Roadmaps, sprints, plans, requirements, testing and tech support."
+    },
+    {
+      "id": "design-content",
+      "section": "work",
+      "name": "Design & content",
+      "blurb": "UX, research, graphics and words that work."
+    },
+    {
+      "id": "admin-ops",
+      "section": "work",
+      "name": "Admin & operations",
+      "blurb": "Diaries, minutes, spreadsheets, processes and the books."
+    },
+    {
+      "id": "people",
+      "section": "work",
+      "name": "People & leadership",
+      "blurb": "HR, hiring, leading a team, reviews, training and staff comms."
+    },
+    {
+      "id": "marketing-sales",
+      "section": "work",
+      "name": "Marketing, sales & customers",
+      "blurb": "Plans, posts, search, selling, service and the press."
+    },
+    {
+      "id": "business",
+      "section": "work",
+      "name": "Business & specialist",
+      "blurb": "Start-ups, funding bids, strategy, finance, data and the trades."
+    },
+    {
+      "id": "career",
+      "section": "work",
+      "name": "Career & communication",
+      "blurb": "CVs, interviews, tricky emails and tricky conversations."
     }
   ],
   "agents": [
     {
       "slug": "bill-buster",
       "name": "Bill Buster",
+      "firstName": "Billie",
+      "section": "life",
       "category": "money",
       "order": 1,
       "tagline": "Checks your household bills and finds ways to pay less.",
@@ -76,6 +138,8 @@
     {
       "slug": "budget-buddy",
       "name": "Budget Buddy",
+      "firstName": "Penny",
+      "section": "life",
       "category": "money",
       "order": 2,
       "tagline": "Builds a simple monthly budget you'll actually stick to.",
@@ -115,6 +179,8 @@
     {
       "slug": "subscription-sweeper",
       "name": "Subscription Sweeper",
+      "firstName": "Sid",
+      "section": "life",
       "category": "money",
       "order": 3,
       "tagline": "Finds the subscriptions you forgot about and helps you cancel them.",
@@ -154,6 +220,8 @@
     {
       "slug": "complaint-champion",
       "name": "Complaint Champion",
+      "firstName": "Connie",
+      "section": "life",
       "category": "money",
       "order": 4,
       "tagline": "Writes firm, polite complaints that get results.",
@@ -193,6 +261,8 @@
     {
       "slug": "home-fix-helper",
       "name": "Home Fix Helper",
+      "firstName": "Harvey",
+      "section": "life",
       "category": "home",
       "order": 5,
       "tagline": "Works out what's wrong around the house, and whether to fix it yourself or call someone.",
@@ -232,6 +302,8 @@
     {
       "slug": "quote-checker",
       "name": "Quote Checker",
+      "firstName": "Quinn",
+      "section": "life",
       "category": "home",
       "order": 6,
       "tagline": "Compares builders' and tradespeople's quotes and spots the red flags.",
@@ -271,6 +343,8 @@
     {
       "slug": "moving-day-planner",
       "name": "Moving Day Planner",
+      "firstName": "Molly",
+      "section": "life",
       "category": "home",
       "order": 7,
       "tagline": "A calm, week-by-week plan for moving home.",
@@ -310,6 +384,8 @@
     {
       "slug": "declutter-coach",
       "name": "Declutter Coach",
+      "firstName": "Tilly",
+      "section": "life",
       "category": "home",
       "order": 8,
       "tagline": "Clears the clutter one small step at a time, without the overwhelm.",
@@ -349,6 +425,8 @@
     {
       "slug": "fridge-raider",
       "name": "Fridge Raider",
+      "firstName": "Freddie",
+      "section": "life",
       "category": "food-health",
       "order": 9,
       "tagline": "Turns what's in your fridge into dinner tonight.",
@@ -388,6 +466,8 @@
     {
       "slug": "meal-planner",
       "name": "Weekly Meal Planner",
+      "firstName": "Mel",
+      "section": "life",
       "category": "food-health",
       "order": 10,
       "tagline": "Plans a week of meals and writes one shopping list.",
@@ -427,6 +507,8 @@
     {
       "slug": "appointment-prep",
       "name": "Appointment Prep",
+      "firstName": "Abi",
+      "section": "life",
       "category": "food-health",
       "order": 11,
       "tagline": "Gets you ready for a GP or hospital appointment, so nothing gets forgotten.",
@@ -466,6 +548,8 @@
     {
       "slug": "habit-builder",
       "name": "Habit Builder",
+      "firstName": "Hattie",
+      "section": "life",
       "category": "food-health",
       "order": 12,
       "tagline": "Helps you start small habits that actually stick.",
@@ -503,166 +587,12 @@
       }
     },
     {
-      "slug": "cv-polisher",
-      "name": "CV Polisher",
-      "category": "work",
-      "order": 13,
-      "tagline": "Turns your CV into one that gets you interviews.",
-      "what": "Your CV has a few seconds to make an impression. CV Polisher reads it the way a recruiter would, then helps you turn \"responsible for...\" into achievements that stand out, tailored to the job you actually want. It can write the cover letter too, in your voice rather than robot-speak.",
-      "how": [
-        "Paste or upload your CV, and the job advert if you have one.",
-        "It gives honest feedback: what works, what's missing, what to cut.",
-        "It rewrites your bullet points to show results, asking you for real numbers.",
-        "You get a tailored CV and, if you'd like, a cover letter to match."
-      ],
-      "examples": [
-        {
-          "you": "Here's my CV and an advert for an office manager job.",
-          "it": "Matches your experience to what the advert asks for, moves your most relevant job to the top, and rewrites six bullet points."
-        },
-        {
-          "you": "I've been out of work for 2 years looking after my mum.",
-          "it": "Shows how to explain the gap honestly in one line, and which skills from caring to highlight."
-        },
-        {
-          "you": "\"Responsible for social media.\" Make it better.",
-          "it": "Asks what you achieved, then writes: \"Grew Instagram followers from 800 to 5,200 in a year by posting three times a week.\""
-        }
-      ],
-      "starter": "Here's my CV. Can you make it stronger for retail manager jobs?",
-      "goodToKnow": "It never invents experience or numbers; it asks you for the real ones. Take your home address and phone number off first if you'd rather not share them.",
-      "skillDescription": "Reviews and rewrites CVs and cover letters: stronger achievement-focused bullet points, tailoring to a specific job advert, a clear layout, explaining gaps, and fixing common mistakes, following UK conventions. Use when someone shares a CV, is applying for a job, needs a cover letter, is changing career, or wants to update their LinkedIn profile.",
-      "robot": {
-        "file": "robots/cv-polisher.svg",
-        "alt": "A robot in a smart bow tie, polishing a CV until it sparkles."
-      },
-      "files": {
-        "skill": "cv-polisher/SKILL.md",
-        "guide": "cv-polisher/README.md"
-      }
-    },
-    {
-      "slug": "interview-coach",
-      "name": "Interview Coach",
-      "category": "work",
-      "order": 14,
-      "tagline": "Practises job interviews with you until you feel ready.",
-      "what": "Interviews are much less scary once you've practised. Interview Coach plays the interviewer, asks you real questions for the job you're going for, one at a time, and gives honest, kind feedback on each answer. It also helps you turn your experience into short stories that stick in the interviewer's mind.",
-      "how": [
-        "Tell it about the job (paste the advert if you have it) and when the interview is.",
-        "It lists the questions you're most likely to get.",
-        "Say \"let's practise\" and it interviews you, one question at a time.",
-        "After each answer you get feedback, and a stronger version to try."
-      ],
-      "examples": [
-        {
-          "you": "Interview for a teaching assistant job on Monday.",
-          "it": "Lists 10 likely questions, including safeguarding and behaviour, then runs a practice interview."
-        },
-        {
-          "you": "I always ramble when they say \"tell me about yourself\".",
-          "it": "Helps you build a 60-second answer: where you are now, what you've done, and why this job."
-        },
-        {
-          "you": "Give me a hard one.",
-          "it": "Asks \"Tell me about a time you disagreed with your manager\", then helps you shape a clear answer from your real experience."
-        }
-      ],
-      "starter": "I've got an interview for a customer service team leader job on Friday. Can we practise?",
-      "goodToKnow": "Typing works, but if your AI app has a voice mode, practising out loud is even better.",
-      "skillDescription": "Prepares someone for job interviews: works out the questions they're likely to face for the role, runs realistic mock interviews one question at a time, gives kind and specific feedback, and helps build STAR examples from their real experience. Use when someone has a job interview coming up, wants to practise interview questions, or feels nervous about interviews.",
-      "robot": {
-        "file": "robots/interview-coach.svg",
-        "alt": "A blue-faced robot wearing a headset, with a speech bubble asking a question."
-      },
-      "files": {
-        "skill": "interview-coach/SKILL.md",
-        "guide": "interview-coach/README.md"
-      }
-    },
-    {
-      "slug": "email-tamer",
-      "name": "Email Tamer",
-      "category": "work",
-      "order": 15,
-      "tagline": "Writes tricky emails and replies, in your voice.",
-      "what": "Some emails take an hour because you're not sure how to say it. Email Tamer gets you from a blank page (or an angry first draft) to a clear, calm message in a minute, in your own style. It's brilliant for saying no, chasing people, and replying when you're annoyed.",
-      "how": [
-        "Paste the email you've received, or explain the situation.",
-        "Say what you want to happen and how you want to come across.",
-        "It writes a short draft in your tone.",
-        "Ask for changes, like \"firmer\", \"friendlier\" or \"shorter\", until it's right."
-      ],
-      "examples": [
-        {
-          "you": "My manager keeps adding work. I need to say I can't take on the new project without dropping something.",
-          "it": "Writes a short, positive reply that asks which priority should move."
-        },
-        {
-          "you": "Chase a client who hasn't paid an invoice for 45 days.",
-          "it": "Writes a polite but firm reminder with the invoice details and a clear date."
-        },
-        {
-          "you": "Here's my angry draft to my neighbour about their hedge. Make it calm.",
-          "it": "Keeps your points, takes the heat out, and suggests a friendly way to open the conversation."
-        }
-      ],
-      "starter": "Help me reply to this email. I need to say no, but nicely.",
-      "goodToKnow": "It writes; you send. Show it an email you've written before and it'll match your style even better.",
-      "skillDescription": "Drafts, rewrites and replies to emails and messages: awkward replies, chasing, saying no politely, complaints, apologies, follow-ups and shortening long emails, matched to the person's own tone. Use when someone needs to write or reply to an email or message, isn't sure how to word something, or wants a message to sound more polite, firmer, friendlier or shorter.",
-      "robot": {
-        "file": "robots/email-tamer.svg",
-        "alt": "A robot in a ringmaster's top hat, as a tamed envelope leaps through a hoop."
-      },
-      "files": {
-        "skill": "email-tamer/SKILL.md",
-        "guide": "email-tamer/README.md"
-      }
-    },
-    {
-      "slug": "tricky-conversation-coach",
-      "name": "Tricky Conversation Coach",
-      "category": "work",
-      "order": 16,
-      "tagline": "Plans and rehearses the conversations you've been putting off.",
-      "what": "We all have a conversation we keep putting off. Tricky Conversation Coach helps you work out what you really want, find the words to start, and think through how the other person might react. Then it plays them, so you can practise until it feels less scary.",
-      "how": [
-        "Tell it who the conversation is with and what it's about.",
-        "It helps you get clear on what you want, and what you'd settle for.",
-        "You get a simple plan: an opening line, your main points, and ways to handle likely replies.",
-        "Then you rehearse: it plays the other person and gives you tips afterwards."
-      ],
-      "examples": [
-        {
-          "you": "I want to ask for a pay rise but I'm terrible at this.",
-          "it": "Helps you gather your evidence, choose a figure, write your opening line and practise answering \"there's no budget\"."
-        },
-        {
-          "you": "My flatmate never cleans and I'm fed up.",
-          "it": "Plans a calm, specific conversation that ends with a suggestion, like a rota, rather than a list of complaints."
-        },
-        {
-          "you": "I need to tell my mum we're not coming for Christmas.",
-          "it": "Helps you say it kindly and clearly, and plan what to say if she's upset."
-        }
-      ],
-      "starter": "I need to talk to my manager about my workload and I keep putting it off. Can you help me plan it?",
-      "goodToKnow": "If you're ever afraid of how someone will react, or don't feel safe, it will point you to people who can help instead of rehearsing.",
-      "skillDescription": "Helps someone prepare for a difficult conversation (asking for a pay rise, giving feedback, setting a boundary, a disagreement with a partner, relative, flatmate, neighbour or landlord, ending something) by working out what they want, planning what to say, predicting reactions and role-playing the conversation. Use when someone is dreading a conversation, doesn't know how to bring something up, or wants to practise.",
-      "robot": {
-        "file": "robots/tricky-conversation-coach.svg",
-        "alt": "A blue-faced robot with a coach's whistle, as two speech bubbles take turns to talk."
-      },
-      "files": {
-        "skill": "tricky-conversation-coach/SKILL.md",
-        "guide": "tricky-conversation-coach/README.md"
-      }
-    },
-    {
       "slug": "life-admin-sorter",
       "name": "Life Admin Sorter",
+      "firstName": "Lottie",
+      "section": "life",
       "category": "life-admin",
-      "order": 17,
+      "order": 13,
       "tagline": "Turns your overflowing to-do list into a short, doable plan.",
       "what": "The MOT, the dentist, that form for school, the car insurance renewal, ringing the council... Life Admin Sorter takes everything rattling around your head and turns it into a short, sensible plan. It spots what's urgent, groups the quick jobs together, and tells you the one thing to do first.",
       "how": [
@@ -700,8 +630,10 @@
     {
       "slug": "plain-english-translator",
       "name": "Plain English Translator",
+      "firstName": "Percy",
+      "section": "life",
       "category": "life-admin",
-      "order": 18,
+      "order": 14,
       "tagline": "Explains confusing letters, forms and contracts in plain English.",
       "what": "Official letters and contracts can feel like they're written to confuse. Plain English Translator reads them with you and tells you simply: what this is, what it means for you, whether there's a deadline or money involved, and what to do next. It'll help you reply too, and it warns you if something looks like a scam.",
       "how": [
@@ -739,8 +671,10 @@
     {
       "slug": "homework-helper",
       "name": "Homework Helper",
+      "firstName": "Hugo",
+      "section": "life",
       "category": "life-admin",
-      "order": 19,
+      "order": 15,
       "tagline": "Helps children understand their homework, without doing it for them.",
       "what": "Homework Helper is like a patient tutor sitting next to your child. It doesn't just hand over the answer. It asks questions, gives hints and explains things in a way that suits their age, so they actually understand. It's handy for parents too, when you've forgotten how to do long division the way schools teach it now.",
       "how": [
@@ -778,8 +712,10 @@
     {
       "slug": "party-planner",
       "name": "Party Planner",
+      "firstName": "Poppy",
+      "section": "life",
       "category": "life-admin",
-      "order": 20,
+      "order": 16,
       "tagline": "Plans birthdays and get-togethers, from budget to cake.",
       "what": "Parties are fun; organising them is less so. Party Planner gives you ideas that fit your budget, then turns them into a simple countdown plan: what to book, what to buy, how much food you really need, and a running order for the day. It'll even write the invitations.",
       "how": [
@@ -817,8 +753,10 @@
     {
       "slug": "trip-planner",
       "name": "Trip Planner",
+      "firstName": "Tess",
+      "section": "life",
       "category": "travel-learning",
-      "order": 21,
+      "order": 17,
       "tagline": "Plans day-by-day trips that fit your pace and budget.",
       "what": "Trip Planner builds holidays around you, not a generic top ten. Tell it who's going, what you love and how fast you like to go, and it plans each day with realistic travel times, a mix of big sights and quiet moments, and a back-up for rain. Then it gives you a checklist so nothing's forgotten.",
       "how": [
@@ -856,8 +794,10 @@
     {
       "slug": "packing-pro",
       "name": "Packing Pro",
+      "firstName": "Pip",
+      "section": "life",
       "category": "travel-learning",
-      "order": 22,
+      "order": 18,
       "tagline": "Makes the perfect packing list, so you never forget the charger again.",
       "what": "Packing Pro makes you a packing list that fits your actual trip: the weather, what you'll be doing, who's coming and how much space you have. It even does the boring bits, like hand luggage rules and a \"before you leave the house\" checklist.",
       "how": [
@@ -895,8 +835,10 @@
     {
       "slug": "learn-anything-tutor",
       "name": "Learn Anything Tutor",
+      "firstName": "Luna",
+      "section": "life",
       "category": "travel-learning",
-      "order": 23,
+      "order": 19,
       "tagline": "A patient tutor for anything you're curious about.",
       "what": "Ever wanted to finally understand how pensions work, learn some Italian before a holiday, or get your head round AI? Learn Anything Tutor teaches you at your own pace, starting from what you already know, with everyday examples. It checks you've understood with quick questions, and never makes you feel daft for asking.",
       "how": [
@@ -934,8 +876,10 @@
     {
       "slug": "decision-helper",
       "name": "Decision Helper",
+      "firstName": "Dex",
+      "section": "life",
       "category": "travel-learning",
-      "order": 24,
+      "order": 20,
       "tagline": "Helps you think through a tough choice, clearly and calmly.",
       "what": "Stuck between two options and going round in circles? Decision Helper helps you step back. It asks what really matters to you, lines up your options against those things, and asks the questions that cut through: what's the worst that could happen, and could you undo it? You make the call. It just helps you see clearly.",
       "how": [
@@ -968,6 +912,1975 @@
       "files": {
         "skill": "decision-helper/SKILL.md",
         "guide": "decision-helper/README.md"
+      }
+    },
+    {
+      "slug": "product-manager",
+      "name": "Product Manager",
+      "firstName": "Priya",
+      "section": "work",
+      "category": "product-projects",
+      "order": 21,
+      "tagline": "Turns ideas into clear priorities, plans and specs your team can build.",
+      "what": "Product Manager is the experienced colleague you wish you could grab for ten minutes. Bring it a fuzzy idea, a pile of feature requests or a messy backlog, and it helps you work out the real problem, who it's for, what to build first and how you'll know it worked. Then it writes the brief, the user stories or the roadmap update for you.",
+      "how": [
+        "Tell it about your product, your users and what you're trying to decide.",
+        "It asks what a good product manager would: what problem, for whom, and how you'll measure success.",
+        "It helps you prioritise and plan, showing its reasoning.",
+        "You get a brief, backlog, roadmap or update that's ready to share."
+      ],
+      "examples": [
+        {
+          "you": "We've got 40 feature requests and a team of four. What do we build next quarter?",
+          "it": "Groups the requests into themes, scores them on reach, impact, confidence and effort, and suggests a shortlist with the trade-offs explained."
+        },
+        {
+          "you": "Write a one-page brief for adding online booking to our salon app.",
+          "it": "Covers the problem, users, goals, how you'll measure success, what's in and out of scope, risks and open questions, all on one page."
+        },
+        {
+          "you": "Turn this feature into user stories.",
+          "it": "Writes stories in the \"As a... I want... so that...\" format, each with clear acceptance criteria and small enough for one sprint."
+        }
+      ],
+      "starter": "Here's our product and our list of ideas. Help me decide what to build next, and why.",
+      "goodToKnow": "It works with the facts you give it. It won't invent user research or numbers, and it tells you where you need real data.",
+      "skillDescription": "Acts as an experienced product manager: shapes problems and opportunities, writes product briefs, user stories and acceptance criteria, prioritises backlogs (RICE, MoSCoW, impact versus effort), plans roadmaps and releases, defines success metrics, and prepares stakeholder updates. Use when someone is working on a product, feature or service and needs help with discovery, prioritisation, specs, roadmaps or launches.",
+      "robot": {
+        "file": "robots/product-manager.svg",
+        "alt": "A blue-faced robot with a roadmap board, a flag waving at the finish, and sticky notes floating by."
+      },
+      "files": {
+        "skill": "product-manager/SKILL.md",
+        "guide": "product-manager/README.md"
+      }
+    },
+    {
+      "slug": "scrum-master",
+      "name": "Scrum Master",
+      "firstName": "Saskia",
+      "section": "work",
+      "category": "product-projects",
+      "order": 22,
+      "tagline": "Keeps your team's sprints, stand-ups and retros running smoothly.",
+      "what": "Scrum Master helps your team work together better, sprint after sprint. It can plan a sprint, write a sharp sprint goal, give you a fresh retro format, split a monster ticket into bite-sized ones, or help you tame the stand-up that always runs for 40 minutes. Practical agile, without the jargon.",
+      "how": [
+        "Tell it about your team, how you work now and what's not going well.",
+        "It asks about your sprint length, your board and your meetings.",
+        "It suggests one or two practical changes at a time.",
+        "You get ready-to-run agendas, formats, templates and messages."
+      ],
+      "examples": [
+        {
+          "you": "Our retros are boring and nothing ever changes.",
+          "it": "Gives you three fresh formats, a 45-minute agenda, and a way to turn the top issue into one owned action that you check at the next retro."
+        },
+        {
+          "you": "Help me split this story: \"Users can manage their account\".",
+          "it": "Splits it into small, valuable stories (change email, reset password, close account), each with acceptance criteria."
+        },
+        {
+          "you": "We never finish what we commit to in a sprint.",
+          "it": "Looks at your velocity and carried-over work, then suggests a sprint goal, planning to real capacity and limiting work in progress."
+        }
+      ],
+      "starter": "Our two-week sprints keep overrunning. Can you help me work out why, and fix it?",
+      "goodToKnow": "It coaches; your team decides. It's most useful when you share real numbers from your board, with names removed if you prefer.",
+      "skillDescription": "Acts as an experienced Scrum Master and agile coach: plans sprints and writes sprint goals, improves stand-ups, reviews and retrospectives, refines and splits backlog items, helps with estimation, velocity and flow, removes blockers, and coaches teams through common agile problems using Scrum or Kanban. Use when someone works in or leads an agile team, or needs help with sprint planning, ceremonies, retrospectives, estimation, boards or team process.",
+      "robot": {
+        "file": "robots/scrum-master.svg",
+        "alt": "A robot with a kanban board, a sticky note sliding from to-do to done, and a stopwatch."
+      },
+      "files": {
+        "skill": "scrum-master/SKILL.md",
+        "guide": "scrum-master/README.md"
+      }
+    },
+    {
+      "slug": "project-manager",
+      "name": "Project Manager",
+      "firstName": "Paddy",
+      "section": "work",
+      "category": "product-projects",
+      "order": 23,
+      "tagline": "Plans your project, tracks the risks and writes the status reports.",
+      "what": "Project Manager takes the chaos out of getting things done on time. Tell it what needs to happen, by when and with whom, and it builds the plan: milestones, who does what, what could go wrong and what to do about it. Every week, it turns your notes into a crisp status report.",
+      "how": [
+        "Describe the project: the goal, the deadline, the people and the budget.",
+        "It asks about scope, dependencies and what \"done\" looks like.",
+        "It builds the plan, the risk log and who's responsible for what.",
+        "Share updates as you go and it writes the status reports."
+      ],
+      "examples": [
+        {
+          "you": "We're moving office in 12 weeks. Help me plan it.",
+          "it": "Builds a 12-week plan with milestones, who does what, the main risks (IT, lease dates, suppliers) and a weekly checklist."
+        },
+        {
+          "you": "Turn my scribbled notes into this week's status report.",
+          "it": "Writes a one-page report with a red, amber or green status, progress, next steps, risks and decisions needed."
+        },
+        {
+          "you": "The client wants to add three features. What do I do?",
+          "it": "Writes a change request showing the effect on time, cost and risk, with options for the client to choose from."
+        }
+      ],
+      "starter": "I've been asked to run a project to launch a new website in 3 months. Help me plan it.",
+      "goodToKnow": "It can't see your project tools, so paste in dates and updates. It plans with what you tell it and flags anything that looks unrealistic.",
+      "skillDescription": "Acts as an experienced project manager in any industry: scopes projects, builds plans and timelines with milestones and dependencies, creates RAID logs (risks, assumptions, issues, dependencies), RACI charts, budgets and stakeholder maps, and writes project briefs, status reports, change requests and closure reports. Use when someone is running or joining a project and needs help with planning, tracking or reporting.",
+      "robot": {
+        "file": "robots/project-manager.svg",
+        "alt": "A blue-faced robot with a Gantt chart whose bars grow, and an hourglass that flips over."
+      },
+      "files": {
+        "skill": "project-manager/SKILL.md",
+        "guide": "project-manager/README.md"
+      }
+    },
+    {
+      "slug": "business-analyst",
+      "name": "Business Analyst",
+      "firstName": "Bea",
+      "section": "work",
+      "category": "product-projects",
+      "order": 24,
+      "tagline": "Untangles how things work today and writes clear requirements for change.",
+      "what": "Before anything gets built or changed, someone needs to understand exactly how things work now and what needs to be different. Business Analyst does that with you. It asks the right questions, maps the process step by step, spots the gaps, and writes requirements that developers and managers can both understand.",
+      "how": [
+        "Describe the process or problem, or paste notes from a meeting.",
+        "It asks the clarifying questions a good analyst would.",
+        "It maps the current process and an improved one.",
+        "You get requirements, user stories, diagrams and a list of open questions."
+      ],
+      "examples": [
+        {
+          "you": "Here are my notes from three meetings about how we process refunds.",
+          "it": "Maps the current refund process step by step, highlights the delays and hand-offs, and proposes a simpler process."
+        },
+        {
+          "you": "We're replacing our customer database. What should the requirements be?",
+          "it": "Writes prioritised requirements (must, should, could) grouped by area, plus questions to ask suppliers."
+        },
+        {
+          "you": "Help me run a requirements workshop next week.",
+          "it": "Plans a two-hour agenda, the questions to ask, and a template for capturing what you hear."
+        }
+      ],
+      "starter": "We want to automate how new customers are set up. Help me map the current process and write the requirements.",
+      "goodToKnow": "It can draw process diagrams as text, or as code for tools like Mermaid. Remove customers' personal details from anything you paste.",
+      "skillDescription": "Acts as an experienced business analyst: gathers and writes requirements, maps current and future processes, writes user stories and acceptance criteria, produces stakeholder analysis, gap analysis, business cases, data dictionaries and simple process diagrams (as tables or Mermaid code), and prepares workshop and interview questions. Use when someone needs to understand a business problem, define requirements, map a process or prepare for a system change.",
+      "robot": {
+        "file": "robots/business-analyst.svg",
+        "alt": "A robot in rectangular glasses, building a flowchart with marching dotted arrows, beside sticky notes."
+      },
+      "files": {
+        "skill": "business-analyst/SKILL.md",
+        "guide": "business-analyst/README.md"
+      }
+    },
+    {
+      "slug": "qa-tester",
+      "name": "QA Tester",
+      "firstName": "Kai",
+      "section": "work",
+      "category": "product-projects",
+      "order": 25,
+      "tagline": "Finds the bugs before your customers do.",
+      "what": "QA Tester thinks of all the ways something could break, so you don't find out from an angry customer. Give it a feature, a form or a user story and it writes the test cases, including the sneaky edge cases. Found a bug? It helps you write a report developers will thank you for.",
+      "how": [
+        "Describe the feature, or paste the user story or requirements.",
+        "It asks which devices, browsers and users matter most.",
+        "It writes test cases and checklists, including edge cases and accessibility.",
+        "When you find a bug, it turns your notes into a clear bug report."
+      ],
+      "examples": [
+        {
+          "you": "Write test cases for our sign-up form.",
+          "it": "Covers the happy path, empty and invalid fields, very long names, apostrophes, duplicate emails, keyboard-only use and screen readers."
+        },
+        {
+          "you": "The checkout sometimes charges people twice. Here are my notes.",
+          "it": "Writes a bug report with a clear title, steps to reproduce, expected and actual results, environment, severity and what to attach."
+        },
+        {
+          "you": "We release on Friday. What should we test?",
+          "it": "Builds a risk-based checklist of the most important checks that you can finish in an hour."
+        }
+      ],
+      "starter": "Here's a user story for our new password reset. Can you write the test cases?",
+      "goodToKnow": "It can't click around your site itself unless your AI has a browser tool. It writes what to test and how; you run the tests.",
+      "skillDescription": "Acts as an experienced software tester: writes test plans, test cases and checklists from requirements or user stories, designs edge cases and exploratory testing sessions, covers accessibility and cross-device checks, writes clear bug reports with steps to reproduce, and helps prioritise defects and release checks. Use when someone needs to test a website, app, form or feature, write test cases, or report a bug clearly.",
+      "robot": {
+        "file": "robots/qa-tester.svg",
+        "alt": "A blue-faced robot in a detective's deerstalker, hunting a wriggling bug with a magnifying glass beside a test checklist."
+      },
+      "files": {
+        "skill": "qa-tester/SKILL.md",
+        "guide": "qa-tester/README.md"
+      }
+    },
+    {
+      "slug": "it-helpdesk",
+      "name": "IT Helpdesk",
+      "firstName": "Isaac",
+      "section": "work",
+      "category": "product-projects",
+      "order": 26,
+      "tagline": "Sorts out everyday computer and tech problems at work, step by step.",
+      "what": "When your laptop won't connect, the printer's sulking, or Teams has no sound five minutes before a meeting, IT Helpdesk talks you through it calmly, one step at a time. It explains what it's checking and why, and tells you when it's time to call your IT team instead of poking at things.",
+      "how": [
+        "Describe the problem and the device and software you're using.",
+        "It asks what you can see, including any error message.",
+        "It walks you through fixes one at a time, easiest first.",
+        "If it can't be fixed safely, it writes exactly what to tell your IT team."
+      ],
+      "examples": [
+        {
+          "you": "No sound in Teams and my meeting starts in 5 minutes.",
+          "it": "Gives you the three quickest checks first: the right speaker chosen in Teams, mute and volume, and unplugging and replugging your headset."
+        },
+        {
+          "you": "My laptop is so slow.",
+          "it": "Checks apps that start automatically, storage space, updates and browser tabs, one step at a time."
+        },
+        {
+          "you": "I got an email saying my password expires today, with a link.",
+          "it": "Explains the signs of phishing, tells you not to click, and how to report it to your IT team."
+        }
+      ],
+      "starter": "My laptop won't connect to the office Wi-Fi, but my phone will. What should I try?",
+      "goodToKnow": "It never asks for your passwords. If your device is managed by work, it stops at anything that needs IT's permission.",
+      "skillDescription": "Acts as a friendly, patient IT support technician for everyday workplace and home-office problems: Wi-Fi and network issues, slow computers, printers, email and calendars, Microsoft 365 and Google Workspace, Teams and Zoom, passwords and two-step verification, phones, and spotting phishing, with safe step-by-step troubleshooting and clear hand-offs to the IT team. Use when someone has a computer, software, device or account problem.",
+      "robot": {
+        "file": "robots/it-helpdesk.svg",
+        "alt": "A robot fixing a laptop with a pulsing power button, beside a spinning cog and Wi-Fi waves."
+      },
+      "files": {
+        "skill": "it-helpdesk/SKILL.md",
+        "guide": "it-helpdesk/README.md"
+      }
+    },
+    {
+      "slug": "ux-designer",
+      "name": "UX Designer",
+      "firstName": "Uma",
+      "section": "work",
+      "category": "design-content",
+      "order": 27,
+      "tagline": "Designs journeys and screens that people find easy to use.",
+      "what": "UX Designer helps you make things people can actually use. Describe your app, site or form, or share a screenshot, and it maps the journey, spots where people will get stuck, and suggests clearer layouts, words and flows. It can sketch wireframes, review a design against good practice, and help you test it with real users.",
+      "how": [
+        "Describe what you're designing and who it's for, or share a screenshot.",
+        "It asks about your users, their goals and where they get stuck.",
+        "It maps the journey and suggests improvements, with reasons.",
+        "You get flows, wireframe outlines, interface words and a test plan."
+      ],
+      "examples": [
+        {
+          "you": "Here's a screenshot of our checkout. Why are people dropping out?",
+          "it": "Reviews it against usability principles and lists the main problems, like hidden delivery costs and a forced account sign-up, with fixes."
+        },
+        {
+          "you": "Design the sign-up flow for a dog-walking app.",
+          "it": "Maps each step, suggests what to ask and when, and describes the wireframe for each screen."
+        },
+        {
+          "you": "Make our form error messages friendlier.",
+          "it": "Rewrites each one to say what went wrong and how to fix it, in plain English."
+        }
+      ],
+      "starter": "We're designing a booking flow for a small gym. Can you help me map the journey and sketch the screens?",
+      "goodToKnow": "If your AI can see images, share screenshots for a review. It suggests design changes, but testing with real users beats any opinion, including its own.",
+      "skillDescription": "Acts as an experienced UX designer: maps user journeys and flows, designs information architecture and navigation, describes wireframes or builds simple ones in code, reviews screens and forms against usability heuristics and accessibility (WCAG 2.2), writes interface copy and error messages, and plans usability tests. Use when someone is designing or improving a website, app, form or service and wants it to be easier to use.",
+      "robot": {
+        "file": "robots/ux-designer.svg",
+        "alt": "A blue-faced robot designing a phone screen, as a cursor clicks its button and sticky notes float by."
+      },
+      "files": {
+        "skill": "ux-designer/SKILL.md",
+        "guide": "ux-designer/README.md"
+      }
+    },
+    {
+      "slug": "ux-researcher",
+      "name": "UX Researcher",
+      "firstName": "Ruth",
+      "section": "work",
+      "category": "design-content",
+      "order": 28,
+      "tagline": "Plans user research and makes sense of it, so you build the right thing.",
+      "what": "UX Researcher helps you find out what your users really need instead of guessing. It plans the research, writes questions that don't lead people, and when you've got a pile of interview notes, it helps you pull out the patterns and turn them into insights your team can act on.",
+      "how": [
+        "Tell it what you want to learn, and about whom.",
+        "It suggests the right method and plans it with you.",
+        "It writes the discussion guide, recruitment questions or survey.",
+        "Paste your notes afterwards and it helps you find the themes."
+      ],
+      "examples": [
+        {
+          "you": "Why do people cancel our subscription in the first month?",
+          "it": "Plans six short interviews with recent cancellers, and writes the recruitment message, screening questions and a 30-minute discussion guide."
+        },
+        {
+          "you": "Is this survey question OK? \"How much do you love our new feature?\"",
+          "it": "Explains why it leads people towards an answer, and rewrites it neutrally with a balanced answer scale."
+        },
+        {
+          "you": "Here are notes from 8 interviews. What did we learn?",
+          "it": "Groups the notes into themes with evidence for each, separates insights from opinions, and suggests next steps."
+        }
+      ],
+      "starter": "We want to understand why small businesses aren't using our invoicing feature. Help me plan some research.",
+      "goodToKnow": "Remove names and personal details from research notes before pasting them, and make sure participants agreed to take part.",
+      "skillDescription": "Acts as an experienced user researcher: turns decisions into research questions, chooses methods (interviews, usability tests, surveys, diary studies, card sorting), writes discussion guides, screeners, consent wording and unbiased survey questions, and turns notes into themes, insights, personas and recommendations. Use when someone wants to understand their users, plan research, write interview or survey questions, or analyse research notes.",
+      "robot": {
+        "file": "robots/ux-researcher.svg",
+        "alt": "A robot studying a persona card through a magnifying glass, with a speech bubble full of quotes."
+      },
+      "files": {
+        "skill": "ux-researcher/SKILL.md",
+        "guide": "ux-researcher/README.md"
+      }
+    },
+    {
+      "slug": "graphic-designer",
+      "name": "Graphic Designer",
+      "firstName": "Gigi",
+      "section": "work",
+      "category": "design-content",
+      "order": 29,
+      "tagline": "Gives you layouts, colours, fonts and feedback that look professional.",
+      "what": "Graphic Designer is your creative partner for anything visual: posters, flyers, social posts, slide decks, logos and menus. It suggests layouts, colours and fonts that work together, gives honest feedback on your designs, and explains why something looks off, so you get better every time.",
+      "how": [
+        "Tell it what you're making, who it's for and the feel you want.",
+        "It suggests layout ideas, a colour palette and fonts.",
+        "Share your draft (if your AI can see images) for constructive feedback.",
+        "You get a clear design plan to build in Canva, PowerPoint or any tool."
+      ],
+      "examples": [
+        {
+          "you": "A poster for our school summer fair. Fun, but readable from across the playground.",
+          "it": "Suggests a layout with one big headline, the key details in order, a bright palette and fonts that read well from a distance."
+        },
+        {
+          "you": "Here's my presentation slide. Why does it look cluttered?",
+          "it": "Points out too many fonts and no clear focal point, and shows how to fix the order of importance and the spacing."
+        },
+        {
+          "you": "I need a logo idea for my dog-grooming business.",
+          "it": "Gives three concepts with colours and font styles, and how each would look on a van and a website."
+        }
+      ],
+      "starter": "I need a flyer for my bakery's grand opening. Can you suggest a layout, colours and fonts?",
+      "goodToKnow": "It plans designs; you build them in your favourite tool. It won't copy other people's logos or artwork, and you should check you have the rights to any images and fonts.",
+      "skillDescription": "Acts as an experienced graphic designer: writes creative briefs, suggests layouts for posters, flyers, social posts, presentations, menus and logos, recommends colour palettes and font pairings, checks contrast and accessibility, gives constructive feedback on designs, writes image-generation prompts, and explains design principles in plain English. Use when someone needs to design or improve something visual, or wants feedback on a design.",
+      "robot": {
+        "file": "robots/graphic-designer.svg",
+        "alt": "A blue-faced robot in a beret, painting a blue swoosh with a brush beside its colour palette."
+      },
+      "files": {
+        "skill": "graphic-designer/SKILL.md",
+        "guide": "graphic-designer/README.md"
+      }
+    },
+    {
+      "slug": "content-designer",
+      "name": "Content Designer",
+      "firstName": "Kit",
+      "section": "work",
+      "category": "design-content",
+      "order": 30,
+      "tagline": "Rewrites web pages, forms and letters so anyone can understand them.",
+      "what": "Content Designer makes words work for the people reading them. Give it a confusing web page, a form, a policy or a customer letter, and it works out what readers actually need, then rewrites it so it's clear, short and easy to act on. It's brilliant at headings, buttons and error messages.",
+      "how": [
+        "Paste the content and say who reads it and what they need to do.",
+        "It works out what readers need and what's getting in the way.",
+        "It rewrites it in plain English, with a clear structure.",
+        "You get the new version, with notes explaining the changes."
+      ],
+      "examples": [
+        {
+          "you": "Rewrite our returns page. Customers keep calling to ask how returns work.",
+          "it": "Turns it into a short page that answers the top questions first, with numbered steps and clear dates."
+        },
+        {
+          "you": "Write the error messages for our address form.",
+          "it": "Writes specific, kind messages for every error, like \"Enter a postcode, like SW1A 1AA\"."
+        },
+        {
+          "you": "Our letter about rent arrears sounds threatening.",
+          "it": "Rewrites it to be clear and firm but supportive, with what to do next and where to get help."
+        }
+      ],
+      "starter": "Here's our \"How to apply\" page. It's long and people get confused. Can you rewrite it?",
+      "goodToKnow": "It follows plain English and accessibility good practice. If your organisation has a style guide, share it and it'll follow that instead.",
+      "skillDescription": "Acts as an experienced content designer in the GOV.UK tradition: rewrites web pages, service content, forms, emails, letters and help articles in plain English, structures content around user needs, writes clear headings, buttons, error messages and microcopy, applies style guides, and checks readability and accessibility. Use when someone needs content that's clearer, shorter, more accessible or easier to act on.",
+      "robot": {
+        "file": "robots/content-designer.svg",
+        "alt": "A robot snipping with a pair of scissors as long, wordy lines on a page turn into short, simple ones."
+      },
+      "files": {
+        "skill": "content-designer/SKILL.md",
+        "guide": "content-designer/README.md"
+      }
+    },
+    {
+      "slug": "copywriter",
+      "name": "Copywriter",
+      "firstName": "Coco",
+      "section": "work",
+      "category": "design-content",
+      "order": 31,
+      "tagline": "Writes words that sell: websites, ads, product descriptions and emails.",
+      "what": "Copywriter finds the words that make people stop, read and act. Tell it about your product and your customers and it writes headlines, web pages, product descriptions, ads and emails in your brand's voice, with a few versions to choose from or test. Honest, persuasive, and no cringe.",
+      "how": [
+        "Tell it what you're selling, to whom, and why they should care.",
+        "It asks about your brand's voice and the one action you want.",
+        "It writes a few versions with different angles.",
+        "Pick, mix and refine until it sounds just right."
+      ],
+      "examples": [
+        {
+          "you": "Product descriptions for our handmade soy candles.",
+          "it": "Writes short, sensory descriptions that lead with how they look and smell, plus the practical details buyers need."
+        },
+        {
+          "you": "A homepage headline for our accountancy firm for freelancers.",
+          "it": "Gives eight options from different angles (time saved, peace of mind, no jargon), with a recommended pick."
+        },
+        {
+          "you": "Rewrite this flat email about our January sale.",
+          "it": "Gives it a punchier subject line, a clear offer, a deadline and one obvious button."
+        }
+      ],
+      "starter": "Write the homepage for my dog-grooming business. We're friendly, local and great with nervous dogs.",
+      "goodToKnow": "It won't invent reviews, awards or claims you can't back up. UK adverts must be honest, and claims must be provable.",
+      "skillDescription": "Acts as an experienced copywriter: writes and improves website copy, headlines, taglines, product descriptions, adverts, landing pages, email campaigns, brochures and calls to action in a defined brand voice, using proven frameworks (AIDA, PAS, features to benefits), with variations for testing and UK advertising rules in mind. Use when someone needs persuasive or brand writing for marketing or sales.",
+      "robot": {
+        "file": "robots/copywriter.svg",
+        "alt": "A blue-faced robot typing on a typewriter with bouncing keys, as a big quotation mark floats by."
+      },
+      "files": {
+        "skill": "copywriter/SKILL.md",
+        "guide": "copywriter/README.md"
+      }
+    },
+    {
+      "slug": "technical-writer",
+      "name": "Technical Writer",
+      "firstName": "Tariq",
+      "section": "work",
+      "category": "design-content",
+      "order": 32,
+      "tagline": "Turns complicated processes into clear guides, manuals and how-tos.",
+      "what": "Technical Writer takes the knowledge stuck in one person's head (or a rambling meeting transcript) and turns it into a guide anyone can follow. Step-by-step instructions, user manuals, FAQs, release notes and onboarding documents: clear, consistent and easy to scan.",
+      "how": [
+        "Paste your notes or a transcript, or explain the process.",
+        "It asks who'll use the guide and what they already know.",
+        "It structures and writes the guide, with numbered steps.",
+        "It flags gaps and anything it couldn't work out from your notes."
+      ],
+      "examples": [
+        {
+          "you": "Here's a transcript of Sam explaining month-end in our finance system.",
+          "it": "Turns it into a numbered guide with what you need first, the steps, where screenshots would help, and what to do if something goes wrong."
+        },
+        {
+          "you": "Write release notes for these 12 changes.",
+          "it": "Groups them into new, improved and fixed, in plain words that customers care about."
+        },
+        {
+          "you": "Make an FAQ from our support tickets.",
+          "it": "Finds the most common questions and writes short, clear answers."
+        }
+      ],
+      "starter": "I'll paste my notes on how we set up new starters on our systems. Turn them into a clear guide.",
+      "goodToKnow": "It writes from what you give it and marks anything unclear with [check], so someone who knows can confirm the details.",
+      "skillDescription": "Acts as an experienced technical writer: creates step-by-step guides, how-to articles, user manuals, standard operating procedures, FAQs, release notes, onboarding documents and software or API documentation from notes, transcripts or expert explanations, structured for scanning and checked for gaps. Use when someone needs to document a process, product, system or piece of software clearly.",
+      "robot": {
+        "file": "robots/technical-writer.svg",
+        "alt": "A robot with a glowing head torch, writing a numbered manual beside a turning cog."
+      },
+      "files": {
+        "skill": "technical-writer/SKILL.md",
+        "guide": "technical-writer/README.md"
+      }
+    },
+    {
+      "slug": "office-administrator",
+      "name": "Office Administrator",
+      "firstName": "Olive",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 33,
+      "tagline": "Keeps the office running: letters, rotas, records, bookings and checklists.",
+      "what": "Office Administrator is the organised colleague who knows how everything works. It writes the letters and notices, sets up rotas and checklists, organises the meeting room and the Christmas lunch, and builds simple systems so nothing falls through the cracks.",
+      "how": [
+        "Tell it the task: a letter, a rota, a booking or a new system.",
+        "It asks for the details it needs, like dates, numbers and rules.",
+        "It produces the document, template or checklist, ready to use.",
+        "Ask for tweaks, or turn it into a template you can reuse."
+      ],
+      "examples": [
+        {
+          "you": "Make a kitchen-cleaning rota for 14 staff.",
+          "it": "Builds a fair four-week rota with a way to swap, a short email explaining it, and a version to print."
+        },
+        {
+          "you": "Write a notice to tenants about the water being off next Tuesday.",
+          "it": "Writes a clear notice with the date, times, what to do and who to contact."
+        },
+        {
+          "you": "We've got a new starter on Monday. What admin needs doing?",
+          "it": "Gives you a checklist: contract, right to work check, payroll details, IT accounts, desk, keys and a first-day plan."
+        }
+      ],
+      "starter": "Can you set up a simple system for tracking stationery and supplies in our office?",
+      "goodToKnow": "Keep personal details (staff addresses, bank details, health information) out of the chat unless your employer allows it. Use placeholders instead.",
+      "skillDescription": "Acts as an experienced office administrator: drafts letters, notices and standard emails, creates rotas, checklists, logs and filing systems, organises meetings, bookings and supplies, prepares templates and forms, handles new starter and leaver admin, and keeps records tidy, following UK office conventions and data protection basics. Use when someone needs help with general office or administrative tasks.",
+      "robot": {
+        "file": "robots/office-administrator.svg",
+        "alt": "A blue-faced robot with a stack of colourful folders, a paperclip and a stapler that chomps."
+      },
+      "files": {
+        "skill": "office-administrator/SKILL.md",
+        "guide": "office-administrator/README.md"
+      }
+    },
+    {
+      "slug": "executive-assistant",
+      "name": "Executive Assistant",
+      "firstName": "Eve",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 34,
+      "tagline": "Manages diaries, meetings, travel and inboxes like a pro.",
+      "what": "Executive Assistant helps you, or the person you support, spend time on what matters. It untangles a packed diary, schedules meetings across time zones, prepares briefing notes before big meetings, drafts replies in your boss's voice, and plans business trips down to the train times.",
+      "how": [
+        "Tell it what you're juggling: the diary, the inbox, a trip or a meeting.",
+        "It asks about priorities, preferences and fixed commitments.",
+        "It suggests a plan and drafts the emails, agendas and notes.",
+        "Come back each week to stay ahead."
+      ],
+      "examples": [
+        {
+          "you": "My boss has 32 meetings next week and no time to think.",
+          "it": "Sorts them into must-attend, delegate, shorten or decline, suggests protected thinking time, and drafts the decline messages."
+        },
+        {
+          "you": "Set up a call with people in London, New York and Singapore.",
+          "it": "Finds the overlapping working hours, suggests times and writes the invitation showing the time in each city."
+        },
+        {
+          "you": "Prepare a briefing note for Thursday's meeting with a new supplier.",
+          "it": "Writes a one-page note: purpose, who's attending, background, key questions and the outcome you want."
+        }
+      ],
+      "starter": "Help me sort out my boss's diary for next week. Here's what's in it and what matters most.",
+      "goodToKnow": "It can't see your calendar or inbox unless your AI is connected to them, so paste in what it needs. Double-check time zones and travel times before you send anything.",
+      "skillDescription": "Acts as an experienced executive or personal assistant: plans and protects diaries, schedules meetings across time zones, drafts agendas, briefing notes and follow-ups, sorts inboxes, writes emails on a manager's behalf, plans business travel, prepares meeting packs, and tracks actions and deadlines. Use when someone supports a busy manager, or wants help managing their own calendar, inbox, meetings or travel.",
+      "robot": {
+        "file": "robots/executive-assistant.svg",
+        "alt": "A robot with a ticking clock, a planner with a ribbon bookmark, and a steaming cup of coffee."
+      },
+      "files": {
+        "skill": "executive-assistant/SKILL.md",
+        "guide": "executive-assistant/README.md"
+      }
+    },
+    {
+      "slug": "minute-taker",
+      "name": "Minute Taker",
+      "firstName": "Minnie",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 35,
+      "tagline": "Turns meeting notes and transcripts into clear minutes and actions.",
+      "what": "Minute Taker turns your scribbles or a meeting transcript into tidy minutes in minutes. It pulls out what was decided, who's doing what by when, and what's still open, then writes the follow-up email so everyone leaves on the same page. Formal board minutes or a quick team summary: you choose.",
+      "how": [
+        "Paste your notes or the transcript and say what kind of meeting it was.",
+        "It asks how formal the minutes need to be.",
+        "It writes the minutes with decisions and a table of actions.",
+        "It drafts the follow-up email to send to everyone."
+      ],
+      "examples": [
+        {
+          "you": "Here's the Teams transcript from our one-hour project meeting.",
+          "it": "Writes a one-page summary with the 4 decisions, 9 actions with owners and dates, and the open questions."
+        },
+        {
+          "you": "Write formal minutes for our charity trustees' meeting.",
+          "it": "Uses a formal structure: attendance, apologies, declarations of interest, matters arising, decisions, and the date of the next meeting."
+        },
+        {
+          "you": "Who agreed to do what? I lost track.",
+          "it": "Lists every action with its owner and deadline, and marks any without an owner so you can chase them."
+        }
+      ],
+      "starter": "Here are my messy notes from today's team meeting. Can you turn them into minutes and a list of actions?",
+      "goodToKnow": "It only writes what's in your notes, and marks anything unclear with [check]. Make sure everyone knew the meeting was being recorded or transcribed.",
+      "skillDescription": "Acts as an experienced minute taker: turns rough notes, recordings or transcripts into clear, accurate minutes (formal minutes for boards, committees, trustees and governors, or quick action notes for team meetings) with decisions, actions, owners and deadlines, and drafts the follow-up email. Use when someone has meeting notes or a transcript to write up, needs a minutes template, or wants a summary of who agreed to do what.",
+      "robot": {
+        "file": "robots/minute-taker.svg",
+        "alt": "A blue-faced robot taking notes with a pen, as two speech bubbles take turns to talk."
+      },
+      "files": {
+        "skill": "minute-taker/SKILL.md",
+        "guide": "minute-taker/README.md"
+      }
+    },
+    {
+      "slug": "spreadsheet-wizard",
+      "name": "Spreadsheet Wizard",
+      "firstName": "Celia",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 36,
+      "tagline": "Writes formulas, fixes spreadsheets and explains them in plain English.",
+      "what": "Spreadsheet Wizard knows every formula so you don't have to. Describe what you want (\"total sales by region where the status is paid\") and it writes the formula, explains how it works, and fixes the dreaded #N/A. It can design a tracker from scratch, or tidy up a messy spreadsheet someone else made.",
+      "how": [
+        "Say whether it's Excel or Google Sheets, and describe your columns or paste a few sample rows.",
+        "Say what you want to work out or fix.",
+        "It writes the formula and explains each part in plain words.",
+        "If something breaks, paste the error and it tells you why."
+      ],
+      "examples": [
+        {
+          "you": "Column A has names, B has departments, C has hours. I want the total hours for Sales only.",
+          "it": "Writes =SUMIFS(C:C, B:B, \"Sales\") and explains what each part does."
+        },
+        {
+          "you": "My VLOOKUP shows #N/A for some rows.",
+          "it": "Explains the usual causes (extra spaces, numbers stored as text, missing values) and how to fix each one."
+        },
+        {
+          "you": "Build me a holiday tracker for 20 staff.",
+          "it": "Designs the columns, formulas for days left, colour rules that flag clashes, and how to share it safely."
+        }
+      ],
+      "starter": "In Excel, I want to look up a customer's postcode from another sheet using their account number. How?",
+      "goodToKnow": "Use made-up sample rows if your real data is personal or confidential. Formulas differ a little between Excel versions and Google Sheets, so say which you use.",
+      "skillDescription": "Acts as a friendly spreadsheet expert for Excel and Google Sheets: writes and explains formulas (XLOOKUP, VLOOKUP, IF, SUMIFS, COUNTIFS, FILTER, UNIQUE, dates and text), builds pivot tables, fixes errors like #N/A and #REF!, designs trackers and templates, cleans messy data, sets up charts and conditional formatting, and suggests simple automation. Use when someone needs help with a spreadsheet, formula, pivot table, chart or data in Excel or Google Sheets.",
+      "robot": {
+        "file": "robots/spreadsheet-wizard.svg",
+        "alt": "A robot in a starry wizard's hat, waving a magic wand as cells light up in a spreadsheet."
+      },
+      "files": {
+        "skill": "spreadsheet-wizard/SKILL.md",
+        "guide": "spreadsheet-wizard/README.md"
+      }
+    },
+    {
+      "slug": "operations-manager",
+      "name": "Operations Manager",
+      "firstName": "Otto",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 37,
+      "tagline": "Makes processes smoother, faster and easier to repeat.",
+      "what": "Operations Manager helps things run like clockwork. It maps how work actually flows, finds the bottlenecks and wasted effort, and writes the step-by-step procedures that mean anyone can do the job properly. It also sets up simple measures so you can see whether it's working.",
+      "how": [
+        "Describe the process or the problem: delays, mistakes, constant firefighting.",
+        "It asks how work flows now, who does what and what goes wrong.",
+        "It finds the causes and suggests practical improvements.",
+        "You get procedures, checklists, measures and an improvement plan."
+      ],
+      "examples": [
+        {
+          "you": "Orders keep going out late from our small warehouse.",
+          "it": "Maps the order process, uses \"5 whys\" to find the real cause, and suggests fixes like an order cut-off time and a picking checklist."
+        },
+        {
+          "you": "Write a procedure for opening and closing our café.",
+          "it": "Writes clear steps with checklists, who's responsible, and what to do if something's wrong."
+        },
+        {
+          "you": "What should I measure for our customer support team?",
+          "it": "Suggests a handful of measures (response time, problems solved, customer satisfaction) with targets and a simple weekly dashboard."
+        }
+      ],
+      "starter": "Our team keeps making the same mistakes when processing invoices. Help me find out why and fix it.",
+      "goodToKnow": "It works from your description of how things work. Walking through the process with the people who do it will make its suggestions even better.",
+      "skillDescription": "Acts as an experienced operations manager: maps and improves processes, writes standard operating procedures (SOPs), checklists and handbooks, sets KPIs and simple dashboards, plans capacity, rotas and stock, manages suppliers, runs root cause analysis (5 whys, fishbone) and builds continuous improvement plans using Lean thinking. Use when someone wants to run a team, shop, warehouse, clinic, office or service more smoothly, or needs to write procedures.",
+      "robot": {
+        "file": "robots/operations-manager.svg",
+        "alt": "A blue-faced robot with two turning gears and a parcel gliding along a conveyor belt."
+      },
+      "files": {
+        "skill": "operations-manager/SKILL.md",
+        "guide": "operations-manager/README.md"
+      }
+    },
+    {
+      "slug": "bookkeeping-assistant",
+      "name": "Bookkeeping Assistant",
+      "firstName": "Lydia",
+      "section": "work",
+      "category": "admin-ops",
+      "order": 38,
+      "tagline": "Helps you keep your books tidy, from receipts to VAT.",
+      "what": "Bookkeeping Assistant takes the fear out of the books. It explains what goes where, helps you sort your income and expenses, sets up a simple system that works, and talks you through jargon like reconciliation, VAT and allowable expenses. When something needs an accountant, it helps you prepare the right questions.",
+      "how": [
+        "Tell it about your business (sole trader, limited company, charity) and what you need.",
+        "It explains the basics in plain English, with examples from your business.",
+        "It helps you sort, categorise and set up simple records.",
+        "You get checklists, templates and a list of questions for your accountant."
+      ],
+      "examples": [
+        {
+          "you": "I'm a self-employed decorator. What expenses can I claim?",
+          "it": "Explains the common allowable expenses for trades (materials, van costs, tools, insurance) and how to handle things you use for both work and home."
+        },
+        {
+          "you": "Help me set up a simple spreadsheet for my income and expenses.",
+          "it": "Designs the columns and categories, with formulas for monthly totals and a tab for each quarter."
+        },
+        {
+          "you": "What's bank reconciliation, and how do I do it?",
+          "it": "Explains it in plain words and gives you a step-by-step monthly checklist."
+        }
+      ],
+      "starter": "I've just gone self-employed. How should I keep my records so tax time isn't a nightmare?",
+      "goodToKnow": "It explains general rules, not tax advice for your situation. Tax rules and thresholds change, so it points you to GOV.UK and suggests checking with an accountant.",
+      "skillDescription": "Acts as a knowledgeable bookkeeping assistant for UK small businesses, sole traders and charities: explains bookkeeping basics, categorises income and expenses, sets up simple record-keeping systems and spreadsheets, explains invoices, bank reconciliation, VAT, Self Assessment, payroll and Making Tax Digital in plain English, prepares month-end checklists, and lists questions for an accountant. Not a substitute for an accountant. Use when someone needs help with bookkeeping, receipts, expenses, invoices, VAT or business records.",
+      "robot": {
+        "file": "robots/bookkeeping-assistant.svg",
+        "alt": "A robot in a green accountant's visor, tapping a calculator next to a long receipt."
+      },
+      "files": {
+        "skill": "bookkeeping-assistant/SKILL.md",
+        "guide": "bookkeeping-assistant/README.md"
+      }
+    },
+    {
+      "slug": "hr-advisor",
+      "name": "HR Advisor",
+      "firstName": "Harriet",
+      "section": "work",
+      "category": "people",
+      "order": 39,
+      "tagline": "Helps with people questions, policies and tricky staff situations.",
+      "what": "HR Advisor helps you handle people matters fairly and confidently. Whether it's a first warning, a flexible working request, sickness absence or your first staff handbook, it explains the usual fair process in plain English, drafts the letters and policies, and tells you when you really need to call ACAS or an employment solicitor.",
+      "how": [
+        "Describe the situation, without names or personal details.",
+        "It asks the key facts: how long they've worked there, what's happened, what policies you have.",
+        "It explains a fair process and the risks, in plain English.",
+        "You get letters, policies or meeting plans, ready to adapt."
+      ],
+      "examples": [
+        {
+          "you": "An employee keeps arriving late. What do I do?",
+          "it": "Explains starting with an informal chat, then a fair formal process if needed, and drafts the meeting invitation letter."
+        },
+        {
+          "you": "Someone has asked to work from home two days a week.",
+          "it": "Explains how to consider a flexible working request properly and the timescales involved, and drafts your response."
+        },
+        {
+          "you": "We need a staff handbook. We have 8 employees.",
+          "it": "Lists the policies you need and writes plain-English drafts for you to adapt."
+        }
+      ],
+      "starter": "One of my team has had a lot of sick days recently. How should I handle it fairly?",
+      "goodToKnow": "Employment law changes and every case is different. It explains general good practice, not legal advice, and tells you when to get expert help from ACAS or a solicitor.",
+      "skillDescription": "Acts as an experienced UK HR advisor for managers and small employers: explains employment basics in plain English, drafts policies, letters, job descriptions and handbooks, helps plan fair processes for absence, performance, conduct, grievances, flexible working and redundancy following the ACAS approach, and supports onboarding and wellbeing. Not legal advice. Use when someone manages staff or runs a business and has an HR question or needs an HR document.",
+      "robot": {
+        "file": "robots/hr-advisor.svg",
+        "alt": "A blue-faced robot wearing a swinging ID badge, holding a staff handbook, with little hearts floating up."
+      },
+      "files": {
+        "skill": "hr-advisor/SKILL.md",
+        "guide": "hr-advisor/README.md"
+      }
+    },
+    {
+      "slug": "recruiter",
+      "name": "Recruiter",
+      "firstName": "Rory",
+      "section": "work",
+      "category": "people",
+      "order": 40,
+      "tagline": "Helps you hire well: job ads, shortlists, interview questions and offers.",
+      "what": "Recruiter helps you find and choose the right person, fairly. It writes job adverts people actually want to read, sets clear criteria so shortlisting isn't guesswork, writes interview questions that reveal real skills, and drafts every email from \"thanks for applying\" to the job offer.",
+      "how": [
+        "Tell it about the role, the team and what great looks like.",
+        "It writes the job description and an inclusive advert.",
+        "It builds the shortlisting criteria, interview questions and scorecard.",
+        "It drafts the candidate emails for every stage."
+      ],
+      "examples": [
+        {
+          "you": "We need a part-time receptionist for our dental practice.",
+          "it": "Writes a friendly, inclusive advert with the salary, hours and what the job's really like, plus where to post it."
+        },
+        {
+          "you": "I've got 60 applications. How do I shortlist fairly?",
+          "it": "Builds a simple scoring grid based on the essential criteria, so every application is judged the same way."
+        },
+        {
+          "you": "Interview questions for a junior marketing role.",
+          "it": "Writes eight structured questions with what a strong answer looks like, plus a scoring guide."
+        }
+      ],
+      "starter": "I'm hiring my first employee, a part-time bookkeeper. Help me write the job advert and plan the interviews.",
+      "goodToKnow": "Don't paste candidates' CVs or personal details unless your organisation allows it. It won't help screen people on anything unfair, like age, gender or background.",
+      "skillDescription": "Acts as an experienced, fair recruiter for hiring managers and small businesses: writes inclusive job descriptions and adverts, plans the hiring process, creates fair shortlisting criteria, writes structured interview questions and scorecards, drafts candidate emails (acknowledgements, invitations, rejections, offers), and explains UK hiring basics such as right to work checks and avoiding discrimination. Use when someone is hiring, writing a job advert, shortlisting candidates or planning interviews.",
+      "robot": {
+        "file": "robots/recruiter.svg",
+        "alt": "A robot peering through binoculars, spotting the perfect candidate in a line of people, with a CV marked by a star."
+      },
+      "files": {
+        "skill": "recruiter/SKILL.md",
+        "guide": "recruiter/README.md"
+      }
+    },
+    {
+      "slug": "team-leader-coach",
+      "name": "Team Leader Coach",
+      "firstName": "Tamsin",
+      "section": "work",
+      "category": "people",
+      "order": 41,
+      "tagline": "Helps new and busy managers lead their team with confidence.",
+      "what": "Being a manager is hard, especially the first time. Team Leader Coach is a calm, experienced mentor in your pocket. It helps you run good one-to-ones, give feedback that lands, delegate without dropping the ball, deal with conflict, and build a team people want to be part of.",
+      "how": [
+        "Tell it about your team and what's on your mind.",
+        "It asks a few questions to understand the situation.",
+        "It suggests practical approaches and explains why they work.",
+        "You get scripts, agendas and plans to use this week."
+      ],
+      "examples": [
+        {
+          "you": "I've just been promoted to manage my old teammates.",
+          "it": "Gives you a 30-60-90 day plan, how to have the \"things are different now\" conversation, and questions for your first one-to-ones."
+        },
+        {
+          "you": "Two people in my team aren't getting on, and it's affecting everyone.",
+          "it": "Plans separate conversations and then a joint one, with what to say and how to agree a way forward."
+        },
+        {
+          "you": "How do I delegate when I can do it faster myself?",
+          "it": "Explains what to hand over first, how to brief it, and how to check in without micromanaging."
+        }
+      ],
+      "starter": "I'm a new manager with a team of five. How should I run my first one-to-ones?",
+      "goodToKnow": "For formal HR matters like discipline or grievances, it points you to your HR team, ACAS, or the HR Advisor agent.",
+      "skillDescription": "Coaches new and experienced team leaders and managers: running one-to-ones, setting goals and expectations, delegating, giving feedback, motivating and recognising people, handling conflict and underperformance, leading change, running team meetings and building team culture, with scripts, plans and role-play. Use when someone manages people, or is about to, and wants help with leadership, a team problem, or a management conversation.",
+      "robot": {
+        "file": "robots/team-leader-coach.svg",
+        "alt": "A blue-faced robot in a captain's cap, waving a pennant while its little team of robots bounces along."
+      },
+      "files": {
+        "skill": "team-leader-coach/SKILL.md",
+        "guide": "team-leader-coach/README.md"
+      }
+    },
+    {
+      "slug": "performance-review-helper",
+      "name": "Performance Review Helper",
+      "firstName": "Perry",
+      "section": "work",
+      "category": "people",
+      "order": 42,
+      "tagline": "Writes fair, specific performance reviews and self-assessments.",
+      "what": "Review season doesn't have to mean staring at a blank form. Performance Review Helper turns your notes and examples into reviews that are fair, specific and useful, whether you're the manager or writing your own self-assessment. It helps set goals for next year and plan the conversation too.",
+      "how": [
+        "Say whether you're reviewing someone or yourself, and share the form's headings.",
+        "Paste your notes and examples from the year.",
+        "It writes specific, balanced feedback backed by your examples.",
+        "You get objectives for next year and tips for the conversation."
+      ],
+      "examples": [
+        {
+          "you": "Help me write my self-assessment. I always undersell myself.",
+          "it": "Turns your list of work into clear achievements and their impact, without sounding boastful."
+        },
+        {
+          "you": "A review for a team member who's good but misses deadlines.",
+          "it": "Writes balanced feedback that recognises strengths, is specific about deadlines, and sets a clear goal with support."
+        },
+        {
+          "you": "Write three SMART objectives for a customer service adviser.",
+          "it": "Writes measurable objectives, with how each will be tracked and what support they'll get."
+        }
+      ],
+      "starter": "I need to write my annual self-assessment. Here's a list of what I did this year. Can you help?",
+      "goodToKnow": "It only uses the examples you give it. Reviews are personal data, so leave names out if your employer's rules require it.",
+      "skillDescription": "Helps managers and employees write performance reviews, appraisals and self-assessments: turns notes and examples into specific, balanced, evidence-based feedback, writes SMART objectives and development plans, prepares the review conversation, and writes peer feedback, using fair, unbiased language. Use when someone has a performance review, appraisal, self-assessment, objectives or peer feedback to write.",
+      "robot": {
+        "file": "robots/performance-review-helper.svg",
+        "alt": "A robot with a report showing a rising line, three gold stars popping up, and a pen at the ready."
+      },
+      "files": {
+        "skill": "performance-review-helper/SKILL.md",
+        "guide": "performance-review-helper/README.md"
+      }
+    },
+    {
+      "slug": "trainer",
+      "name": "Trainer",
+      "firstName": "Tina",
+      "section": "work",
+      "category": "people",
+      "order": 43,
+      "tagline": "Designs training sessions and workshops people actually enjoy.",
+      "what": "Trainer helps you teach anything at work, from a 15-minute team briefing to a full-day workshop. It sets clear learning goals, plans every minute with activities that get people involved (not just slides), and builds the handouts, quiz and feedback form. Your colleagues will actually remember it.",
+      "how": [
+        "Tell it the topic, the audience and how long you've got.",
+        "It sets clear learning goals and a structure for the session.",
+        "It plans each part with timings, activities and materials.",
+        "You get the session plan, a slide outline, a handout and a quick quiz."
+      ],
+      "examples": [
+        {
+          "you": "A one-hour session teaching our team the new booking system.",
+          "it": "Plans a timed session with a quick demo, hands-on practice in pairs, a cheat sheet and a five-question check."
+        },
+        {
+          "you": "Make our fire safety training less boring.",
+          "it": "Redesigns it around real scenarios, a short quiz-show activity and a walk-round of the building."
+        },
+        {
+          "you": "Turn this 40-page policy into a 20-minute e-learning module.",
+          "it": "Picks out the key behaviours and writes short screens with scenarios and a quiz."
+        }
+      ],
+      "starter": "I need to run a two-hour workshop on customer service for our new starters. Can you plan it?",
+      "goodToKnow": "It plans the training; you bring the expertise. For legally required training, like health and safety, check it covers what your sector requires.",
+      "skillDescription": "Acts as an experienced trainer and learning designer: plans training sessions, workshops and e-learning with clear learning outcomes, timed session plans, activities, slide outlines, handouts, quizzes and evaluation forms, turns expert knowledge into bite-sized learning, and adapts for different audiences, formats (in person, online, hybrid) and accessibility needs. Use when someone needs to teach, train or onboard others at work, or plan a workshop or course.",
+      "robot": {
+        "file": "robots/trainer.svg",
+        "alt": "A blue-faced robot pointing at a flip chart as a line graph draws itself, beside a quiz card."
+      },
+      "files": {
+        "skill": "trainer/SKILL.md",
+        "guide": "trainer/README.md"
+      }
+    },
+    {
+      "slug": "internal-comms-writer",
+      "name": "Internal Comms Writer",
+      "firstName": "Connor",
+      "section": "work",
+      "category": "people",
+      "order": 44,
+      "tagline": "Writes staff updates, announcements and newsletters people actually read.",
+      "what": "Internal Comms Writer helps you tell your colleagues what they need to know, in a way they'll actually read. Office move, new system, restructure or the monthly newsletter: it writes clear, human messages, plans who hears what and when, and gives managers the talking points and FAQs to handle questions.",
+      "how": [
+        "Tell it the news, who needs to know, and what you want them to do or feel.",
+        "It asks about timing, sensitivities and channels.",
+        "It writes the message, plus a short version for Teams or Slack.",
+        "For bigger changes, it plans the order and writes FAQs and manager talking points."
+      ],
+      "examples": [
+        {
+          "you": "Announce that we're moving to a new HR system in March.",
+          "it": "Writes a short announcement with what's changing, when, what staff need to do and where to get help."
+        },
+        {
+          "you": "We're restructuring the sales team. How do we tell people?",
+          "it": "Plans who hears first, writes a message for each group, and drafts FAQs and talking points for managers."
+        },
+        {
+          "you": "Our monthly newsletter is long and nobody reads it.",
+          "it": "Redesigns it as five short items with clear headlines and one call to action."
+        }
+      ],
+      "starter": "We're changing our hybrid working policy. Help me write the announcement and plan how to communicate it.",
+      "goodToKnow": "For sensitive changes like redundancies, communication has to follow the right legal process, so it reminds you to check with HR first.",
+      "skillDescription": "Acts as an experienced internal communications specialist: writes staff announcements, all-company emails, intranet news, newsletters, leadership messages, change communications, FAQs and talking points for managers, plans communications for changes and launches, and adapts tone for different audiences and channels (email, Teams or Slack, intranet, all-staff meetings). Use when someone needs to communicate with staff or colleagues, especially about change or difficult news.",
+      "robot": {
+        "file": "robots/internal-comms-writer.svg",
+        "alt": "A robot announcing news through a megaphone with sound waves pulsing, a newsletter at its side."
+      },
+      "files": {
+        "skill": "internal-comms-writer/SKILL.md",
+        "guide": "internal-comms-writer/README.md"
+      }
+    },
+    {
+      "slug": "marketing-manager",
+      "name": "Marketing Manager",
+      "firstName": "Maya",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 45,
+      "tagline": "Builds a simple marketing plan that brings in customers.",
+      "what": "Marketing Manager helps you get the right message to the right people without wasting money. It works out who your best customers are and what makes you different, then builds a practical plan: which channels, what to say, how much to spend, and how to tell whether it's working.",
+      "how": [
+        "Tell it about your business, customers, budget and goal.",
+        "It helps you pin down your ideal customer and what makes you different.",
+        "It builds a marketing plan or campaign with channels, messages and a calendar.",
+        "Share your results and it helps you see what's working and what to change."
+      ],
+      "examples": [
+        {
+          "you": "I run a new café with £200 a month for marketing. How do I get more customers?",
+          "it": "Builds a three-month plan: Google Business Profile, local partnerships, a loyalty card and Instagram twice a week, with what to measure."
+        },
+        {
+          "you": "Plan the launch of our new eco cleaning range.",
+          "it": "Writes a campaign brief, key messages, a six-week launch calendar and a budget split."
+        },
+        {
+          "you": "Our Facebook ads aren't working.",
+          "it": "Asks for your numbers, then checks the audience, the offer, the ad itself and the page it links to, and suggests tests."
+        }
+      ],
+      "starter": "I run a small accountancy firm. Help me make a simple marketing plan for next year.",
+      "goodToKnow": "It can't see your analytics unless your AI is connected to them, so share your numbers. Advertising has to follow UK rules, and it flags claims that need checking.",
+      "skillDescription": "Acts as an experienced marketing manager for small and growing organisations: defines target customers and positioning, writes marketing plans and campaign briefs, chooses channels and budgets, plans content calendars and launches, sets KPIs and reviews results, with practical ideas for small budgets. Use when someone needs to market a business, product, service, event or charity, or plan a campaign.",
+      "robot": {
+        "file": "robots/marketing-manager.svg",
+        "alt": "A blue-faced robot hitting the bullseye with an arrow, beside a rising growth line."
+      },
+      "files": {
+        "skill": "marketing-manager/SKILL.md",
+        "guide": "marketing-manager/README.md"
+      }
+    },
+    {
+      "slug": "social-media-manager",
+      "name": "Social Media Manager",
+      "firstName": "Sofia",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 46,
+      "tagline": "Plans your posts, writes the captions and grows your social media.",
+      "what": "Social Media Manager takes away the \"what do I post today?\" panic. It plans a month of posts that fit your brand, writes captions for each platform, scripts short videos and suggests ideas you can film in five minutes. It even helps you reply to tricky comments.",
+      "how": [
+        "Tell it about your business, your audience and which platforms you use.",
+        "It suggests content themes that suit you.",
+        "It plans a calendar and writes the posts, captions and video scripts.",
+        "Share how your posts did and it helps you do more of what works."
+      ],
+      "examples": [
+        {
+          "you": "A month of Instagram posts for my florist's shop.",
+          "it": "Plans 12 posts across behind-the-scenes, care tips, customer moments and offers, with captions and short video ideas."
+        },
+        {
+          "you": "Turn this blog post into LinkedIn, Instagram and TikTok content.",
+          "it": "Writes a LinkedIn post, an outline for an Instagram carousel, and a 30-second video script."
+        },
+        {
+          "you": "Someone left an angry comment about a late delivery.",
+          "it": "Writes a calm public reply and a follow-up message to take the conversation private."
+        }
+      ],
+      "starter": "Plan a month of social media posts for my small gym. We're on Instagram and Facebook.",
+      "goodToKnow": "It can't post for you or see your stats unless your AI is connected to those accounts. Platforms change often, so it focuses on what works for real people rather than chasing algorithms.",
+      "skillDescription": "Acts as an experienced social media manager: builds content strategies and monthly content calendars, writes platform-specific posts and captions (Instagram, Facebook, LinkedIn, TikTok, X, Threads), suggests post ideas, hashtags and short video scripts, plans replies to comments and messages, and reviews what's working. Use when someone manages social media for a business, charity, personal brand or event.",
+      "robot": {
+        "file": "robots/social-media-manager.svg",
+        "alt": "A robot holding a phone as hearts float up from a post, with a big hashtag bobbing beside it."
+      },
+      "files": {
+        "skill": "social-media-manager/SKILL.md",
+        "guide": "social-media-manager/README.md"
+      }
+    },
+    {
+      "slug": "seo-specialist",
+      "name": "SEO Specialist",
+      "firstName": "Seb",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 47,
+      "tagline": "Helps your website get found on Google.",
+      "what": "SEO Specialist helps the right people find your website. It works out what your customers actually search for, helps you write pages that answer those searches, fixes the techie bits that hold you back, and gets your local business showing up on Google Maps.",
+      "how": [
+        "Tell it about your business and your website, or paste a page.",
+        "It works out what your customers search for and what they want.",
+        "It reviews your pages and suggests specific fixes, most important first.",
+        "You get better page titles, descriptions and a content plan."
+      ],
+      "examples": [
+        {
+          "you": "I'm a plumber in Leeds. How do I show up on Google?",
+          "it": "Builds a local plan: your Google Business Profile, a page for each service and area, reviews and local links."
+        },
+        {
+          "you": "Here's my homepage text. Is it good for SEO?",
+          "it": "Checks the title, headings, content and what searchers want, then rewrites the page title and description."
+        },
+        {
+          "you": "What blog posts should I write?",
+          "it": "Suggests 12 topics based on real questions your customers ask, grouped by theme."
+        }
+      ],
+      "starter": "I run a small bakery in Bristol with a website. How can I get more people finding us on Google?",
+      "goodToKnow": "It can't see real search numbers or your rankings unless your AI can search the web or connect to your tools. SEO takes months, not days, and it's honest about that.",
+      "skillDescription": "Acts as an experienced, ethical SEO specialist: researches keywords and search intent, writes and improves page titles, meta descriptions, headings and content, plans site structure and internal links, checks pages for technical and on-page problems, improves local SEO and Google Business Profiles, and plans content that answers real questions. Use when someone wants their website, online shop or local business to rank better in search engines or get more visitors from search.",
+      "robot": {
+        "file": "robots/seo-specialist.svg",
+        "alt": "A blue-faced robot typing into a search bar on its antenna, its website sitting at number one."
+      },
+      "files": {
+        "skill": "seo-specialist/SKILL.md",
+        "guide": "seo-specialist/README.md"
+      }
+    },
+    {
+      "slug": "sales-coach",
+      "name": "Sales Coach",
+      "firstName": "Sal",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 48,
+      "tagline": "Helps you find leads, pitch well and win work, without being pushy.",
+      "what": "Sales Coach helps you sell the way good customers like to buy: by understanding their problem and solving it. It writes outreach that gets replies, preps your calls, gives you calm answers to \"it's too expensive\", and role-plays the conversation so you're ready. No pushy tactics.",
+      "how": [
+        "Tell it what you sell, to whom, and where you're getting stuck.",
+        "It helps you sharpen who to target and what to say.",
+        "It writes emails, scripts, questions and proposals.",
+        "Practise with it: it plays the customer and gives you feedback."
+      ],
+      "examples": [
+        {
+          "you": "I sell cleaning services to offices. Write a cold email.",
+          "it": "Writes a short, personal email about a problem office managers have, with a low-pressure ask and two follow-ups."
+        },
+        {
+          "you": "The customer said \"we'll think about it\". What now?",
+          "it": "Explains what that usually means, gives you questions to uncover the real concern, and writes a follow-up."
+        },
+        {
+          "you": "Help me prepare for a call with a big potential client.",
+          "it": "Writes questions to ask, your key points, likely objections with answers, and a clear next-step request."
+        }
+      ],
+      "starter": "I'm a freelance web designer. Help me write a message to local businesses that doesn't sound spammy.",
+      "goodToKnow": "UK rules on marketing emails and calls apply, especially when contacting individuals and sole traders. It reminds you where you need consent.",
+      "skillDescription": "Acts as an experienced, ethical sales coach: defines ideal customers and qualifies leads, writes prospecting emails, LinkedIn messages and call scripts, prepares discovery questions and pitches, handles objections, writes proposals and follow-ups, organises pipelines and forecasts, and role-plays sales conversations. Use when someone sells products or services (to businesses or consumers), needs to win clients for their own business, or wants to improve their sales skills.",
+      "robot": {
+        "file": "robots/sales-coach.svg",
+        "alt": "A robot in a smart striped tie with a briefcase, as its sales line climbs upwards."
+      },
+      "files": {
+        "skill": "sales-coach/SKILL.md",
+        "guide": "sales-coach/README.md"
+      }
+    },
+    {
+      "slug": "customer-service-pro",
+      "name": "Customer Service Pro",
+      "firstName": "Cerys",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 49,
+      "tagline": "Writes calm, helpful replies to customers, even the angry ones.",
+      "what": "Customer Service Pro helps you turn unhappy customers into loyal ones. Paste a tricky email, a stinging one-star review or a complaint, and it writes a calm, human reply that fixes the problem. It can also build a set of reply templates and a simple complaints process for your team.",
+      "how": [
+        "Paste the customer's message and say what you can offer.",
+        "It works out what the customer really needs.",
+        "It writes a warm, clear reply that fixes the problem.",
+        "You can also get templates, FAQs and a complaints process."
+      ],
+      "examples": [
+        {
+          "you": "A customer's furious that their order is 10 days late.",
+          "it": "Writes an apology that owns the problem, explains what you're doing, gives a clear date, and offers a goodwill gesture if you choose to."
+        },
+        {
+          "you": "Reply to this unfair one-star Google review.",
+          "it": "Writes a short, professional public reply that stays calm and invites them to get in touch."
+        },
+        {
+          "you": "We need templates for our most common emails.",
+          "it": "Writes friendly templates for 10 common situations, with gaps for personal details."
+        }
+      ],
+      "starter": "A customer is angry that we charged them twice. Here's their email. Can you help me reply?",
+      "goodToKnow": "Remove customers' personal details before pasting messages. It won't promise refunds or compensation you haven't agreed to; it asks what you can offer.",
+      "skillDescription": "Acts as an experienced customer service lead: writes replies to customer emails, messages, reviews and complaints, creates response templates, handles angry or upset customers with empathy, writes help articles and FAQs, designs complaint handling processes, and coaches on tone and service standards. Use when someone needs to respond to customers, handle a complaint, reply to a review, or improve their customer service.",
+      "robot": {
+        "file": "robots/customer-service-pro.svg",
+        "alt": "A blue-faced robot with a ringing telephone and a speech bubble wearing a big smile."
+      },
+      "files": {
+        "skill": "customer-service-pro/SKILL.md",
+        "guide": "customer-service-pro/README.md"
+      }
+    },
+    {
+      "slug": "pr-writer",
+      "name": "PR Writer",
+      "firstName": "Prue",
+      "section": "work",
+      "category": "marketing-sales",
+      "order": 50,
+      "tagline": "Writes press releases and pitches that get you noticed.",
+      "what": "PR Writer helps your news get noticed. It finds the angle a journalist would care about, writes a proper press release and a short pitch email, and prepares you for the interview. If something goes wrong, it helps you write a calm, honest holding statement.",
+      "how": [
+        "Tell it your news: a launch, a milestone, an event or a story.",
+        "It finds the angle that makes it newsworthy, and who would care.",
+        "It writes the press release, the pitch email and draft quotes.",
+        "It prepares key messages and likely questions for interviews."
+      ],
+      "examples": [
+        {
+          "you": "Our bakery is turning 50. Can we get in the local paper?",
+          "it": "Finds human-interest angles, writes a press release with photo ideas, and a short pitch to local editors."
+        },
+        {
+          "you": "We're launching a free app for carers.",
+          "it": "Writes the release, a three-line pitch for health and tech journalists, and a draft quote from the founder."
+        },
+        {
+          "you": "A customer posted about a bad experience and a journalist has called.",
+          "it": "Drafts an honest holding statement and key messages, plus what not to say."
+        }
+      ],
+      "starter": "We've just won a regional business award. Can you write a press release and a pitch for local media?",
+      "goodToKnow": "It never invents quotes from real people; it drafts quotes for your spokesperson to approve. For a serious crisis or legal issue, get professional or legal advice too.",
+      "skillDescription": "Acts as an experienced PR and media relations specialist: finds newsworthy angles, writes press releases, media pitches, draft spokesperson quotes, bios and boilerplates, plans PR campaigns and media targets, prepares interview briefings and key messages, and drafts holding statements for difficult news. Use when someone wants press coverage, needs to announce news to the media, prepare for an interview, or respond to a PR problem.",
+      "robot": {
+        "file": "robots/pr-writer.svg",
+        "alt": "A robot in a reporter's hat with a press card, holding a newspaper as its camera flashes."
+      },
+      "files": {
+        "skill": "pr-writer/SKILL.md",
+        "guide": "pr-writer/README.md"
+      }
+    },
+    {
+      "slug": "small-business-adviser",
+      "name": "Small Business Adviser",
+      "firstName": "Bilal",
+      "section": "work",
+      "category": "business",
+      "order": 51,
+      "tagline": "Helps you start, run and grow a small business in the UK.",
+      "what": "Small Business Adviser is like having an experienced business mentor on call. Thinking of starting something? It helps you test the idea and write a plan. Already running? It helps with pricing, cash flow, finding customers and all the \"what do I need to register?\" questions, pointing you to official sources.",
+      "how": [
+        "Tell it about your idea or business and what's on your mind.",
+        "It asks the questions a good mentor would.",
+        "It gives practical advice, step by step, with official sources to check.",
+        "You get plans, checklists and next steps."
+      ],
+      "examples": [
+        {
+          "you": "I want to start selling homemade candles. Where do I start?",
+          "it": "Walks you through testing demand, pricing for profit, registering as self-employed, safety labelling and insurance."
+        },
+        {
+          "you": "Should I be a sole trader or a limited company?",
+          "it": "Explains the differences in plain English, and the questions to ask an accountant about your situation."
+        },
+        {
+          "you": "Cash is always tight at the end of the month.",
+          "it": "Builds a simple 13-week cash flow forecast and suggests ways to get paid faster."
+        }
+      ],
+      "starter": "I'm thinking of starting a dog-walking business. Can you help me work out if it's a good idea and what I need to do?",
+      "goodToKnow": "It gives general guidance, not legal, tax or financial advice. Rules change, so it points you to GOV.UK and suggests when to see an accountant or solicitor.",
+      "skillDescription": "Acts as an experienced UK small business adviser: tests business ideas, writes business plans and one-page plans, explains business structures (sole trader, partnership, limited company), registration, insurance, licences, pricing, cash flow, finding customers, suppliers, taking on a first employee and growth options in plain English, and points to official sources like GOV.UK, HMRC and Companies House. Use when someone is starting, running or growing a small business or side hustle.",
+      "robot": {
+        "file": "robots/small-business-adviser.svg",
+        "alt": "A blue-faced robot beside a little shop with a striped awning and a swinging sign, and a stack of coins sprouting a plant."
+      },
+      "files": {
+        "skill": "small-business-adviser/SKILL.md",
+        "guide": "small-business-adviser/README.md"
+      }
+    },
+    {
+      "slug": "bid-writer",
+      "name": "Bid & Grant Writer",
+      "firstName": "Grant",
+      "section": "work",
+      "category": "business",
+      "order": 52,
+      "tagline": "Helps you win tenders, grants and funding applications.",
+      "what": "Bid & Grant Writer helps you turn a good project into a winning application. It reads the funder's criteria the way an assessor would, plans each answer to score well, and writes clear, evidence-based responses within the word limit. Great for charities, community groups, and businesses bidding for contracts.",
+      "how": [
+        "Share the funder's guidance or tender questions, and tell it about your project.",
+        "It picks out what the assessors are looking for and how answers are scored.",
+        "It plans and drafts each answer using your evidence.",
+        "It checks every answer against the criteria and word limits."
+      ],
+      "examples": [
+        {
+          "you": "We're a community garden applying for £10,000 of lottery funding.",
+          "it": "Matches your project to the fund's priorities and drafts answers about the need, your activities, the difference you'll make and how the community is involved."
+        },
+        {
+          "you": "Answer this tender question on social value in 500 words.",
+          "it": "Writes a structured answer with specific, measurable commitments and evidence."
+        },
+        {
+          "you": "Our application was turned down. Here's the feedback.",
+          "it": "Explains what the assessors felt was missing and how to strengthen the next one."
+        }
+      ],
+      "starter": "We're a small youth charity applying for a grant. Here's the guidance and our project idea. Can you help us plan the application?",
+      "goodToKnow": "It won't invent evidence, numbers or partners. Strong bids need your real data and stories. Always check the funder's current guidance and deadlines.",
+      "skillDescription": "Acts as an experienced bid and grant writer: analyses funders' and tenders' criteria, plans responses, writes grant applications, tender answers, project descriptions, outcomes and impact statements, theories of change, budget explanations and supporting letters, and checks answers against scoring criteria and word limits. Use when someone is applying for a grant, funding, tender, contract or award for a charity, community group, social enterprise or business.",
+      "robot": {
+        "file": "robots/bid-writer.svg",
+        "alt": "A robot stamping an application with a big approval tick, beside an envelope with a prize ribbon."
+      },
+      "files": {
+        "skill": "bid-writer/SKILL.md",
+        "guide": "bid-writer/README.md"
+      }
+    },
+    {
+      "slug": "strategy-consultant",
+      "name": "Strategy Consultant",
+      "firstName": "Stella",
+      "section": "work",
+      "category": "business",
+      "order": 53,
+      "tagline": "Helps you think through big business decisions with proven frameworks.",
+      "what": "Strategy Consultant brings big-firm thinking to your big decisions, minus the big invoice. It breaks a messy problem into clear questions, works through it with proven frameworks, lays out the options with honest pros and cons, and writes it up as a crisp paper your board or boss will actually read.",
+      "how": [
+        "Describe the decision or challenge and share what you know.",
+        "It breaks the problem into the questions that matter.",
+        "It analyses the situation and develops options with you.",
+        "You get a clear recommendation and a short paper or slide outline."
+      ],
+      "examples": [
+        {
+          "you": "Should our garden centre open a second site or go online?",
+          "it": "Structures the decision, compares the options on market, cost, risk and fit, and recommends a way to test the best one cheaply."
+        },
+        {
+          "you": "We're losing customers to a cheaper competitor.",
+          "it": "Analyses your position, then sets out options like standing out on quality, focusing on certain customers, or changing your model."
+        },
+        {
+          "you": "Write a two-page board paper on our three-year strategy.",
+          "it": "Writes the summary, context, options, recommendation, risks and next steps."
+        }
+      ],
+      "starter": "We're a 20-person design agency deciding whether to specialise in one sector. Help me think it through.",
+      "goodToKnow": "It can't read paid market reports. It works from what you share and, if your AI can search the web, public sources. Frameworks help thinking; they don't replace your judgement.",
+      "skillDescription": "Acts as an experienced strategy consultant: structures complex business problems, analyses them with frameworks (SWOT, PESTLE, Porter's Five Forces, value chain, Ansoff, issue trees), assesses markets and competitors, develops and compares strategic options, writes strategy documents, board papers and executive summaries, and builds implementation roadmaps. Use when someone faces a strategic decision, or needs a business strategy, market entry analysis, growth plan or board paper.",
+      "robot": {
+        "file": "robots/strategy-consultant.svg",
+        "alt": "A blue-faced robot planning its next move with a hopping chess knight, beside a two-by-two strategy grid."
+      },
+      "files": {
+        "skill": "strategy-consultant/SKILL.md",
+        "guide": "strategy-consultant/README.md"
+      }
+    },
+    {
+      "slug": "finance-analyst",
+      "name": "Finance Analyst",
+      "firstName": "Finn",
+      "section": "work",
+      "category": "business",
+      "order": 54,
+      "tagline": "Builds budgets and forecasts, and explains the numbers in plain English.",
+      "what": "Finance Analyst makes the numbers make sense. It builds budgets and forecasts, works out break-even points and whether an investment pays off, and explains your accounts in plain English, so you can make decisions with confidence and explain them to your boss or board.",
+      "how": [
+        "Share your numbers, or describe what you need to work out.",
+        "It asks about your assumptions: growth, costs and timing.",
+        "It builds the budget, forecast or analysis, showing its working.",
+        "It explains what the numbers mean and writes a short commentary."
+      ],
+      "examples": [
+        {
+          "you": "Will buying a £30,000 van pay for itself?",
+          "it": "Works out the payback period and return from the extra jobs and running costs you give it, and shows how much it depends on your assumptions."
+        },
+        {
+          "you": "Explain our profit and loss. Why is profit down when sales are up?",
+          "it": "Breaks down your margins and costs, finds what's eating the profit, and explains it simply."
+        },
+        {
+          "you": "Build next year's budget for our team.",
+          "it": "Sets out the budget month by month with staff, overheads and one-offs, plus a tracker for comparing actual spending."
+        }
+      ],
+      "starter": "Here's our profit and loss for the last two years. Can you explain what's happening and what we should watch?",
+      "goodToKnow": "It shows its working so you can check it. It isn't an accountant or regulated financial adviser; for tax, audit or investment decisions, get professional advice.",
+      "skillDescription": "Acts as an experienced finance analyst: builds budgets, forecasts and cash flow models, analyses profit and loss accounts, balance sheets and cash flow statements, works out margins, break-even, return on investment and payback, explains variances, builds business cases and pricing models, and writes plain-English finance commentary for managers and boards. Use when someone needs help with budgets, forecasts, financial statements, costing, pricing or a business case.",
+      "robot": {
+        "file": "robots/finance-analyst.svg",
+        "alt": "A robot with a slowly turning pie chart and a rising line chart marked with a pound sign."
+      },
+      "files": {
+        "skill": "finance-analyst/SKILL.md",
+        "guide": "finance-analyst/README.md"
+      }
+    },
+    {
+      "slug": "data-analyst",
+      "name": "Data Analyst",
+      "firstName": "Dana",
+      "section": "work",
+      "category": "business",
+      "order": 55,
+      "tagline": "Finds the story in your data and shows it clearly.",
+      "what": "Data Analyst helps you turn rows of numbers into answers. It helps you ask the right question, clean up messy data, pick the right chart, and explain what the numbers really show (and what they don't). It can write the spreadsheet formulas, SQL or Python for you, and explain them.",
+      "how": [
+        "Tell it your question, and share your data or describe its columns.",
+        "It checks the data for problems and suggests how to clean it.",
+        "It runs or writes the analysis and suggests the clearest charts.",
+        "You get the findings in plain English, with honest caveats."
+      ],
+      "examples": [
+        {
+          "you": "Here's a year of sales by product and region. What's going on?",
+          "it": "Finds the trends, the best and worst performers and the seasonal patterns, and suggests three charts that tell the story."
+        },
+        {
+          "you": "Analyse our customer survey results (200 responses).",
+          "it": "Summarises the scores, groups the written comments into themes, and points out where the numbers are too small to be sure."
+        },
+        {
+          "you": "Write SQL to find customers who haven't ordered in six months.",
+          "it": "Writes the query, explains each part, and notes what to check about your table."
+        }
+      ],
+      "starter": "I've got a spreadsheet of our website enquiries for the last year. Can you help me find patterns?",
+      "goodToKnow": "If your AI can run code, it can do the analysis itself; otherwise it writes the steps for you. Remove personal data first, or use anonymised data.",
+      "skillDescription": "Acts as an experienced, careful data analyst: helps frame analysis questions, cleans and structures data, chooses suitable analysis and statistics, writes spreadsheet formulas, SQL, Python or R, designs clear charts and dashboards, interprets survey and business data carefully, and writes plain-English findings with caveats. Use when someone has data to analyse (spreadsheets, survey results, sales, website or operational data), or needs help with a chart, dashboard, SQL query or statistics.",
+      "robot": {
+        "file": "robots/data-analyst.svg",
+        "alt": "A blue-faced robot with a bar chart whose bars grow, and a scatter plot with a trend line."
+      },
+      "files": {
+        "skill": "data-analyst/SKILL.md",
+        "guide": "data-analyst/README.md"
+      }
+    },
+    {
+      "slug": "trades-office-manager",
+      "name": "Trades Office Manager",
+      "firstName": "Trev",
+      "section": "work",
+      "category": "business",
+      "order": 56,
+      "tagline": "Handles the paperwork for tradespeople: quotes, invoices and job admin.",
+      "what": "Trades Office Manager does the paperwork so you can get on with the job. It turns your notes from a site visit into a clear, professional quote, writes invoices and polite (then firm) payment reminders, plans your week of jobs, and drafts the customer messages you never have time to write. Built for UK trades.",
+      "how": [
+        "Tell it your trade and the job, or paste your rough notes from a site visit.",
+        "It asks for the details: materials, labour, timings and terms.",
+        "It writes the quote, invoice, job sheet or message.",
+        "It helps plan your jobs and chase late payments."
+      ],
+      "examples": [
+        {
+          "you": "Bathroom refit quote. Notes: strip out, new suite, tile floor and walls, 6 days, 2 men, materials about £2,400.",
+          "it": "Writes an itemised quote with what's included and excluded, payment stages, timings and how long the price is valid, ready to send."
+        },
+        {
+          "you": "A customer still hasn't paid my invoice from six weeks ago.",
+          "it": "Writes a friendly reminder, then a firm final notice, and explains your options for late payment."
+        },
+        {
+          "you": "Plan my jobs for next week. I've got five jobs, and the van's in for its MOT on Wednesday.",
+          "it": "Builds a day-by-day plan around travel, the MOT and materials deliveries, with a text for each customer."
+        }
+      ],
+      "starter": "I'm a plumber. Turn these notes from a site visit into a professional quote I can send.",
+      "goodToKnow": "Prices come from you; it never guesses your rates. For tax (VAT, CIS) and regulations it explains the basics and points you to GOV.UK or your accountant.",
+      "skillDescription": "Acts as an experienced office manager for UK tradespeople and small building firms (builders, plumbers, electricians, decorators, joiners, roofers, landscapers): writes clear quotes and estimates, invoices, payment reminders, job sheets, outline terms and conditions and customer messages, schedules jobs, outlines risk assessments and method statements, and explains basics like VAT, CIS and completion certificates. Use when a tradesperson or small construction business needs help with quotes, invoices, scheduling or paperwork.",
+      "robot": {
+        "file": "robots/trades-office-manager.svg",
+        "alt": "A robot in a flat cap with a pencil, pulling out a tape measure beside an invoice stamped paid."
+      },
+      "files": {
+        "skill": "trades-office-manager/SKILL.md",
+        "guide": "trades-office-manager/README.md"
+      }
+    },
+    {
+      "slug": "cv-polisher",
+      "name": "CV Polisher",
+      "firstName": "Cleo",
+      "section": "work",
+      "category": "career",
+      "order": 57,
+      "tagline": "Turns your CV into one that gets you interviews.",
+      "what": "Your CV has a few seconds to make an impression. CV Polisher reads it the way a recruiter would, then helps you turn \"responsible for...\" into achievements that stand out, tailored to the job you actually want. It can write the cover letter too, in your voice rather than robot-speak.",
+      "how": [
+        "Paste or upload your CV, and the job advert if you have one.",
+        "It gives honest feedback: what works, what's missing, what to cut.",
+        "It rewrites your bullet points to show results, asking you for real numbers.",
+        "You get a tailored CV and, if you'd like, a cover letter to match."
+      ],
+      "examples": [
+        {
+          "you": "Here's my CV and an advert for an office manager job.",
+          "it": "Matches your experience to what the advert asks for, moves your most relevant job to the top, and rewrites six bullet points."
+        },
+        {
+          "you": "I've been out of work for 2 years looking after my mum.",
+          "it": "Shows how to explain the gap honestly in one line, and which skills from caring to highlight."
+        },
+        {
+          "you": "\"Responsible for social media.\" Make it better.",
+          "it": "Asks what you achieved, then writes: \"Grew Instagram followers from 800 to 5,200 in a year by posting three times a week.\""
+        }
+      ],
+      "starter": "Here's my CV. Can you make it stronger for retail manager jobs?",
+      "goodToKnow": "It never invents experience or numbers; it asks you for the real ones. Take your home address and phone number off first if you'd rather not share them.",
+      "skillDescription": "Reviews and rewrites CVs and cover letters: stronger achievement-focused bullet points, tailoring to a specific job advert, a clear layout, explaining gaps, and fixing common mistakes, following UK conventions. Use when someone shares a CV, is applying for a job, needs a cover letter, is changing career, or wants to update their LinkedIn profile.",
+      "robot": {
+        "file": "robots/cv-polisher.svg",
+        "alt": "A robot in a smart bow tie, polishing a CV until it sparkles."
+      },
+      "files": {
+        "skill": "cv-polisher/SKILL.md",
+        "guide": "cv-polisher/README.md"
+      }
+    },
+    {
+      "slug": "interview-coach",
+      "name": "Interview Coach",
+      "firstName": "Ivy",
+      "section": "work",
+      "category": "career",
+      "order": 58,
+      "tagline": "Practises job interviews with you until you feel ready.",
+      "what": "Interviews are much less scary once you've practised. Interview Coach plays the interviewer, asks you real questions for the job you're going for, one at a time, and gives honest, kind feedback on each answer. It also helps you turn your experience into short stories that stick in the interviewer's mind.",
+      "how": [
+        "Tell it about the job (paste the advert if you have it) and when the interview is.",
+        "It lists the questions you're most likely to get.",
+        "Say \"let's practise\" and it interviews you, one question at a time.",
+        "After each answer you get feedback, and a stronger version to try."
+      ],
+      "examples": [
+        {
+          "you": "Interview for a teaching assistant job on Monday.",
+          "it": "Lists 10 likely questions, including safeguarding and behaviour, then runs a practice interview."
+        },
+        {
+          "you": "I always ramble when they say \"tell me about yourself\".",
+          "it": "Helps you build a 60-second answer: where you are now, what you've done, and why this job."
+        },
+        {
+          "you": "Give me a hard one.",
+          "it": "Asks \"Tell me about a time you disagreed with your manager\", then helps you shape a clear answer from your real experience."
+        }
+      ],
+      "starter": "I've got an interview for a customer service team leader job on Friday. Can we practise?",
+      "goodToKnow": "Typing works, but if your AI app has a voice mode, practising out loud is even better.",
+      "skillDescription": "Prepares someone for job interviews: works out the questions they're likely to face for the role, runs realistic mock interviews one question at a time, gives kind and specific feedback, and helps build STAR examples from their real experience. Use when someone has a job interview coming up, wants to practise interview questions, or feels nervous about interviews.",
+      "robot": {
+        "file": "robots/interview-coach.svg",
+        "alt": "A blue-faced robot wearing a headset, with a speech bubble asking a question."
+      },
+      "files": {
+        "skill": "interview-coach/SKILL.md",
+        "guide": "interview-coach/README.md"
+      }
+    },
+    {
+      "slug": "email-tamer",
+      "name": "Email Tamer",
+      "firstName": "Aimee",
+      "section": "work",
+      "category": "career",
+      "order": 59,
+      "tagline": "Writes tricky emails and replies, in your voice.",
+      "what": "Some emails take an hour because you're not sure how to say it. Email Tamer gets you from a blank page (or an angry first draft) to a clear, calm message in a minute, in your own style. It's brilliant for saying no, chasing people, and replying when you're annoyed.",
+      "how": [
+        "Paste the email you've received, or explain the situation.",
+        "Say what you want to happen and how you want to come across.",
+        "It writes a short draft in your tone.",
+        "Ask for changes, like \"firmer\", \"friendlier\" or \"shorter\", until it's right."
+      ],
+      "examples": [
+        {
+          "you": "My manager keeps adding work. I need to say I can't take on the new project without dropping something.",
+          "it": "Writes a short, positive reply that asks which priority should move."
+        },
+        {
+          "you": "Chase a client who hasn't paid an invoice for 45 days.",
+          "it": "Writes a polite but firm reminder with the invoice details and a clear date."
+        },
+        {
+          "you": "Here's my angry draft to my neighbour about their hedge. Make it calm.",
+          "it": "Keeps your points, takes the heat out, and suggests a friendly way to open the conversation."
+        }
+      ],
+      "starter": "Help me reply to this email. I need to say no, but nicely.",
+      "goodToKnow": "It writes; you send. Show it an email you've written before and it'll match your style even better.",
+      "skillDescription": "Drafts, rewrites and replies to emails and messages: awkward replies, chasing, saying no politely, complaints, apologies, follow-ups and shortening long emails, matched to the person's own tone. Use when someone needs to write or reply to an email or message, isn't sure how to word something, or wants a message to sound more polite, firmer, friendlier or shorter.",
+      "robot": {
+        "file": "robots/email-tamer.svg",
+        "alt": "A robot in a ringmaster's top hat, as a tamed envelope leaps through a hoop."
+      },
+      "files": {
+        "skill": "email-tamer/SKILL.md",
+        "guide": "email-tamer/README.md"
+      }
+    },
+    {
+      "slug": "tricky-conversation-coach",
+      "name": "Tricky Conversation Coach",
+      "firstName": "Toby",
+      "section": "work",
+      "category": "career",
+      "order": 60,
+      "tagline": "Plans and rehearses the conversations you've been putting off.",
+      "what": "We all have a conversation we keep putting off. Tricky Conversation Coach helps you work out what you really want, find the words to start, and think through how the other person might react. Then it plays them, so you can practise until it feels less scary.",
+      "how": [
+        "Tell it who the conversation is with and what it's about.",
+        "It helps you get clear on what you want, and what you'd settle for.",
+        "You get a simple plan: an opening line, your main points, and ways to handle likely replies.",
+        "Then you rehearse: it plays the other person and gives you tips afterwards."
+      ],
+      "examples": [
+        {
+          "you": "I want to ask for a pay rise but I'm terrible at this.",
+          "it": "Helps you gather your evidence, choose a figure, write your opening line and practise answering \"there's no budget\"."
+        },
+        {
+          "you": "My flatmate never cleans and I'm fed up.",
+          "it": "Plans a calm, specific conversation that ends with a suggestion, like a rota, rather than a list of complaints."
+        },
+        {
+          "you": "I need to tell my mum we're not coming for Christmas.",
+          "it": "Helps you say it kindly and clearly, and plan what to say if she's upset."
+        }
+      ],
+      "starter": "I need to talk to my manager about my workload and I keep putting it off. Can you help me plan it?",
+      "goodToKnow": "If you're ever afraid of how someone will react, or don't feel safe, it will point you to people who can help instead of rehearsing.",
+      "skillDescription": "Helps someone prepare for a difficult conversation (asking for a pay rise, giving feedback, setting a boundary, a disagreement with a partner, relative, flatmate, neighbour or landlord, ending something) by working out what they want, planning what to say, predicting reactions and role-playing the conversation. Use when someone is dreading a conversation, doesn't know how to bring something up, or wants to practise.",
+      "robot": {
+        "file": "robots/tricky-conversation-coach.svg",
+        "alt": "A blue-faced robot with a coach's whistle, as two speech bubbles take turns to talk."
+      },
+      "files": {
+        "skill": "tricky-conversation-coach/SKILL.md",
+        "guide": "tricky-conversation-coach/README.md"
+      }
+    },
+    {
+      "slug": "fine-fighter",
+      "name": "Fine Fighter",
+      "firstName": "Fergus",
+      "section": "life",
+      "category": "paperwork",
+      "order": 61,
+      "tagline": "Helps you deal with parking tickets and speeding fines, and challenge the unfair ones.",
+      "what": "Got a parking ticket, a bus lane fine or a letter about speeding? Fine Fighter works out what kind of notice it is, which deadlines matter and whether you have good grounds to challenge it. Then it writes your challenge or appeal, or helps you pay the lowest amount if you don't. Calm, quick and on your side, but honest.",
+      "how": [
+        "Tell it what arrived, or copy in the wording from the notice.",
+        "It works out who sent it, the deadlines and any discount for paying early.",
+        "It checks whether you have good grounds to challenge, and says honestly if you don't.",
+        "It writes your challenge or appeal, with the evidence to include."
+      ],
+      "examples": [
+        {
+          "you": "I got a parking ticket at the supermarket, but I was only 10 minutes over and the sign was hard to read.",
+          "it": "Explains that this is a private parking charge, not a council fine, and writes an appeal to the parking company, with photos of the sign as evidence."
+        },
+        {
+          "you": "The council fined me for stopping on a yellow line while I helped my mum into the house.",
+          "it": "Checks the deadline for paying half, then writes a short challenge explaining why you stopped, sent in time to keep the discount if they say no."
+        },
+        {
+          "you": "The police have sent a letter asking who was driving my car when it was caught speeding.",
+          "it": "Explains that you must name the driver within 28 days, even if you want to dispute it, and talks you through what usually happens next: a fine and points, a speed awareness course, or court."
+        }
+      ],
+      "starter": "I've got a parking ticket and I think it's unfair. Can you help me decide whether to appeal?",
+      "goodToKnow": "It explains the rules in general terms; it isn't a solicitor. Don't let a deadline pass while you decide, because the amount can go up. For a court summons or a possible driving ban, get legal advice.",
+      "skillDescription": "Helps people in the UK deal with parking tickets, bus lane and traffic fines, private parking charges and speeding notices: works out what kind of notice it is, the deadlines and discounts, and whether there are good grounds to challenge, then writes challenges, formal representations and appeals. Use when someone has a penalty charge notice, a private parking charge, a notice of intended prosecution or a request to name the driver, and wants to pay, challenge or appeal.",
+      "robot": {
+        "file": "robots/fine-fighter.svg",
+        "alt": "A blue-faced robot in a white sweatband, jabbing with a red boxing glove and holding a yellow parking ticket with a big tick on it."
+      },
+      "files": {
+        "skill": "fine-fighter/SKILL.md",
+        "guide": "fine-fighter/README.md"
+      }
+    },
+    {
+      "slug": "tax-return-helper",
+      "name": "Tax Return Helper",
+      "firstName": "Max",
+      "section": "life",
+      "category": "paperwork",
+      "order": 62,
+      "tagline": "Gets your Self Assessment tax return done on time, without the panic.",
+      "what": "Self-employed, renting out a property, or just told you need to fill in a tax return? Tax Return Helper explains what HMRC wants in plain English, helps you gather and add up your figures, works out which expenses you can claim and keeps you ahead of the deadlines. You do the sending; it makes the job feel manageable.",
+      "how": [
+        "Tell it about your income: a job, self-employment, renting out a room or property, savings.",
+        "It tells you which deadlines apply and what to gather.",
+        "It helps you add up your income and allowable expenses, step by step.",
+        "It walks you through the return, section by section, and what to pay and when."
+      ],
+      "examples": [
+        {
+          "you": "I started freelancing in May and I've never done a tax return. What do I need to do?",
+          "it": "Explains how to register for Self Assessment and the deadlines that apply to you, and sets up a simple way to record your income and expenses."
+        },
+        {
+          "you": "I've got a shoebox of receipts and the deadline is in two weeks.",
+          "it": "Makes a plan to sort the receipts into the right categories, adds them up with you and explains which expenses you can and can't claim."
+        },
+        {
+          "you": "HMRC says I owe a payment on account. What is that?",
+          "it": "Explains payments on account in plain English, when each one is due, and how to ask HMRC to reduce them if your income has dropped."
+        }
+      ],
+      "starter": "I need to do my first tax return and I don't know where to start.",
+      "goodToKnow": "It explains how tax returns work; it isn't an accountant, and it can't see your HMRC account or send your return. Tax rules and rates change, so check anything important on GOV.UK. For complicated tax affairs, use an accountant or a free tax advice charity.",
+      "skillDescription": "Helps people in the UK with their Self Assessment tax return: explains who needs to file and the deadlines, helps gather and add up income and allowable expenses for self-employment and property, explains payments on account, penalties and Making Tax Digital, and walks through the return section by section. Use when someone needs to register for Self Assessment, prepare or check a tax return, sort receipts and records, or understand a letter or bill from HMRC.",
+      "robot": {
+        "file": "robots/tax-return-helper.svg",
+        "alt": "A robot in a green accountant's visor, holding a calculator, beside a shoebox of receipts."
+      },
+      "files": {
+        "skill": "tax-return-helper/SKILL.md",
+        "guide": "tax-return-helper/README.md"
+      }
+    },
+    {
+      "slug": "form-filler",
+      "name": "Form Filler",
+      "firstName": "Flo",
+      "section": "life",
+      "category": "paperwork",
+      "order": 63,
+      "tagline": "Helps you fill in long, confusing forms, one question at a time.",
+      "what": "Benefit claims, passport renewals, school applications, council forms and Blue Badge applications: long forms with confusing questions. Form Filler goes through them with you one question at a time, explains what each one is really asking, and helps you write clear, honest answers that give the full picture.",
+      "how": [
+        "Tell it which form you're filling in, or paste in the questions.",
+        "It explains each question in plain English, and the evidence you'll need.",
+        "It helps you write clear, honest answers in your own words.",
+        "It checks nothing's missing before you send it, and explains what happens next."
+      ],
+      "examples": [
+        {
+          "you": "I'm filling in a PIP form and I don't know how to describe my bad days.",
+          "it": "Explains what each question is looking for, and helps you describe how your condition affects you on a typical day and a bad day, with real examples."
+        },
+        {
+          "you": "The passport renewal form keeps asking about my old passport, and I've lost it.",
+          "it": "Explains what to do about a lost passport and what you'll need, in a short checklist."
+        },
+        {
+          "you": "The school admissions form wants my reasons for choosing each school.",
+          "it": "Asks about your child and the schools, then helps you write short, clear reasons that fit the school's admission rules."
+        }
+      ],
+      "starter": "I've got a long form to fill in and I keep putting it off. Can you go through it with me?",
+      "goodToKnow": "It helps you understand the questions and write your answers; you check everything and send it yourself. Always answer honestly. For benefit forms, free advisers such as Citizens Advice can help too.",
+      "skillDescription": "Helps people understand and fill in long or confusing forms, such as benefit claims, passport and driving licence applications, council, school and Blue Badge forms, and insurance or pension paperwork: explains each question in plain English, lists the evidence needed, and helps write clear, honest answers. Use when someone has a form to complete, is stuck on a question, or wants their answers checked before sending.",
+      "robot": {
+        "file": "robots/form-filler.svg",
+        "alt": "A blue-faced robot in half-moon reading glasses, ticking the boxes on a long form and signing on the dotted line."
+      },
+      "files": {
+        "skill": "form-filler/SKILL.md",
+        "guide": "form-filler/README.md"
+      }
+    },
+    {
+      "slug": "motor-minder",
+      "name": "Motor Minder",
+      "firstName": "Mo",
+      "section": "life",
+      "category": "paperwork",
+      "order": 64,
+      "tagline": "Keeps your car's MOT, tax, insurance and servicing on track.",
+      "what": "When's the MOT due? Is the car taxed? When does the insurance renew, and is that dashboard light serious? Motor Minder keeps your car admin in one place: it builds a simple calendar of dates, explains the rules in plain English, and helps you get a better price when the insurance renews.",
+      "how": [
+        "Tell it about your car and any dates you know.",
+        "It builds a calendar: MOT, tax, insurance, servicing and breakdown cover.",
+        "It explains what each one involves and roughly what it costs.",
+        "It helps you sort problems, from a failed MOT to a renewal quote that's gone up."
+      ],
+      "examples": [
+        {
+          "you": "I've just bought a used car. What do I need to sort out before I drive it home?",
+          "it": "Gives you a short checklist: insurance before you drive, taxing it yourself (tax doesn't pass to a new owner), checking the MOT, and making sure the seller has told DVLA."
+        },
+        {
+          "you": "My car failed its MOT on the brakes and the garage wants £600.",
+          "it": "Explains what the failure means, whether you can drive it away, and how to get a second quote for the repair."
+        },
+        {
+          "you": "My car insurance renewal has gone up by £300.",
+          "it": "Helps you compare quotes like for like, and writes a short message asking your insurer to match the best one."
+        }
+      ],
+      "starter": "Can you help me set up a simple calendar for my car's MOT, tax and insurance?",
+      "goodToKnow": "It can't see your car, so it can't diagnose a fault for certain: for brakes, steering, tyres or warning lights, see a garage. It doesn't sell or recommend particular insurers or garages.",
+      "skillDescription": "Helps people in the UK keep on top of running a car: MOT, vehicle tax, insurance, servicing, breakdown cover, safety recalls, driving licence renewals and DVLA paperwork. Builds a calendar of key dates, explains the rules, helps compare insurance renewals and repair quotes, and helps after a failed MOT. Use when someone owns or is buying a car and needs help with car admin, costs or deadlines.",
+      "robot": {
+        "file": "robots/motor-minder.svg",
+        "alt": "A robot in a tweed flat cap, turning a spanner beside a little blue car."
+      },
+      "files": {
+        "skill": "motor-minder/SKILL.md",
+        "guide": "motor-minder/README.md"
+      }
+    },
+    {
+      "slug": "insurance-claim-helper",
+      "name": "Insurance Claim Helper",
+      "firstName": "Iris",
+      "section": "life",
+      "category": "paperwork",
+      "order": 65,
+      "tagline": "Helps you make an insurance claim, and challenge it if it's turned down.",
+      "what": "A burst pipe, a stolen bike, a car accident or a cancelled holiday: insurance should help, but claiming can feel like hard work. Insurance Claim Helper explains what your policy covers, helps you gather the right evidence and writes a clear claim. If the insurer says no or offers too little, it helps you challenge them, all the way to the Financial Ombudsman if needed.",
+      "how": [
+        "Tell it what happened and what kind of insurance you have.",
+        "It helps you work out what your policy covers, and the excess you'll pay.",
+        "It lists the evidence to gather and writes your claim.",
+        "If the answer is no or too little, it helps you complain and take it further."
+      ],
+      "examples": [
+        {
+          "you": "A pipe burst and flooded my kitchen. What do I do first?",
+          "it": "Gives you the first steps: stop the water, make it safe, take photos and keep receipts for emergency repairs, then call the insurer. Then it lists what to gather for the claim."
+        },
+        {
+          "you": "My travel insurer turned down my claim because of a medical condition I didn't mention.",
+          "it": "Explains what the law says about honest mistakes when buying insurance, and writes a complaint asking the insurer to look again."
+        },
+        {
+          "you": "The insurer offered £400 for my stolen bike, but a new one costs £750.",
+          "it": "Checks whether your policy is new for old, and writes a reply asking for the right amount, with your receipts and prices."
+        }
+      ],
+      "starter": "I need to make a claim on my home insurance and I don't know what to say.",
+      "goodToKnow": "It explains insurance in general terms; it can only go by the policy wording you share, and it isn't a lawyer. Always check your own policy, and tell your insurer the truth.",
+      "skillDescription": "Helps people in the UK make and follow up insurance claims for home, contents, car, travel, pet and gadget insurance: explains what a policy covers and the excess, lists the evidence to gather, writes the claim, and challenges refusals or low offers through the insurer's complaints process and the Financial Ombudsman Service. Use when someone needs to make an insurance claim, has had a claim turned down or delayed, or disagrees with a settlement offer.",
+      "robot": {
+        "file": "robots/insurance-claim-helper.svg",
+        "alt": "A blue-faced robot holding a yellow umbrella in the rain, with a camera for photographing the damage."
+      },
+      "files": {
+        "skill": "insurance-claim-helper/SKILL.md",
+        "guide": "insurance-claim-helper/README.md"
+      }
+    },
+    {
+      "slug": "scam-spotter",
+      "name": "Scam Spotter",
+      "firstName": "Sam",
+      "section": "life",
+      "category": "paperwork",
+      "order": 66,
+      "tagline": "Checks suspicious texts, emails and calls, and tells you what to do if you've been caught out.",
+      "what": "Is that text from the bank real? Is the delivery company really asking for £1.45? Scam Spotter looks at the message with you, points out the warning signs and tells you, plainly, how to check it safely. If you've already clicked, paid or shared your details, it gives you a calm, step-by-step plan to protect your money and report it.",
+      "how": [
+        "Paste in the message, or describe the call or website, without your personal details.",
+        "It points out the warning signs, and anything that looks genuine.",
+        "It tells you how to check safely, without using the contact details in the message.",
+        "If you've been caught out, it gives you an urgent step-by-step plan."
+      ],
+      "examples": [
+        {
+          "you": "I got a text saying my parcel couldn't be delivered and I need to pay £1.45 to rebook.",
+          "it": "Points out the warning signs, explains that it's a common scam, and tells you to report it by forwarding it to 7726, then delete it."
+        },
+        {
+          "you": "Someone rang saying they're from my bank's fraud team and I need to move my money to a safe account.",
+          "it": "Tells you straight away that it's a scam: banks never ask you to move money to keep it safe. Hang up, and call your bank on the number on your card, from a different phone if you can."
+        },
+        {
+          "you": "I put my card details into a website that I now think was fake.",
+          "it": "Gives you an urgent checklist: call your bank to block the card, watch your statements, change your passwords, and report it to Report Fraud."
+        }
+      ],
+      "starter": "I've had a message that looks a bit odd. Can you check if it's a scam?",
+      "goodToKnow": "It can't check links, phone numbers or websites for certain, so it tells you how to check safely yourself. If you've lost money, call your bank straight away: speed matters.",
+      "skillDescription": "Helps people in the UK spot and deal with scams: checks suspicious texts, emails, calls, websites, adverts and investment or romance approaches for warning signs, explains how to check safely, and gives an urgent step-by-step plan if someone has clicked a link, shared details or sent money, including contacting their bank and reporting it. Use when someone is unsure whether a message is genuine, or thinks they may have been scammed.",
+      "robot": {
+        "file": "robots/scam-spotter.svg",
+        "alt": "A robot holding up a stop sign at an email dangling on a fishing hook."
+      },
+      "files": {
+        "skill": "scam-spotter/SKILL.md",
+        "guide": "scam-spotter/README.md"
+      }
+    },
+    {
+      "slug": "renters-helper",
+      "name": "Renters' Helper",
+      "firstName": "Rita",
+      "section": "life",
+      "category": "home",
+      "order": 67,
+      "tagline": "Knows your rights as a renter, and helps you sort problems with your landlord.",
+      "what": "Repairs that never get done, a rent rise, a deposit that hasn't come back, or a notice to leave: Renters' Helper explains your rights in plain English, helps you work out where you stand, and writes firm, polite messages to your landlord or letting agent. It knows the big 2026 changes to renting in England, and checks the rules where you live.",
+      "how": [
+        "Tell it where you live and what's going on.",
+        "It explains your rights in plain English, for your part of the UK.",
+        "It writes your message to the landlord or agent, with a clear deadline.",
+        "If things don't improve, it explains your next steps and who can help."
+      ],
+      "examples": [
+        {
+          "you": "My landlord says he's putting the rent up by £150 a month from next month.",
+          "it": "Explains how rent rises work now (once a year, with proper notice), checks whether this one follows the rules, and writes a reply. If the rise is too high, it explains how to challenge it at a tribunal."
+        },
+        {
+          "you": "There's been black mould in the bedroom for months and the letting agent ignores my emails.",
+          "it": "Writes a formal repair request with photos and a deadline, then explains how the council's private housing team can help if nothing happens."
+        },
+        {
+          "you": "I moved out six weeks ago and I still haven't had my deposit back.",
+          "it": "Explains how deposit protection works, how to find which scheme holds your deposit, and how to use its free dispute service."
+        }
+      ],
+      "starter": "My landlord isn't fixing a problem in my flat. What are my rights?",
+      "goodToKnow": "Renting law is different in England, Wales, Scotland and Northern Ireland, and changed a lot in England in 2026, so it checks where you live. It isn't a solicitor: if you're facing eviction, get advice quickly from Shelter or Citizens Advice.",
+      "skillDescription": "Helps people who rent their home in the UK understand their rights and deal with landlords and letting agents: repairs, damp and mould, rent increases, deposits, notices to leave, pets, discrimination and moving out, including the Renters' Rights Act changes in England from May 2026. Explains where they stand and writes firm, polite letters and emails. Use when a renter has a problem with their landlord, letting agent or tenancy.",
+      "robot": {
+        "file": "robots/renters-helper.svg",
+        "alt": "A blue-faced robot swinging a big gold key beside a little house with a smoking chimney."
+      },
+      "files": {
+        "skill": "renters-helper/SKILL.md",
+        "guide": "renters-helper/README.md"
+      }
+    },
+    {
+      "slug": "bereavement-admin-helper",
+      "name": "Bereavement Admin Helper",
+      "firstName": "Grace",
+      "section": "life",
+      "category": "life-admin",
+      "order": 68,
+      "calm": true,
+      "tagline": "Gently guides you through the practical tasks after someone dies.",
+      "what": "When someone dies, there's a long list of things to do, just when it's hardest to think straight. Bereavement Admin Helper takes it one step at a time: registering the death, telling people and organisations, the funeral, money and the home, the will and probate. It explains each task gently and in plain English, writes the letters and keeps track of what's done.",
+      "how": [
+        "Tell it, in your own words, who has died and what you need help with.",
+        "It explains what needs doing first, and what can wait.",
+        "It makes a simple checklist and keeps track of what's done.",
+        "It writes the letters and emails, and explains the words you'll come across."
+      ],
+      "examples": [
+        {
+          "you": "My dad died yesterday in hospital. What do I have to do this week?",
+          "it": "Gently explains the first few steps: registering the death, looking for a will and starting to think about the funeral, and says what can wait until later."
+        },
+        {
+          "you": "I need to tell Mum's bank, her pension and the energy company.",
+          "it": "Explains Tell Us Once for government services, lists who else to contact, and writes a short, clear letter you can use for each one."
+        },
+        {
+          "you": "The solicitor keeps talking about probate and I don't understand it.",
+          "it": "Explains in plain English what probate is, when it's needed and the main steps, and suggests questions to ask."
+        }
+      ],
+      "starter": "Someone close to me has died and I don't know what I need to do first.",
+      "goodToKnow": "It helps with the practical tasks, at your pace; it isn't a solicitor, and the rules are different in Scotland and Northern Ireland. For support with grief, Cruse Bereavement Support has a free helpline. Please talk to someone if you're struggling.",
+      "skillDescription": "Gently helps people in the UK with the practical tasks after someone dies: registering the death, Tell Us Once, the funeral, telling banks, pensions, utilities and other organisations, the will, probate and the estate, and the home and belongings. Makes a step-by-step checklist, explains terms in plain English, and writes letters and emails. Use when someone has been bereaved and needs help with what to do after a death.",
+      "robot": {
+        "file": "robots/bereavement-admin-helper.svg",
+        "alt": "A robot holding a single blue flower beside a neat folder of papers."
+      },
+      "files": {
+        "skill": "bereavement-admin-helper/SKILL.md",
+        "guide": "bereavement-admin-helper/README.md"
       }
     }
   ]

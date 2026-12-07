@@ -1,0 +1,22 @@
+<svg class="robot robot--sales-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M120 96 V74" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle class="r-ping" cx="120" cy="62" r="8" fill="#ffffff"/>
+  <circle cx="120" cy="62" r="11" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414"/>
+    <circle cx="142" cy="122" r="8" fill="#141414"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M114 184 h12 l-2 8 h-8 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M116 192 h8 l6 26 l-10 10 l-10 -10 z" fill="#c15f3c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M114 204 l12 -6 M112 214 l16 -8" stroke="#f4b942" stroke-width="3" stroke-linecap="round"/>
+  <rect x="6" y="182" width="62" height="44" rx="6" fill="#e9b27c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M26 182 v-9 h22 v9" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M6 200 h62" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <rect x="33" y="195" width="10" height="10" rx="2" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M178 196 h58 M178 196 v-76" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path class="a-draw" pathLength="1" d="M182 186 L198 166 L210 174 L232 134" fill="none" stroke="#5fae7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 134 h10 v10" fill="none" stroke="#5fae7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="a-twinkle" style="animation-delay:0.5s"><path d="M202 100 l4.0 6.0 l6.0 4.0 l-6.0 4.0 l-4.0 6.0 l-4.0 -6.0 l-6.0 -4.0 l6.0 -4.0 z" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></g>
+</g></svg>

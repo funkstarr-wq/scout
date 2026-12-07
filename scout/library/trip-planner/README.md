@@ -1,4 +1,4 @@
-# Trip Planner
+# Tess the Trip Planner
 
 > Plans day-by-day trips that fit your pace and budget.
 

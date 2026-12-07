@@ -1,0 +1,16 @@
+<svg class="robot robot--team-leader-coach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot">
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <path d="M70 100 C70 74 170 74 170 100 Z" fill="#1d3a9c" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="66" y="92" width="108" height="10" rx="3" fill="#141414"/>
+  <path d="M74 104 Q120 122 166 104" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="120" cy="84" r="7" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g class="a-hop" style="animation-delay:0s"><path d="M18 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="18" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="6" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="13" cy="209" r="2.5" fill="#141414"/><circle cx="23" cy="209" r="2.5" fill="#141414"/></g><g class="a-hop" style="animation-delay:-0.45s"><path d="M46 207 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="46" cy="199" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="34" y="207" width="24" height="18" rx="7" fill="#2e5bd8" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="41" cy="215" r="2.5" fill="#ffffff"/><circle cx="51" cy="215" r="2.5" fill="#ffffff"/></g><g class="a-hop" style="animation-delay:-0.9s"><path d="M74 201 v-6" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="74" cy="193" r="3.5" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><rect x="62" y="201" width="24" height="18" rx="7" fill="#ffffff" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><circle cx="69" cy="209" r="2.5" fill="#141414"/><circle cx="79" cy="209" r="2.5" fill="#141414"/></g>
+  <path d="M222 88 V200" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g class="a-wiggle" style="--o:100% 50%"><path d="M222 90 L188 104 L222 118 Z" fill="#da7757" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <circle cx="222" cy="86" r="4" fill="#f4b942" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</g></svg>

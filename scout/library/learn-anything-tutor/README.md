@@ -1,4 +1,4 @@
-# Learn Anything Tutor
+# Luna the Learn Anything Tutor
 
 > A patient tutor for anything you're curious about.
 

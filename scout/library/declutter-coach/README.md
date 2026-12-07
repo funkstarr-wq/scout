@@ -1,4 +1,4 @@
-# Declutter Coach
+# Tilly the Declutter Coach
 
 > Clears the clutter one small step at a time, without the overwhelm.
 

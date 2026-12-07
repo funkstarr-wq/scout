@@ -7,8 +7,9 @@
   this agent's words from scout/library/agents.json, escaped, so the page reads
   fully without JavaScript and link previews show real text. The download and
   "Read the instructions" links work without JavaScript too; the copy buttons
-  and the "Watch it work" player are extras from /agents/library.js.
-  Nothing on this page calls an AI or sets cookies.
+  and the "Watch it work" player are extras from /agents/library.js. An agent
+  marked "calm" in agents.json (for sad or worrying jobs) gets data-calm, so its
+  page skips the confetti and jumping. Nothing on this page calls an AI or sets cookies.
   ============================================================================
 -->
 <html lang="en-GB">
@@ -42,7 +43,7 @@
 <script src="/agents/library.js" defer></script>
 </head>
 
-<body class="agent-page">
+<body class="agent-page"{{CALM}}>
 {{TOPBAR}}
 
 <main id="main">
@@ -54,7 +55,8 @@
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="/agents">Agent Library</a></li>
-            <li><a href="/agents#cat-{{CATEGORY_ID}}">{{CATEGORY}}</a></li>
+            <li><a href="/agents#{{SECTION_ID}}">{{SECTION}}</a></li>
+            <li><a href="/agents#{{CATEGORY_ID}}">{{CATEGORY}}</a></li>
           </ol>
         </nav>
         <h1 id="title">{{NAME_TITLE}}</h1>
@@ -141,6 +143,7 @@
       <h2 id="good-title">Good to know</h2>
       <p>{{GOOD_TO_KNOW}}</p>
       <p>AI can make mistakes, so check anything important. This is general help, not professional advice.</p>
+      {{AT_WORK}}
     </div>
   </section>
 

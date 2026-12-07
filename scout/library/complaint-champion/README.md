@@ -1,4 +1,4 @@
-# Complaint Champion
+# Connie the Complaint Champion
 
 > Writes firm, polite complaints that get results.
 

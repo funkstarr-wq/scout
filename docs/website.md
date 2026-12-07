@@ -31,10 +31,10 @@ finished, and the page reads the same without JavaScript.
 ## The Agent Library
 
 The **Agents** link in the top bar, the **Meet the Agent Library** section (after *See what Scout writes*:
-six of the library's robots, one from each category, and a **Browse all 24 agents** button) and the
-**Agent Library** link in the footer lead to `/agents`. The section's robots and the number of agents come from
-`scout/library/`, so they stay up to date by themselves. How the library works, and how to add or change
-an agent, is in [agent-library.md](agent-library.md).
+six of the library's robots, three from each section, and two buttons, **Everyday life** to `/agents#life`
+and **At work** to `/agents#work`) and the **Agent Library** link in the footer lead to the library. The
+section's robots, its buttons and the number of agents come from `scout/library/`, so they stay up to date by
+themselves. How the library works, and how to add or change an agent, is in [agent-library.md](agent-library.md).
 
 ## The free book
 

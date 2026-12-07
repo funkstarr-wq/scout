@@ -1,4 +1,4 @@
-# CV Polisher
+# Cleo the CV Polisher
 
 > Turns your CV into one that gets you interviews.
 
