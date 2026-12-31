@@ -1,0 +1,11 @@
+<svg class="robot robot--pacing-monitor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V68" stroke-width="9"/><g class="a-wiggle" style="--o:50% 100%"><path d="M96 42 l44 -18 v44 l-44 -14 z" fill="#f4b942" stroke-width="6"/><path d="M102 58 l4 14 h9 l-4 -11" fill="#ffffff" stroke-width="5"/><path d="M150 34 l9 -6 M152 46 h11 M150 58 l9 6" fill="none" stroke-width="4"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#141414" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><path d="M-2 46 a28 28 0 0 1 56 0 z" fill="#ffffff" stroke-width="5"/><path d="M6 42 a20 20 0 0 1 10 -13" fill="none" stroke="#5fae7a" stroke-width="6"/><path d="M37 29 a20 20 0 0 1 9 13" fill="none" stroke="#da7757" stroke-width="6"/><g class="a-needle" style="--o:0% 100%"><path d="M26 45 L36 25" fill="none" stroke-width="4"/></g><circle cx="26" cy="45" r="5" fill="#141414" stroke="none"/></g>
+  <g transform="translate(4 156)"><circle cx="24" cy="28" r="20" fill="#ffffff" stroke-width="5"/><path d="M24 28 V16 M24 28 h8" fill="none" stroke-width="4"/><path d="M18 3 h12" fill="none" stroke-width="5"/></g>
+</g></svg>

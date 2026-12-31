@@ -52,16 +52,17 @@
     });
   }
 
-  /* At work's row of robots rises into place, one after another, as its band comes into view. */
-  const row = $("[data-work-row]");
-  if (row && !still && "IntersectionObserver" in window) {
-    row.classList.add("will-rise");
-    watch([row], { threshold: 0.3 }, () => row.classList.replace("will-rise", "is-up"));
+  /* The At work and Marketing team rows of robots rise into place, one after another, as each band
+     comes into view. */
+  const robotRows = $$("[data-work-row]");
+  if (robotRows.length && !still && "IntersectionObserver" in window) {
+    robotRows.forEach((row) => row.classList.add("will-rise"));
+    watch(robotRows, { threshold: 0.3 }, (row) => row.classList.replace("will-rise", "is-up"));
   }
 
   /* Browse: the section switches, category chips and search box. One section shows at a time:
      Everyday life to start with, or the one the address points to (/agents#work, or
-     /agents#people for a category). The search box looks through both sections. */
+     /agents#people for a category). The search box looks through every section. */
   const tools = $("[data-tools]");
   if (tools && $("[data-shelf]")) {
     const browse = $("#browse"), shelves = $$("[data-shelf]"), groups = $$("[data-cat]"), input = $("#find");
@@ -71,7 +72,7 @@
 
     function show(quietly) {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const searching = words.length > 0;   // searches both sections
+      const searching = words.length > 0;   // searches every section
       let shown = 0;
       for (const card of cards) {
         const fits = searching ? words.every((word) => card.dataset.search.includes(word))

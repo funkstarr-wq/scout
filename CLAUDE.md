@@ -26,8 +26,9 @@ Markdown report, and a reviewer checks it. Built with Python, FastAPI, LangGraph
 - `scout/static/fonts/` Outfit, the cover's typeface (SIL Open Font Licence); every page uses it
 - `scout/seo.py` search engines and AI assistants: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, the home page's structured data, and example reports written into their page; the FAQ is `scout/static/site/faq.md` and the AI summary is `scout/static/site/llms.txt`
 - `scout/static/site/consent.js` the cookie banner; Google Tag Manager (`SCOUT_GTM_ID`) loads on public pages only after a visitor presses Accept, and never on the book, admin or Agent Library pages
-- `scout/library.py` the Agent Library: builds `/agents` (two sections, Everyday life `#life` and At work `#work`, each split into categories), each agent's page at `/agents/<slug>` and the download zips (one agent, one section at `/agents/download/<section>`, or all; made in memory, on request), from `scout/library/` (`agents.json`, one folder per agent with `SKILL.md` and `README.md`, `READ-ME-FIRST.md`, and `robots/`, one SVG per agent, animated by `robots.css`); never calls Claude, stores nothing, sets no cookies
-- Every agent has a first name ("Billie the Bill Buster"): `firstName` in `agents.json`, the first line of its `README.md` and the name line in its `SKILL.md`; At work agents also remind people of their employer's AI rules; `"calm": true` quietens a sad or worrying agent's page
+- `scout/library.py` the Agent Library: builds `/agents` (three sections, Everyday life `#life`, At work `#work` and Marketing team `#marketing`, each split into categories), each agent's page at `/agents/<slug>` and the download zips (one agent, one section at `/agents/download/<section>`, or all; made in memory, on request), from `scout/library/` (`agents.json`, one folder per agent with `SKILL.md` and `README.md`, `READ-ME-FIRST.md`, and `robots/`, one SVG per agent, animated by `robots.css`); never calls Claude, stores nothing about visitors, sets no cookies
+- `scout/sourcing.py` Archie, the background researcher: looks up `scout/library/research.json` for each marketing team (costs money), saves drafts, and the owner checks and publishes them at `/admin/research`; published facts show as "Fresh notes" on the agents' pages and go in downloads as `FRESH-NOTES.md`; by himself only if `SCOUT_RESEARCH_EVERY_DAYS` is set
+- Every agent has a first name ("Billie the Bill Buster"): `firstName` in `agents.json`, the first line of its `README.md` and the name line in its `SKILL.md`; At work and Marketing team agents also remind people of their employer's AI rules; `"calm": true` quietens a sad or worrying agent's page
 - `scout/static/library/` the library's page templates (`{{NAME}}` placeholders filled by `library.py`, escaped), `library.css` and `library.js` (extras only: every word and download works without it); adding or changing an agent: `docs/agent-library.md`
 - Robots in `scout/library/robots/` keep the style of the others: a 240 x 240 viewBox, `aria-hidden="true" focusable="false"`, no `id`s, and the `r-bot`, `r-eyes`, `r-blink`, `r-arms` classes that `robots.css` moves; anything that moves sits inside `@media (prefers-reduced-motion: no-preference)`
 - `scout/store.py` SQLite storage; `scout/mcp_server.py` Scout as an MCP tool
@@ -39,8 +40,9 @@ Markdown report, and a reviewer checks it. Built with Python, FastAPI, LangGraph
 ## Rules
 - Never read, print or edit `.env`. It holds the API key.
 - Never edit `evals/questions.jsonl` or `evals/run_eval.py`; they are the referee.
-- Never run anything that calls the real API (the evaluation, `scripts/make_examples.py`) unless the owner asks.
+- Never run anything that calls the real API (the evaluation, `scripts/make_examples.py`, the buttons on `/admin/research`) unless the owner asks.
 - The live demo spends the owner's money: never weaken a demo limit without asking.
+- Never put anything Archie finds on the website without the owner publishing it: it comes from strangers' web pages.
 - Readers' names and emails (the `signups` table) are personal data: never print, log or export them except through the signed-in admin pages (`/admin/readers` and `/admin/signups.csv`).
 - Every new feature needs a test in `tests/` that uses the fake client, not the real API.
 - Keep prompts in `scout/prompts/`, not inside Python code.

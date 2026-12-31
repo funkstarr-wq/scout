@@ -6,6 +6,7 @@ Pages:
     /admin/signups.csv the list of readers who asked for the book (needs SCOUT_ADMIN_PASSWORD)
     /admin/readers     everyone who asked for the free book: search, delete, download (needs SCOUT_ADMIN_PASSWORD)
     /admin/recordings  where the owner records the saved questions (needs SCOUT_ADMIN_PASSWORD)
+    /admin/research    where the owner sends Archie to research fresh facts, and checks and publishes them
     /admin/login       the owner signs in here, with SCOUT_ADMIN_PASSWORD
     /demo              the Scout page itself (password-protected unless DEMO_MODE is on)
     /examples/<name>   the saved questions' finished reports (always public, never call Claude)
@@ -35,7 +36,7 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 from starlette.middleware.gzip import GZipMiddleware
 
-from . import config, examples, library, seo, store
+from . import config, examples, library, seo, sourcing, store
 from .graph import run_research
 
 # Refuse to start, with a clear message, if the live demo is missing a safety setting.
@@ -58,7 +59,11 @@ async def lifespan(_app):
     if config.DEMO_MODE:
         tidy_demo_data()
         store.fail_unfinished_jobs("Scout restarted before this question finished. Please try again.")
+    stop = threading.Event()
+    if config.RESEARCH_EVERY_DAYS:   # off unless the owner asks for it: each round costs money
+        threading.Thread(target=sourcing.keep_watch, args=(stop,), name="scout-archie-watch", daemon=True).start()
     yield
+    stop.set()
 
 
 app = FastAPI(title="Scout", lifespan=lifespan)
@@ -566,7 +571,7 @@ def download_book(token: str, edition: str):
 # in-app browsers.) Programs can still send the username admin and the password with each request.
 ADMIN_COOKIE = "scout_admin"
 ADMIN_SIGN_IN_HOURS = 12
-ADMIN_PAGES = ("/admin/readers", "/admin/recordings", "/admin/spend", "/admin/signups.csv")
+ADMIN_PAGES = ("/admin/readers", "/admin/recordings", "/admin/research", "/admin/spend", "/admin/signups.csv")
 WRONG_PASSWORD_LIMIT = 10    # this many wrong passwords...
 WRONG_PASSWORD_MINUTES = 15  # ...within this many minutes pauses signing in, so nobody can guess forever
 
@@ -946,6 +951,122 @@ async def record_saved_questions(request: Request):
         raise HTTPException(400, "Unknown choice.")
     recorder.start(names)
     return RedirectResponse("/admin/recordings", status_code=303)
+
+
+# ------------------------------------------------- the Agent Library's research
+def research_check() -> str:
+    """A code the research buttons send back, so another website can't press them for you."""
+    return hmac.new(config.ADMIN_PASSWORD.encode(), b"research for the agents", hashlib.sha256).hexdigest()
+
+
+def research_form(team: str, buttons: str, inside: str = "", draft_at: str = "") -> str:
+    return (f'<form method="post"><input type="hidden" name="check" value="{research_check()}">'
+            f'<input type="hidden" name="team" value="{html.escape(team)}">'
+            f'<input type="hidden" name="draft_at" value="{html.escape(draft_at)}">{inside}<p class="buttons">{buttons}</p></form>')
+
+
+def fact_html(fact: dict) -> str:
+    """One fact and its link. The words came from the web, so they're escaped and only shown as text."""
+    return (f'{html.escape(fact["claim"])} <a href="{html.escape(fact["source_url"])}" target="_blank" '
+            f'rel="noopener nofollow">{html.escape(fact["source_title"])}</a>')
+
+
+@app.get("/admin/research", dependencies=[Depends(require_admin)])
+def research_page(done: str = ""):
+    """The owner's page for Archie, the background researcher: start him, then check and publish what he found."""
+    archie, busy = sourcing.archie, sourcing.archie.busy()
+    topics, notes = sourcing.topics(), store.fresh_notes()
+    rows = []
+    for team, topic in topics.items():
+        mine = notes.get(team, {})
+        draft, published = mine.get("draft"), mine.get("published")
+        if busy and team == archie.now:
+            status = '<span class="tag busy">Researching now…</span>'
+        elif busy and team in archie.waiting:
+            status = '<span class="tag">Waiting its turn</span>'
+        elif team in archie.problems:
+            status = f'<span class="tag problem">{html.escape(archie.problems[team])}</span>'
+        elif draft:
+            status = '<span class="tag problem">Ready for you to check</span>'
+        elif published:
+            status = f'<span class="tag ok">On the website, found {html.escape(library.day(mine["published_at"]))}</span>'
+        else:
+            status = '<span class="tag">Nothing yet</span>'
+        parts = [f'<h2>{html.escape(topic["name"])}</h2><p>{status}</p>']
+        if draft:
+            facts = "".join(f'<li><input type="checkbox" name="keep" value="{i}" id="{team}-{i}" checked>'
+                            f'<label for="{team}-{i}">Keep</label> <span>{fact_html(fact)}</span></li>' for i, fact in enumerate(draft))
+            parts.append(research_form(
+                team, '<button name="do" value="publish">Publish the ticked facts</button>'
+                      '<button class="secondary" name="do" value="discard">Throw these away</button>',
+                f'<p>Found {html.escape(when(mine["draft_at"]))} (UTC). Open each link, and untick anything the page doesn\'t back up.</p>'
+                f'<ul class="facts">{facts}</ul>', mine["draft_at"]))
+        if published:
+            parts.append(f'<details><summary>{len(published)} on the website now</summary><ul>'
+                         + "".join(f"<li>{fact_html(fact)}</li>" for fact in published) + "</ul>"
+                         + research_form(team, '<button class="small" name="do" value="unpublish">Take these off the website</button>')
+                         + "</details>")
+        if not busy:
+            parts.append(research_form(team, f'<button class="small" name="do" value="research">'
+                                             f'{"Research again" if draft or published else "Research"}</button>'))
+        rows.append(f'<li>{"".join(parts)}</li>')
+
+    # The big button leaves alone any team with a draft waiting, so it never throws away unread work.
+    ready = [team for team in topics if not notes.get(team, {}).get("draft")]
+    if busy:
+        actions = "<p>Archie is researching… each team takes a minute or two. Refresh this page to see how he's doing.</p>"
+    elif ready:
+        actions = research_form("all", f'<button name="do" value="research">Research {len(ready)} '
+                                       f'team{"s" if len(ready) != 1 else ""} (about {len(ready) * sourcing.CENTS_PER_TEAM} US cents)</button>')
+    else:
+        actions = "<p>Every team has facts waiting for you to check below.</p>"
+    days = config.RESEARCH_EVERY_DAYS
+    spent = store.spend_this_month()
+    page = (STATIC / "admin_research.html").read_text(encoding="utf-8")
+    for key, value in {
+        "MESSAGE": {"published": "Published. The facts are on the website and in the downloads.",
+                    "discarded": "Thrown away.", "unpublished": "Taken off the website.",
+                    "changed": "Those facts have changed since you opened the page, so nothing was done. Here's the latest.",
+                    "none": "Nothing was ticked, so nothing was published."}.get(done, ""),
+        "SCHEDULE": (f"Archie also does a round by himself every {days} day{'s' if days != 1 else ''}, skipping any team with facts "
+                     "waiting for you." if days else "Archie only works when you press a button. To have him do a round by himself, set "
+                     "SCOUT_RESEARCH_EVERY_DAYS in Railway to a number of days, such as 30."),
+        "SPEND": f"${spent:.2f} of ${config.MONTHLY_BUDGET_USD:.2f}" if config.DEMO_MODE else "not counted (not the live demo)",
+        "ACTIONS": actions,
+        "ROWS": "\n".join(rows),
+    }.items():
+        page = page.replace("{{" + key + "}}", value)  # every value above is built from escaped text
+    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
+
+
+@app.post("/admin/research", dependencies=[Depends(require_admin)])
+async def research_buttons(request: Request):
+    """Send Archie to research (this spends real money), or publish, throw away or take down what he found."""
+    body = await request.body()
+    if len(body) > LONGEST_FORM:
+        raise HTTPException(413, "That form is too large.")
+    fields = parse_qs(body.decode("utf-8", "replace"))
+    form = {k: v[0] for k, v in fields.items()}
+    if not secrets.compare_digest(form.get("check", "").encode(), research_check().encode()):
+        raise HTTPException(403, "Please go back to the research page, reload it and press the button again.")
+    team, action, draft_at, topics = form.get("team", ""), form.get("do", ""), form.get("draft_at", ""), sourcing.topics()
+    if team not in topics and not (team == "all" and action == "research"):
+        raise HTTPException(400, "Unknown team.")
+    notes, done = store.fresh_notes(), ""
+    if action == "research":
+        sourcing.archie.start([team] if team != "all" else [t for t in topics if not notes.get(t, {}).get("draft")])
+    elif action == "publish":
+        ticked = set(fields.get("keep", []))
+        facts = [f for i, f in enumerate(notes.get(team, {}).get("draft") or []) if str(i) in ticked]
+        done = "none" if not ticked else "published" if facts and store.publish_notes(team, draft_at, facts) else "changed"
+    elif action == "discard":
+        done = "discarded" if store.discard_draft_notes(team, draft_at) else "changed"
+    elif action == "unpublish":
+        store.unpublish_notes(team)
+        done = "unpublished"
+    else:
+        raise HTTPException(400, "Unknown choice.")
+    return RedirectResponse("/admin/research" + (f"?done={done}" if done else ""), status_code=303)
 
 
 # ------------------------------------------------------------------------- API

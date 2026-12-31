@@ -101,6 +101,10 @@ IP_SALT = os.getenv("SCOUT_IP_SALT", "")  # secret mixed into visitor fingerprin
 # Scout adds up what each reply actually costs (see spend.py) and stops taking questions
 # before this is reached. Set the same limit in the Claude Console as the hard stop.
 MONTHLY_BUDGET_USD = _dollars("SCOUT_MONTHLY_BUDGET_USD", 10.0)
+# How often Archie, the Agent Library's background researcher, looks for fresh facts by himself, in
+# days. 0 (the default) means only when the owner presses the button on /admin/research, because
+# each round costs money. See scout/sourcing.py.
+RESEARCH_EVERY_DAYS = _whole_number("SCOUT_RESEARCH_EVERY_DAYS", 0)
 QUESTION_RESERVE_USD = 0.50       # headroom for one more question: the demo stops this far below the budget
 
 # The free book. Readers fill in a short form, then get download links that work for a week.

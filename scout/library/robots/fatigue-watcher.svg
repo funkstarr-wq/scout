@@ -1,0 +1,11 @@
+<svg class="robot robot--fatigue-watcher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V66" stroke-width="9"/><g class="a-swing"><path d="M120 48 C108 28 88 32 88 48 C88 64 108 68 120 48 C132 28 152 32 152 48 C152 64 132 68 120 48 Z" fill="none" stroke-width="15"/><path d="M120 48 C108 28 88 32 88 48 C88 64 108 68 120 48 C132 28 152 32 152 48 C152 64 132 68 120 48 Z" fill="none" stroke="#ffffff" stroke-width="5"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><path d="M-4 32 Q25 2 54 32 Q25 62 -4 32 Z" fill="#ffffff" stroke-width="5"/><circle cx="25" cy="32" r="12" fill="#2e5bd8" stroke-width="4"/><circle cx="25" cy="32" r="5" fill="#141414" stroke="none"/></g>
+  <g transform="translate(4 156)"><text x="12" y="46" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="22" fill="#141414" stroke="none">z</text><text x="26" y="30" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="26" fill="#141414" stroke="none">z</text><g class="a-float"><text x="42" y="14" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="30" fill="#141414" stroke="none">Z</text></g></g>
+</g></svg>

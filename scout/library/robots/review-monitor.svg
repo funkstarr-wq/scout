@@ -1,0 +1,11 @@
+<svg class="robot robot--review-monitor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V72" stroke-width="9"/><g class="a-float"><path d="M120 16 L127.8 36.2 L148 44 L127.8 51.8 L120 72 L112.2 51.8 L92 44 L112.2 36.2 Z" fill="#f4b942" stroke-width="6"/></g><g class="a-twinkle"><path d="M154 19 L156.5 25.5 L163 28 L156.5 30.5 L154 37 L151.5 30.5 L145 28 L151.5 25.5 Z" fill="#ffffff" stroke-width="3"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><rect x="0" y="2" width="52" height="60" rx="5" fill="#ffffff" stroke-width="5"/><path d="M11 9 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#f4b942" stroke-width="2"/><path d="M26 9 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#f4b942" stroke-width="2"/><path d="M41 9 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#f4b942" stroke-width="2"/><path d="M11 27 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#f4b942" stroke-width="2"/><path d="M26 27 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#f4b942" stroke-width="2"/><path d="M41 27 l2 5 h5 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 h5 z" fill="#ffffff" stroke-width="2"/><path d="M10 50 h30" fill="none" stroke-width="4"/></g>
+  <g transform="translate(4 156)"><g class="a-bounce"><path d="M14 22 l8 -20 q9 0 7 10 l-1 6 h12 q6 1 4 8 l-4 16 q-2 4 -6 4 H14 z" fill="#f4b942" stroke-width="4"/></g><rect x="2" y="22" width="12" height="26" rx="3" fill="#2e5bd8" stroke-width="4"/></g>
+</g></svg>

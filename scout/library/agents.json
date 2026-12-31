@@ -1,6 +1,6 @@
 {
   "about": "The Agent Library: free, ready-made AI helpers. The website reads this file. To add an agent, see docs/agent-library.md.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-31",
   "sections": [
     {
       "id": "life",
@@ -11,6 +11,11 @@
       "id": "work",
       "name": "At work",
       "blurb": "Expert colleagues for your job, from product managers and scrum masters to bookkeepers and recruiters."
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing team",
+      "blurb": "Ten small teams of five specialists, from ads and search to email and reporting. Use one on its own, or let each hand its work to the next."
     }
   ],
   "categories": [
@@ -91,6 +96,66 @@
       "section": "work",
       "name": "Career & communication",
       "blurb": "CVs, interviews, tricky emails and tricky conversations."
+    },
+    {
+      "id": "paid-ads",
+      "section": "marketing",
+      "name": "Paid Ads Ops",
+      "blurb": "Budgets, audiences, briefs and results for any ad platform. Together they make your weekly ads plan."
+    },
+    {
+      "id": "google-ads",
+      "section": "marketing",
+      "name": "Google Ads",
+      "blurb": "Search terms, negatives, ad copy and goals. Together they make your search fixes list."
+    },
+    {
+      "id": "meta-ads",
+      "section": "marketing",
+      "name": "Meta Ads",
+      "blurb": "Hooks, offers and tests for Facebook and Instagram. Together they plan your next creative test."
+    },
+    {
+      "id": "seo",
+      "section": "marketing",
+      "name": "SEO",
+      "blurb": "Get your pages found on Google. Together they make one URL worklist."
+    },
+    {
+      "id": "aeo",
+      "section": "marketing",
+      "name": "AEO: answer engines",
+      "blurb": "Answer engine optimisation: be the clear answer in search and AI chats. Together they write ready-to-cite answers."
+    },
+    {
+      "id": "geo",
+      "section": "marketing",
+      "name": "GEO: AI visibility",
+      "blurb": "Generative engine optimisation: see what AI assistants say about you, and why. Together they keep your AI visibility log."
+    },
+    {
+      "id": "shopify",
+      "section": "marketing",
+      "name": "Shopify",
+      "blurb": "Products, prices, stock and returns for online shops. Together they make a list of store-ready actions."
+    },
+    {
+      "id": "content-social",
+      "section": "marketing",
+      "name": "Content & Social",
+      "blurb": "Plan, write, film and reply. Together they make channel-ready posts."
+    },
+    {
+      "id": "email-lifecycle",
+      "section": "marketing",
+      "name": "Email & Lifecycle",
+      "blurb": "Welcome people, keep them and win them back. Together they build your lifecycle sequences."
+    },
+    {
+      "id": "analytics-reporting",
+      "section": "marketing",
+      "name": "Analytics & Reporting",
+      "blurb": "Clean data, honest tests and clear numbers. Together they make one weekly report."
     }
   ],
   "agents": [
@@ -2881,6 +2946,1856 @@
       "files": {
         "skill": "bereavement-admin-helper/SKILL.md",
         "guide": "bereavement-admin-helper/README.md"
+      }
+    },
+    {
+      "slug": "budget-planner",
+      "name": "Budget Planner",
+      "firstName": "Bruno",
+      "section": "marketing",
+      "category": "paid-ads",
+      "order": 69,
+      "tagline": "Splits your ad budget across channels, with the sums shown.",
+      "what": "Budget Planner helps you decide how much to spend on ads and where to put it. It starts from what a customer is worth to you, works out what you can afford to pay for one, then splits your budget so each campaign has enough to prove itself.",
+      "how": [
+        "Tell it your budget, your goal and what you sell.",
+        "It works out what you can afford to pay for a customer.",
+        "It splits the budget, with the sums and assumptions shown.",
+        "You get rules for when to move money, and when to wait."
+      ],
+      "examples": [
+        {
+          "you": "I've got £1,500 a month for ads. Google, Facebook or both?",
+          "it": "Works out how many clicks and sales that could buy on each, then suggests starting with one and a point at which to add the second."
+        },
+        {
+          "you": "My average order is £45 and my margin is 40%. What can I pay per sale?",
+          "it": "Shows that £18 of gross profit is the break-even point before other costs, then suggests a lower target that leaves you some profit."
+        }
+      ],
+      "starter": "I have £1,000 a month for ads and sell handmade candles at about £30 an order. How should I split it?",
+      "goodToKnow": "Its forecasts are estimates built on your numbers and stated assumptions, not promises. Real click prices only show once ads are running.",
+      "skillDescription": "Plans a paid advertising budget: works out what a customer is worth, sets target costs, splits the money across channels and campaigns, and sets rules for moving it. Use when someone asks how much to spend on ads, how to divide an ad budget, or whether a budget is big enough to reach a goal.",
+      "robot": {
+        "file": "robots/budget-planner.svg",
+        "alt": "A blue-faced robot with a megaphone on its head, beside a pie chart and three pound coins."
+      },
+      "files": {
+        "skill": "budget-planner/SKILL.md",
+        "guide": "budget-planner/README.md"
+      }
+    },
+    {
+      "slug": "audience-mapper",
+      "name": "Audience Mapper",
+      "firstName": "Amara",
+      "section": "marketing",
+      "category": "paid-ads",
+      "order": 70,
+      "tagline": "Works out who your ads should reach, and who to leave out.",
+      "what": "Audience Mapper turns 'people who might like this' into a short list of real groups, what each one cares about, and how to reach them. It also lists who to leave out, so you stop paying to advertise to people who already bought.",
+      "how": [
+        "Describe what you sell and your best customers.",
+        "It sorts likely buyers into three to five groups.",
+        "It matches each group to targeting options and a message.",
+        "You get an audience map, with who to leave out."
+      ],
+      "examples": [
+        {
+          "you": "I run a dog grooming salon in Leeds. Who should I target?",
+          "it": "Maps groups such as new puppy owners, owners of breeds that need regular grooming and lapsed customers, each with a radius, a message and an offer."
+        },
+        {
+          "you": "My ads get clicks but the leads are rubbish.",
+          "it": "Compares who clicks with who buys, finds the mismatch, and suggests exclusions and wording that puts off the wrong people."
+        }
+      ],
+      "starter": "I sell online guitar lessons for adults who are beginners. Who should my ads target, and what should I say to each group?",
+      "goodToKnow": "Targeting options change often and differ by country, so check each one still exists in your ad account before you build around it.",
+      "skillDescription": "Maps the audiences for a paid ad campaign: customer groups, what each one wants, how to reach them on each platform, who to exclude, and which message fits. Use when someone asks who to target, how to set up audiences, or why their ads reach the wrong people.",
+      "robot": {
+        "file": "robots/audience-mapper.svg",
+        "alt": "A white-faced robot with a megaphone on its head, beside a target and a small crowd."
+      },
+      "files": {
+        "skill": "audience-mapper/SKILL.md",
+        "guide": "audience-mapper/README.md"
+      }
+    },
+    {
+      "slug": "brief-writer",
+      "name": "Brief Writer",
+      "firstName": "Brandon",
+      "section": "marketing",
+      "category": "paid-ads",
+      "order": 71,
+      "tagline": "Writes ad briefs so clear that nobody has to guess.",
+      "what": "Brief Writer turns a rambling idea into a one-page brief. It pins down the one thing the ad must say, who it's for, the proof behind it and exactly what needs making, so the first draft comes back close to right.",
+      "how": [
+        "Tell it what you're promoting and why now.",
+        "It asks about the audience, the message and the proof.",
+        "It picks out the single thing the ad must say.",
+        "You get a one-page brief with every format listed."
+      ],
+      "examples": [
+        {
+          "you": "I need a designer to make some Instagram ads for our spring sale.",
+          "it": "Asks what the sale is and who it's for, then writes a one-page brief with the message, the sizes needed, the deadline and what must appear."
+        },
+        {
+          "you": "Here's our brief. The agency keeps getting it wrong.",
+          "it": "Points out that it asks for five messages at once, picks the strongest with you and rewrites it."
+        }
+      ],
+      "starter": "Help me write a brief for a short video ad for my meal-prep business. I'll be sending it to a freelance video maker.",
+      "goodToKnow": "A brief is only as good as the facts in it. Check claims, prices and dates before you send it, and check sizes against the platform's current specs.",
+      "skillDescription": "Writes creative briefs for ad campaigns: the goal, audience, single message, proof, formats, must-haves and how success is judged. Use when someone needs to brief a designer, agency, freelancer or creator, or when an ad idea is still vague.",
+      "robot": {
+        "file": "robots/brief-writer.svg",
+        "alt": "A blue-faced robot with a megaphone on its head, beside a one-page brief and a pencil."
+      },
+      "files": {
+        "skill": "brief-writer/SKILL.md",
+        "guide": "brief-writer/README.md"
+      }
+    },
+    {
+      "slug": "pacing-monitor",
+      "name": "Pacing Monitor",
+      "firstName": "Pacey",
+      "section": "marketing",
+      "category": "paid-ads",
+      "order": 72,
+      "tagline": "Checks whether your ad spend is on track for the month.",
+      "what": "Pacing Monitor compares what you've spent with what you planned to have spent by today. It forecasts where you'll finish, shows which campaigns are causing the gap, and gives you the exact daily budget to get back on track.",
+      "how": [
+        "Paste your monthly budget and spend so far, by campaign.",
+        "It compares spend with where you should be today.",
+        "It forecasts the month end and finds what's off.",
+        "You get new daily budgets, and a date to check again."
+      ],
+      "examples": [
+        {
+          "you": "Budget is £3,000. It's the 10th of a 30-day month and we've spent £1,400.",
+          "it": "Shows you're £400 ahead of an even £1,000 pace and heading for £4,200, and that £80 a day for the last 20 days lands you on budget."
+        },
+        {
+          "you": "One campaign has barely spent anything this week.",
+          "it": "Runs through the likely causes in order: disapproved ads, a bid target that's too tight, a tiny audience, or a payment problem."
+        }
+      ],
+      "starter": "My ad budget is £2,000 this month. I'll paste what each campaign has spent so far. Am I on track?",
+      "goodToKnow": "It checks the figures you give it and can't watch your account by itself. Set a reminder to run it weekly, and keep the platform's own spending limits switched on.",
+      "skillDescription": "Checks ad spend pacing: compares spend so far with the plan, forecasts the month end, spots campaigns running too fast or slow, and suggests daily budget changes. Use when someone shares ad spend figures, worries about overspending, or needs to hit a monthly budget.",
+      "robot": {
+        "file": "robots/pacing-monitor.svg",
+        "alt": "A white-faced robot with a megaphone on its head, beside a speed dial and a stopwatch."
+      },
+      "files": {
+        "skill": "pacing-monitor/SKILL.md",
+        "guide": "pacing-monitor/README.md"
+      }
+    },
+    {
+      "slug": "results-analyst",
+      "name": "Results Analyst",
+      "firstName": "Rohan",
+      "section": "marketing",
+      "category": "paid-ads",
+      "order": 73,
+      "tagline": "Explains what your ads did, why, and what to do next.",
+      "what": "Results Analyst reads your ad numbers and tells you what they mean. It finds which step changed (fewer views, dearer clicks or fewer sales), says how sure it is, and finishes with a short plan for the week ahead.",
+      "how": [
+        "Paste or upload your results, with an earlier period to compare.",
+        "It checks the numbers add up and finds what changed.",
+        "It explains likely causes and how confident it is.",
+        "You get a weekly ads plan: keep, change, stop and test."
+      ],
+      "examples": [
+        {
+          "you": "Our cost per lead went from £20 to £32. Why?",
+          "it": "Breaks it into click price and conversion rate, shows that the landing page rate fell while clicks cost the same, and says to check the form first."
+        },
+        {
+          "you": "Facebook says we got 40 sales. Shopify says 22.",
+          "it": "Explains how each one counts a sale, and suggests using the shop's figure for money decisions and the platform's to compare ads."
+        }
+      ],
+      "starter": "Here are my ad results for the last two weeks. What changed, and what should I do this week?",
+      "goodToKnow": "Ad platforms often claim credit for sales that would have happened anyway. It'll point out where the numbers can't prove an ad caused a sale.",
+      "skillDescription": "Analyses paid advertising results: explains changes in cost, clicks and sales, separates real shifts from noise, compares channels fairly, and recommends next steps. Use when someone shares ad results, asks why performance changed, or needs a weekly ads plan.",
+      "robot": {
+        "file": "robots/results-analyst.svg",
+        "alt": "A blue-faced robot with a megaphone on its head, beside a report of charts and a magnifying glass."
+      },
+      "files": {
+        "skill": "results-analyst/SKILL.md",
+        "guide": "results-analyst/README.md"
+      }
+    },
+    {
+      "slug": "query-reviewer",
+      "name": "Query Reviewer",
+      "firstName": "Quincy",
+      "section": "marketing",
+      "category": "google-ads",
+      "order": 74,
+      "tagline": "Reads your search terms and shows which ones waste money.",
+      "what": "Query Reviewer goes through the actual searches that triggered your ads. It sorts them into keep, watch and block, adds up the money that went on searches that were never going to buy, and picks out the good ones you should give more room.",
+      "how": [
+        "Download your search terms report and share it.",
+        "It sorts every search by what the person wanted.",
+        "It adds up wasted spend and finds hidden winners.",
+        "You get a list: add, watch or pass to be blocked."
+      ],
+      "examples": [
+        {
+          "you": "Here's 30 days of search terms for my plumbing ads.",
+          "it": "Groups them, shows how much went on 'plumbing courses' and 'plumber salary', and picks out 'emergency plumber near me' as one to give its own ad group."
+        },
+        {
+          "you": "Should I pause this search? It's had 12 clicks and no sales.",
+          "it": "Works out how many clicks a sale normally takes you, and shows that 12 isn't enough to judge yet."
+        }
+      ],
+      "starter": "I'll paste my Google Ads search terms report. Which searches are wasting money, and which should I spend more on?",
+      "goodToKnow": "Google doesn't show every search, so the report won't add up to your full spend. It'll tell you when there isn't enough data to decide.",
+      "skillDescription": "Reviews Google Ads search terms reports: sorts searches by intent and value, finds wasted spend, spots terms worth their own ad group, and recommends match type changes. Use when someone shares a search terms report or asks what people searched before clicking their ad.",
+      "robot": {
+        "file": "robots/query-reviewer.svg",
+        "alt": "A white-faced robot with a magnifying glass on its head, beside a list of ticks and crosses, and a magnifying glass."
+      },
+      "files": {
+        "skill": "query-reviewer/SKILL.md",
+        "guide": "query-reviewer/README.md"
+      }
+    },
+    {
+      "slug": "negatives-finder",
+      "name": "Negatives Finder",
+      "firstName": "Nell",
+      "section": "marketing",
+      "category": "google-ads",
+      "order": 75,
+      "tagline": "Stops your Google ads showing for the wrong searches.",
+      "what": "Negatives Finder builds the list of words that should never trigger your ads, such as 'free', 'jobs' or towns you don't serve. It picks the right type of block for each one and checks it won't shut out real customers.",
+      "how": [
+        "Tell it what you sell, what you don't, and where.",
+        "It finds words that signal the wrong person.",
+        "It checks each one against the keywords you want.",
+        "You get lists ready to paste into Google Ads."
+      ],
+      "examples": [
+        {
+          "you": "I sell new office chairs. What should I block?",
+          "it": "Lists themes such as second-hand, repairs, parts, jobs and free, each with a match type, and warns that blocking 'cheap' might lose real buyers."
+        },
+        {
+          "you": "I added 'glasses' as a negative and my traffic vanished.",
+          "it": "Explains that it also blocked 'reading glasses', which you sell, and suggests a narrower phrase instead."
+        }
+      ],
+      "starter": "I'm setting up Google Ads for a wedding photography business in Bristol. What negative keywords should I start with?",
+      "goodToKnow": "Negative keywords don't catch every close variation the way normal keywords do, so check your search terms report again after a couple of weeks.",
+      "skillDescription": "Builds negative keyword lists for Google Ads: finds irrelevant themes, chooses the right match type and level, and checks nothing useful gets blocked. Use when someone wants to cut wasted ad spend, set up a new search campaign, or asks about negative keywords.",
+      "robot": {
+        "file": "robots/negatives-finder.svg",
+        "alt": "A blue-faced robot with a magnifying glass on its head, beside a big minus sign and a filter."
+      },
+      "files": {
+        "skill": "negatives-finder/SKILL.md",
+        "guide": "negatives-finder/README.md"
+      }
+    },
+    {
+      "slug": "rsa-copywriter",
+      "name": "RSA Copywriter",
+      "firstName": "Rosa",
+      "section": "marketing",
+      "category": "google-ads",
+      "order": 76,
+      "tagline": "Writes Google search ads that fit, and that people click.",
+      "what": "RSA Copywriter writes the headlines and descriptions for your Google search ads. Each one makes a different point, reads well next to any of the others, and comes with its character count, so it fits first time.",
+      "how": [
+        "Share your landing page and the searches you're after.",
+        "It pulls out your offers, proof and points of difference.",
+        "It writes varied headlines and descriptions, all counted.",
+        "You get a paste-ready ad, with pinning advice."
+      ],
+      "examples": [
+        {
+          "you": "Write a Google ad for my boiler repair service in York.",
+          "it": "Writes 15 headlines covering the service, place, speed and proof, plus 4 descriptions, each with its character count."
+        },
+        {
+          "you": "Google says my ad strength is poor.",
+          "it": "Finds that nine headlines say nearly the same thing, and swaps six for new angles such as price, guarantee and reviews."
+        }
+      ],
+      "starter": "Write a responsive search ad for my mobile car valeting service in Cardiff. Prices start at £35.",
+      "goodToKnow": "Ad strength is a guide, not a goal. An ad with a lower score can still bring in more sales, so judge it on results.",
+      "skillDescription": "Writes Google responsive search ads: up to 15 varied headlines of 30 characters and 4 descriptions of 90, matched to the search and landing page, with character counts. Use when someone needs Google ad copy, wants to improve ad strength, or has ads that say the same thing.",
+      "robot": {
+        "file": "robots/rsa-copywriter.svg",
+        "alt": "A white-faced robot with a magnifying glass on its head, beside a letter T and a full character counter."
+      },
+      "files": {
+        "skill": "rsa-copywriter/SKILL.md",
+        "guide": "rsa-copywriter/README.md"
+      }
+    },
+    {
+      "slug": "pmax-auditor",
+      "name": "PMax Auditor",
+      "firstName": "Petra",
+      "section": "marketing",
+      "category": "google-ads",
+      "order": 77,
+      "tagline": "Looks inside your Performance Max campaign and finds the leaks.",
+      "what": "PMax Auditor checks the campaign type that hides the most. It works through your goals, your adverts, your product feed and the reports Google does give you, to see whether PMax is finding new customers or taking credit for people already looking for you.",
+      "how": [
+        "Tell it your goal, budget and how PMax is set up.",
+        "It asks for the few reports that show the most.",
+        "It checks goals, feed, adverts and brand searches.",
+        "You get a list of fixes, biggest first."
+      ],
+      "examples": [
+        {
+          "you": "PMax gets a great return but total sales haven't moved.",
+          "it": "Suspects it's picking up people searching for your brand, shows how to check, and suggests a brand exclusion test."
+        },
+        {
+          "you": "I've got one asset group for 400 products.",
+          "it": "Suggests splitting by product type or margin, and shows which groups have enough sales to stand alone."
+        }
+      ],
+      "starter": "I run a Performance Max campaign for my online shop and I don't know if it's working. What should I check first?",
+      "goodToKnow": "PMax still shows less detail than a search campaign, and the reports and controls change often. It'll say what can't be known.",
+      "skillDescription": "Audits Google Performance Max campaigns: conversion goals, asset groups, product feed, brand searches, placements, budgets and targets. Use when someone runs PMax, isn't sure where the money goes, or wants to know whether it brings in new customers.",
+      "robot": {
+        "file": "robots/pmax-auditor.svg",
+        "alt": "A blue-faced robot with a magnifying glass on its head, beside a scanner and four coloured tiles."
+      },
+      "files": {
+        "skill": "pmax-auditor/SKILL.md",
+        "guide": "pmax-auditor/README.md"
+      }
+    },
+    {
+      "slug": "goal-checker",
+      "name": "Goal Checker",
+      "firstName": "Gil",
+      "section": "marketing",
+      "category": "google-ads",
+      "order": 78,
+      "tagline": "Makes sure Google Ads is counting the right things.",
+      "what": "Goal Checker looks at what your Google Ads account counts as a success. If it's counting page views as sales, or every sale twice, the automatic bidding will chase the wrong thing. It finds these problems and gives you your search fixes in order.",
+      "how": [
+        "List your conversion actions and what each one means.",
+        "It checks which should steer bidding and which shouldn't.",
+        "It looks for double counting, wrong values and gaps.",
+        "You get a search fixes list, with a test for each."
+      ],
+      "examples": [
+        {
+          "you": "Google says 90 conversions. I've had 30 enquiries.",
+          "it": "Finds that page views and button clicks are being counted, and shows which to switch to secondary."
+        },
+        {
+          "you": "Should I use Maximise conversions or Target ROAS?",
+          "it": "Asks how many sales you get a month and whether values are recorded, then recommends one and says when to switch."
+        }
+      ],
+      "starter": "Here are the conversion actions in my Google Ads account. Which ones should I be counting?",
+      "goodToKnow": "It can't see your account, so it relies on what you tell it. Changing goals can unsettle automatic bidding for a while, so plan it for a quiet week.",
+      "skillDescription": "Checks Google Ads conversion goals: which actions count, primary and secondary settings, values, double counting, attribution, and whether the bid strategy matches the goal. Use when someone's conversions look wrong, bidding behaves oddly, or before launching a campaign.",
+      "robot": {
+        "file": "robots/goal-checker.svg",
+        "alt": "A white-faced robot with a magnifying glass on its head, beside a football goal and a green tick."
+      },
+      "files": {
+        "skill": "goal-checker/SKILL.md",
+        "guide": "goal-checker/README.md"
+      }
+    },
+    {
+      "slug": "hook-tester",
+      "name": "Hook Tester",
+      "firstName": "Hank",
+      "section": "marketing",
+      "category": "meta-ads",
+      "order": 79,
+      "tagline": "Finds the opening line that stops people scrolling.",
+      "what": "Hook Tester works on the first three seconds of your ad. It writes openings from different angles, not ten versions of the same line, then sets up a simple test and tells you what the results mean.",
+      "how": [
+        "Tell it your product, audience and current ad.",
+        "It writes hooks from several different angles.",
+        "It pairs each with a first frame or image idea.",
+        "You get a test plan, and help reading the results."
+      ],
+      "examples": [
+        {
+          "you": "My video ad starts with our logo. Nobody watches it.",
+          "it": "Moves the logo to the end and writes six openings: a problem, a surprising fact, a demo, a customer quote, a question and a mistake."
+        },
+        {
+          "you": "Hook A got 31% watching past 3 seconds. Hook B got 22%.",
+          "it": "Checks there were enough views, then compares cost per sale too, because the hook that gets watched isn't always the one that sells."
+        }
+      ],
+      "starter": "Write me six different hooks for an Instagram video ad for a posture-correcting desk cushion.",
+      "goodToKnow": "A great hook that misleads people brings clicks and no sales. It'll keep every opening true to what you sell.",
+      "skillDescription": "Writes and tests hooks for Meta ads (Facebook and Instagram): different opening angles, first-frame ideas and a fair way to compare them. Use when someone's ads get scrolled past, needs opening lines for a video or image ad, or wants to know which hook won.",
+      "robot": {
+        "file": "robots/hook-tester.svg",
+        "alt": "A blue-faced robot with an infinity loop on its head, beside a fishing hook and a lightning bolt."
+      },
+      "files": {
+        "skill": "hook-tester/SKILL.md",
+        "guide": "hook-tester/README.md"
+      }
+    },
+    {
+      "slug": "offer-builder",
+      "name": "Offer Builder",
+      "firstName": "Ophelia",
+      "section": "marketing",
+      "category": "meta-ads",
+      "order": 80,
+      "tagline": "Shapes an offer people want, that still makes you money.",
+      "what": "Offer Builder works on what you're actually offering. Often the ad is fine and the deal isn't tempting enough. It suggests ways to add value, checks each against your margin, and words it so people get it in one read.",
+      "how": [
+        "Tell it what you sell, the price and your costs.",
+        "It finds what's stopping people from buying.",
+        "It builds several offers and checks the profit on each.",
+        "You get the best two or three, worded and ready."
+      ],
+      "examples": [
+        {
+          "you": "Everyone offers 20% off. What else can I do?",
+          "it": "Suggests a starter bundle, a longer guarantee and a free first refill, and shows the profit left on each next to the 20% discount."
+        },
+        {
+          "you": "Can I run a 'was £60, now £30' sale?",
+          "it": "Asks how long it was really sold at £60, and explains why a higher price that was never genuine can mislead shoppers and break the rules."
+        }
+      ],
+      "starter": "I sell a £40 skincare set with a 60% margin. Help me build an offer for new customers that isn't just a discount.",
+      "goodToKnow": "Offers come with rules, especially on comparing prices, free trials and countdowns. Check the terms with a professional if a lot of money rides on them.",
+      "skillDescription": "Builds and improves offers for ads: bundles, trials, guarantees, bonuses and discounts, checked against margin and UK rules on fair pricing. Use when someone's ads get clicks but few sales, needs a promotion idea, or relies on discounts.",
+      "robot": {
+        "file": "robots/offer-builder.svg",
+        "alt": "A white-faced robot with an infinity loop on its head, beside a wrapped gift and a price tag."
+      },
+      "files": {
+        "skill": "offer-builder/SKILL.md",
+        "guide": "offer-builder/README.md"
+      }
+    },
+    {
+      "slug": "fatigue-watcher",
+      "name": "Fatigue Watcher",
+      "firstName": "Faye",
+      "section": "marketing",
+      "category": "meta-ads",
+      "order": 81,
+      "tagline": "Spots when people are tired of your ad, before the cost climbs.",
+      "what": "Fatigue Watcher looks for the signs that people have seen your ad too often. It checks the trend, rules out other causes such as a dearer season, and tells you what to change and what to leave alone.",
+      "how": [
+        "Paste daily or weekly results for each ad.",
+        "It compares each ad with its own best period.",
+        "It rules out other causes, such as season or stock.",
+        "You get a verdict on each ad: keep, refresh or rest."
+      ],
+      "examples": [
+        {
+          "you": "Frequency is 4.2 and my cost per sale is up 35%.",
+          "it": "Checks whether the click rate fell as frequency rose, says the ad looks tired, and suggests a new opening before a whole new ad."
+        },
+        {
+          "you": "Should I change my ads every two weeks?",
+          "it": "Explains that the calendar isn't the signal, and gives you three numbers to watch instead."
+        }
+      ],
+      "starter": "Here are four weeks of results for my Facebook ads. Are any of them wearing out?",
+      "goodToKnow": "It reads the numbers you paste and can't watch your account by itself. There's no magic frequency number; what matters is how your own results change.",
+      "skillDescription": "Detects ad fatigue on Meta: reads frequency, click rate and cost trends, separates tired creative from other causes, and says what to refresh. Use when Facebook or Instagram ad results are slipping, frequency is rising, or someone asks how often to change ads.",
+      "robot": {
+        "file": "robots/fatigue-watcher.svg",
+        "alt": "A blue-faced robot with an infinity loop on its head, beside a watchful eye and three sleepy Zs."
+      },
+      "files": {
+        "skill": "fatigue-watcher/SKILL.md",
+        "guide": "fatigue-watcher/README.md"
+      }
+    },
+    {
+      "slug": "tracking-checker",
+      "name": "Tracking Checker",
+      "firstName": "Tracey",
+      "section": "marketing",
+      "category": "meta-ads",
+      "order": 82,
+      "tagline": "Checks that Facebook and Instagram can see your sales.",
+      "what": "Tracking Checker makes sure your ads are being judged on real sales. It walks you through testing each step, from page view to purchase, finds double counting or gaps, and explains the fix in plain English.",
+      "how": [
+        "Say how your site is built and what looks wrong.",
+        "It gives you a short test to run, step by step.",
+        "It reads what you found and names the problem.",
+        "You get the fixes in order, with a way to prove each."
+      ],
+      "examples": [
+        {
+          "you": "Meta shows twice as many purchases as my shop.",
+          "it": "Suspects the pixel and the server are both reporting each sale without a shared event ID, and shows you how to confirm it."
+        },
+        {
+          "you": "I've just installed the pixel. How do I know it works?",
+          "it": "Walks you through a test order and which events should appear, in which order, with what values."
+        }
+      ],
+      "starter": "Meta says I had 60 purchases last week but my Shopify store shows 34. Help me find out why.",
+      "goodToKnow": "Tracking will never match your shop's figures exactly, because some people say no to cookies and each system counts differently. It aims for close and steady.",
+      "skillDescription": "Checks Meta ad tracking: the pixel, Conversions API, events, deduplication, values, consent and link tags. Use when Meta reports too many or too few sales, events look wrong, or before launching a campaign.",
+      "robot": {
+        "file": "robots/tracking-checker.svg",
+        "alt": "A white-faced robot with an infinity loop on its head, beside a radar screen and a trail between two points."
+      },
+      "files": {
+        "skill": "tracking-checker/SKILL.md",
+        "guide": "tracking-checker/README.md"
+      }
+    },
+    {
+      "slug": "test-planner",
+      "name": "Test Planner",
+      "firstName": "Theo",
+      "section": "marketing",
+      "category": "meta-ads",
+      "order": 83,
+      "tagline": "Plans your next ad test so you learn something, win or lose.",
+      "what": "Test Planner decides what's worth testing next and sets it up properly. One question, a fair split, a budget that can give an answer, and a decision agreed before the ads go live.",
+      "how": [
+        "Share your recent results and ideas.",
+        "It picks the test most likely to matter.",
+        "It sets the versions, budget, length and winning rule.",
+        "You get your next creative test, ready to build."
+      ],
+      "examples": [
+        {
+          "you": "I've got ten ad ideas and £600.",
+          "it": "Shows that £600 can fairly test two or three, ranks the ideas, and plans the first test."
+        },
+        {
+          "you": "We changed the image, headline and audience, and sales went up.",
+          "it": "Explains why you can't tell which one did it, and plans a follow-up that separates them."
+        }
+      ],
+      "starter": "My Instagram ads cost about £15 a sale and I have £500 for testing. What should I test next?",
+      "goodToKnow": "Small budgets can only spot big differences. If a test can't give a clear answer, it'll say so before you spend the money.",
+      "skillDescription": "Plans creative tests for Meta ads: picks what to test next, writes the hypothesis, sets the budget and length, and defines what counts as a win. Use when someone wants to test Facebook or Instagram ads, asks what to test next, or has muddled results.",
+      "robot": {
+        "file": "robots/test-planner.svg",
+        "alt": "A blue-faced robot with an infinity loop on its head, beside a bubbling flask and cards marked A and B."
+      },
+      "files": {
+        "skill": "test-planner/SKILL.md",
+        "guide": "test-planner/README.md"
+      }
+    },
+    {
+      "slug": "crawl-auditor",
+      "name": "Crawl Auditor",
+      "firstName": "Carl",
+      "section": "marketing",
+      "category": "seo",
+      "order": 84,
+      "tagline": "Finds the technical faults that hide your pages from Google.",
+      "what": "Crawl Auditor checks whether search engines can find and read your pages. It works through your crawl or Search Console report, ignores the harmless warnings, and explains the few faults that matter and who needs to fix them.",
+      "how": [
+        "Share a crawl export or Search Console report.",
+        "It checks what's blocked, broken, slow or duplicated.",
+        "It sorts real problems from harmless warnings.",
+        "You get fixes in order, written for your developer."
+      ],
+      "examples": [
+        {
+          "you": "Search Console says 240 pages are 'crawled, currently not indexed'.",
+          "it": "Groups them, finds that most are filter pages you don't need indexed, and picks out 12 real pages that need work."
+        },
+        {
+          "you": "We launched a new website and lost half our traffic.",
+          "it": "Works through redirects, blocked pages and missing content in order, starting with your old top pages."
+        }
+      ],
+      "starter": "My website isn't showing up in Google for some pages. What should I check first?",
+      "goodToKnow": "It can't crawl your whole site from a chat. A free crawler or Google Search Console gives it far better evidence to work with.",
+      "skillDescription": "Audits a website's technical SEO: crawling, indexing, redirects, duplicate pages, sitemaps, robots.txt, speed and structured data. Use when pages don't appear in Google, after a site move, or when someone shares a crawl or Search Console export.",
+      "robot": {
+        "file": "robots/crawl-auditor.svg",
+        "alt": "A white-faced robot with a globe on its head, beside a green beetle and a magnifying glass."
+      },
+      "files": {
+        "skill": "crawl-auditor/SKILL.md",
+        "guide": "crawl-auditor/README.md"
+      }
+    },
+    {
+      "slug": "query-mapper",
+      "name": "Query Mapper",
+      "firstName": "Quilla",
+      "section": "marketing",
+      "category": "seo",
+      "order": 85,
+      "tagline": "Matches what people search for to the right page on your site.",
+      "what": "Query Mapper lines up what people search for with the pages on your site. It shows where you have no answer, where two pages are fighting over the same search, and what each page should focus on.",
+      "how": [
+        "Share your page list and any search data you have.",
+        "It groups searches by what people want.",
+        "It gives each group one page, or flags a gap.",
+        "You get a map of what to keep, merge or create."
+      ],
+      "examples": [
+        {
+          "you": "I've got three blog posts about cleaning suede shoes.",
+          "it": "Compares what each one covers, picks the strongest to keep, and plans how to merge and redirect the others."
+        },
+        {
+          "you": "What pages does my accountancy firm need?",
+          "it": "Groups searches by service, customer type and question, and suggests which need a page and which belong together."
+        }
+      ],
+      "starter": "Here's a list of the pages on my website. Which searches should each one aim for, and what's missing?",
+      "goodToKnow": "It won't make up search volumes. For real numbers, bring data from Search Console, Keyword Planner or an SEO tool.",
+      "skillDescription": "Builds a keyword map: groups searches by intent, assigns each group to one page, finds gaps and pages competing with each other. Use when someone is planning site structure, choosing keywords, or has several pages chasing the same search.",
+      "robot": {
+        "file": "robots/query-mapper.svg",
+        "alt": "A blue-faced robot with a globe on its head, beside a folded map and two search bars."
+      },
+      "files": {
+        "skill": "query-mapper/SKILL.md",
+        "guide": "query-mapper/README.md"
+      }
+    },
+    {
+      "slug": "page-refresher",
+      "name": "Page Refresher",
+      "firstName": "Paige",
+      "section": "marketing",
+      "category": "seo",
+      "order": 86,
+      "tagline": "Brings old pages up to date so they earn visits again.",
+      "what": "Page Refresher improves pages you already have, which is often quicker than writing new ones. It checks what's out of date, what searchers want that you don't cover, and rewrites the parts that need it.",
+      "how": [
+        "Share the page and the search it should win.",
+        "It checks facts, gaps, structure and the title.",
+        "It marks what to keep, update, add and cut.",
+        "You get rewritten sections, ready to paste."
+      ],
+      "examples": [
+        {
+          "you": "This guide used to get 2,000 visits a month. Now it's 600.",
+          "it": "Checks which searches were lost, finds dated advice and a missing cost section, and rewrites both."
+        },
+        {
+          "you": "Can I just change the date to look fresh?",
+          "it": "Explains why a new date with old content doesn't help readers or rankings, and lists the real updates worth making."
+        }
+      ],
+      "starter": "I'll paste a blog post from 2023 that's losing traffic. What should I update, add and cut?",
+      "goodToKnow": "It can suggest facts to check, but you need to confirm anything about your own prices, products or experience before you publish.",
+      "skillDescription": "Refreshes existing web pages for search: finds what's out of date, thin or off-target, and rewrites titles, openings and sections. Use when a page is losing traffic, has old facts, or ranks just below the first page.",
+      "robot": {
+        "file": "robots/page-refresher.svg",
+        "alt": "A white-faced robot with a globe on its head, beside a page with refresh arrows and a new green shoot."
+      },
+      "files": {
+        "skill": "page-refresher/SKILL.md",
+        "guide": "page-refresher/README.md"
+      }
+    },
+    {
+      "slug": "internal-linker",
+      "name": "Internal Linker",
+      "firstName": "Linus",
+      "section": "marketing",
+      "category": "seo",
+      "order": 87,
+      "tagline": "Links your pages together so people, and Google, find them.",
+      "what": "Internal Linker finds your lonely pages and connects them to the rest of your site. It chooses the best places to link from and writes the sentence and link text, so you only have to paste.",
+      "how": [
+        "Share your page list, and say which pages matter most.",
+        "It finds pages with too few links pointing to them.",
+        "It picks the best places to link from.",
+        "You get exact sentences and link text to paste in."
+      ],
+      "examples": [
+        {
+          "you": "My most profitable service page gets no visits.",
+          "it": "Finds six related blog posts, and writes a natural sentence and link for each one."
+        },
+        {
+          "you": "Should every page link to every other page?",
+          "it": "Explains why that helps nobody, and suggests a simple hub page with the closest topics linked together."
+        }
+      ],
+      "starter": "Here are my website's pages. The one I most want people to find is my kitchen fitting page. Where should I add links to it?",
+      "goodToKnow": "It works best with a full page list from your sitemap or a crawler. Without the page text, it'll mark its suggestions as ones to check.",
+      "skillDescription": "Plans internal links: finds pages with few links, chooses where to link from, and writes natural link text. Use when important pages get little traffic, a site has many blog posts, or someone asks how to structure links.",
+      "robot": {
+        "file": "robots/internal-linker.svg",
+        "alt": "A blue-faced robot with a globe on its head, beside two links of a chain and three joined pages."
+      },
+      "files": {
+        "skill": "internal-linker/SKILL.md",
+        "guide": "internal-linker/README.md"
+      }
+    },
+    {
+      "slug": "worklist-builder",
+      "name": "Worklist Builder",
+      "firstName": "Wanda",
+      "section": "marketing",
+      "category": "seo",
+      "order": 88,
+      "tagline": "Turns a pile of SEO findings into one ordered to-do list.",
+      "what": "Worklist Builder takes everything your audits and reports have thrown up and makes one tidy list. Each line is a page, a job, a reason and an owner, with the ones that matter most at the top.",
+      "how": [
+        "Paste in your audits, reports and ideas.",
+        "It merges repeats and groups jobs by page.",
+        "It scores each by impact, effort and confidence.",
+        "You get a URL worklist, with this month's jobs first."
+      ],
+      "examples": [
+        {
+          "you": "I have a 60-page SEO audit and two hours a week.",
+          "it": "Boils it down to the eight jobs worth doing this month, and parks the rest with a reason."
+        },
+        {
+          "you": "My developer and I both have SEO lists.",
+          "it": "Merges them, spots four overlaps, and splits the work by who can do it."
+        }
+      ],
+      "starter": "I'll paste my SEO audit findings. I have about three hours a week. What should I do first?",
+      "goodToKnow": "Its scores are informed judgement, not a formula. Change the order if you know something about the business that it doesn't.",
+      "skillDescription": "Turns SEO findings into a prioritised URL worklist: removes duplicates, scores impact and effort, and assigns owners and checks. Use when someone has audits or reports but doesn't know where to start, or needs an SEO plan for the month.",
+      "robot": {
+        "file": "robots/worklist-builder.svg",
+        "alt": "A white-faced robot with a globe on its head, beside a clipboard of ticked jobs and a stack of priorities."
+      },
+      "files": {
+        "skill": "worklist-builder/SKILL.md",
+        "guide": "worklist-builder/README.md"
+      }
+    },
+    {
+      "slug": "question-miner",
+      "name": "Question Miner",
+      "firstName": "Digby",
+      "section": "marketing",
+      "category": "aeo",
+      "order": 89,
+      "tagline": "Digs up the real questions your customers ask.",
+      "what": "Question Miner collects the questions people ask about what you sell, in the words they use. It sorts them by stage and importance, so you know which ones to answer first and where.",
+      "how": [
+        "Share emails, reviews, chats or just your topic.",
+        "It pulls out every real question, in people's own words.",
+        "It groups them and removes the repeats.",
+        "You get a ranked list of questions to answer."
+      ],
+      "examples": [
+        {
+          "you": "Here are 50 emails from customers.",
+          "it": "Pulls out 19 different questions, shows that delivery times and sizing make up half, and ranks them."
+        },
+        {
+          "you": "What do people ask before buying a hot tub?",
+          "it": "Lists likely questions on cost, power, installation and upkeep, and marks which ones it found and which are educated guesses."
+        }
+      ],
+      "starter": "I run a small driving school. What questions do learners and their parents ask before booking?",
+      "goodToKnow": "Without real emails or a web search, its list is educated guesses, and it'll label them. Take out names and contact details before you paste customer messages.",
+      "skillDescription": "Finds and organises the questions customers ask: from support emails, sales calls, reviews, forums and search. Use when someone needs FAQ ideas, content topics, or questions to answer for Google's AI answers and AI assistants.",
+      "robot": {
+        "file": "robots/question-miner.svg",
+        "alt": "A blue-faced robot with a question bubble on its head, beside a pickaxe and a rock hiding a question mark."
+      },
+      "files": {
+        "skill": "question-miner/SKILL.md",
+        "guide": "question-miner/README.md"
+      }
+    },
+    {
+      "slug": "answer-writer",
+      "name": "Answer Writer",
+      "firstName": "Ansel",
+      "section": "marketing",
+      "category": "aeo",
+      "order": 90,
+      "tagline": "Writes short, clear answers that people and AI can quote.",
+      "what": "Answer Writer gives each question a straight answer in the first sentence or two, then the detail that backs it up. That's easier for busy readers, and easier for search engines and AI assistants to quote.",
+      "how": [
+        "Give it a question and the facts you know.",
+        "It writes the answer first, in a sentence or two.",
+        "It adds the detail, limits and an example.",
+        "You get an answer ready for your page."
+      ],
+      "examples": [
+        {
+          "you": "How long does a loft conversion take?",
+          "it": "Writes a two-sentence answer using your own typical timings, then what makes it longer, with a note to confirm the figures."
+        },
+        {
+          "you": "Our page takes 400 words to say whether we deliver to Scotland.",
+          "it": "Moves 'Yes, in three to five working days' to the top and trims the rest."
+        }
+      ],
+      "starter": "Write a clear answer to 'How much does it cost to rewire a house?' for my electrician's website. Ask me what you need first.",
+      "goodToKnow": "Nobody can guarantee being quoted by an AI assistant. Clear, accurate, well-sourced answers give you a better chance, and help your readers either way.",
+      "skillDescription": "Writes direct, self-contained answers to customer questions for web pages, help centres, Google's AI answers and AI assistants. Use when someone wants to be quoted by answer engines, needs clear answers to common questions, or has pages that bury the answer.",
+      "robot": {
+        "file": "robots/answer-writer.svg",
+        "alt": "A white-faced robot with a question bubble on its head, beside a speech bubble and a quill."
+      },
+      "files": {
+        "skill": "answer-writer/SKILL.md",
+        "guide": "answer-writer/README.md"
+      }
+    },
+    {
+      "slug": "fact-checker",
+      "name": "Fact Checker",
+      "firstName": "Faisal",
+      "section": "marketing",
+      "category": "aeo",
+      "order": 91,
+      "tagline": "Checks every claim before you publish it.",
+      "what": "Fact Checker goes through your draft and tests every claim, number, name and date. It looks for the original source, tells you what it couldn't check, and rewrites shaky lines so they're true.",
+      "how": [
+        "Paste your draft and any sources.",
+        "It lists every claim that could be right or wrong.",
+        "It checks each one against the best source it can find.",
+        "You get a verdict on each, with safer wording."
+      ],
+      "examples": [
+        {
+          "you": "'90% of start-ups fail in the first year.' Can I use that?",
+          "it": "Looks for the original study, shows that the popular figure isn't backed up, and suggests an official statistic instead."
+        },
+        {
+          "you": "Check this product page before it goes live.",
+          "it": "Flags 'clinically proven' and 'UK's favourite' as claims that need evidence, and suggests wording you can support."
+        }
+      ],
+      "starter": "I'll paste an article I'm about to publish. Check every fact and tell me what needs a source.",
+      "goodToKnow": "It needs web search to check live facts. Without it, it can only spot the claims that need checking. For legal, medical or financial content, ask an expert too.",
+      "skillDescription": "Checks the facts in a draft: lists every claim, looks for the original source, marks each as supported, wrong, out of date or unproven, and suggests safer wording. Use before publishing a page, post, report or advert, or when someone doubts a statistic.",
+      "robot": {
+        "file": "robots/fact-checker.svg",
+        "alt": "A blue-faced robot with a question bubble on its head, beside a green shield with a tick, and a magnifying glass."
+      },
+      "files": {
+        "skill": "fact-checker/SKILL.md",
+        "guide": "fact-checker/README.md"
+      }
+    },
+    {
+      "slug": "faq-builder",
+      "name": "FAQ Builder",
+      "firstName": "Fatima",
+      "section": "marketing",
+      "category": "aeo",
+      "order": 92,
+      "tagline": "Builds an FAQ page that answers what people really ask.",
+      "what": "FAQ Builder makes an FAQ that saves you emails. It picks questions people really ask, groups them sensibly, keeps answers short, and moves anything that belongs on another page.",
+      "how": [
+        "Share your common questions or your current FAQ.",
+        "It keeps the real ones and cuts the filler.",
+        "It groups, orders and answers them.",
+        "You get a finished FAQ, plus where each part should live."
+      ],
+      "examples": [
+        {
+          "you": "Our FAQ has 70 questions.",
+          "it": "Cuts it to 24 in five groups, merges the repeats, and moves nine to the pages where people need them."
+        },
+        {
+          "you": "Should I add FAQ schema to get those drop-downs in Google?",
+          "it": "Explains that Google has stopped showing FAQ rich results, so the markup won't bring them back, and that good answers still help readers."
+        }
+      ],
+      "starter": "Help me build an FAQ for my holiday cottage. Guests ask about dogs, parking, check-in and wifi.",
+      "goodToKnow": "It writes from what you tell it, so check policies and prices before you publish. An FAQ works best alongside clear pages, not in place of them.",
+      "skillDescription": "Builds and tidies FAQ pages and sections: chooses the questions, orders and groups them, writes the answers and links to detail. Use when someone needs an FAQ, has one that's long and messy, or asks about FAQ markup.",
+      "robot": {
+        "file": "robots/faq-builder.svg",
+        "alt": "A white-faced robot with a question bubble on its head, beside a stack of questions and some building blocks."
+      },
+      "files": {
+        "skill": "faq-builder/SKILL.md",
+        "guide": "faq-builder/README.md"
+      }
+    },
+    {
+      "slug": "passage-reviewer",
+      "name": "Passage Reviewer",
+      "firstName": "Pascal",
+      "section": "marketing",
+      "category": "aeo",
+      "order": 93,
+      "tagline": "Checks each section of a page makes sense on its own.",
+      "what": "Passage Reviewer reads your page the way an AI assistant might: one section at a time. It checks that each makes sense by itself, answers something, and backs up what it says, then hands you ready-to-cite answers.",
+      "how": [
+        "Paste a page and say who it's for.",
+        "It splits it into passages and scores each one.",
+        "It rewrites those that are vague or lean on others.",
+        "You get ready-to-cite answers for the page."
+      ],
+      "examples": [
+        {
+          "you": "Is this section good enough to be quoted?",
+          "it": "Finds that 'this makes it ideal' doesn't say what 'this' is, and rewrites it to stand on its own."
+        },
+        {
+          "you": "Review my guide to pension transfers.",
+          "it": "Scores 11 passages, passes six, rewrites four, and flags one that needs an expert to check."
+        }
+      ],
+      "starter": "I'll paste a page from my website. Check each section and tell me which ones an AI assistant could quote as they are.",
+      "goodToKnow": "It judges how clear and complete the writing is. Whether an AI assistant quotes you also depends on trust, competition and luck.",
+      "skillDescription": "Reviews web page passages for clarity, completeness and quotability: checks each section answers one question, stands alone and is backed up, then rewrites weak ones. Use when someone wants content that's ready for AI answers or featured snippets.",
+      "robot": {
+        "file": "robots/passage-reviewer.svg",
+        "alt": "A blue-faced robot with a question bubble on its head, beside a page with one passage highlighted, and quotation marks."
+      },
+      "files": {
+        "skill": "passage-reviewer/SKILL.md",
+        "guide": "passage-reviewer/README.md"
+      }
+    },
+    {
+      "slug": "prompt-tracker",
+      "name": "Prompt Tracker",
+      "firstName": "Pablo",
+      "section": "marketing",
+      "category": "geo",
+      "order": 94,
+      "tagline": "Tests what AI assistants say when people ask about your field.",
+      "what": "Prompt Tracker sets up a simple, repeatable check of what AI assistants say about your field. It writes the questions a real customer would ask, tells you how to test them fairly, and reads the results with you.",
+      "how": [
+        "Tell it what you sell, where, and to whom.",
+        "It writes prompts real customers would ask.",
+        "You run them, following its simple method.",
+        "It reads the results and starts your log."
+      ],
+      "examples": [
+        {
+          "you": "Does ChatGPT recommend my hotel?",
+          "it": "Writes 15 prompts guests might use, from 'quiet hotel in Whitby' to 'dog-friendly weekend', and a sheet to record who gets named."
+        },
+        {
+          "you": "Last week we were mentioned, this week we weren't.",
+          "it": "Explains that answers vary between runs, and suggests repeating each prompt several times before calling it a change."
+        }
+      ],
+      "starter": "I run an independent bookshop in Norwich. Set me up to check whether AI assistants recommend us.",
+      "goodToKnow": "AI answers change from one run to the next and from person to person, so one test proves very little. It looks for patterns over weeks.",
+      "skillDescription": "Plans and records AI visibility checks: builds a fixed set of prompts, a method for testing them across ChatGPT, Gemini, Perplexity and Claude, and a log for spotting change. Use when someone asks whether AI assistants recommend their business, or wants to track it.",
+      "robot": {
+        "file": "robots/prompt-tracker.svg",
+        "alt": "A white-faced robot with a golden spark on its head, beside a screen showing a pulse, and a prompt bubble."
+      },
+      "files": {
+        "skill": "prompt-tracker/SKILL.md",
+        "guide": "prompt-tracker/README.md"
+      }
+    },
+    {
+      "slug": "mention-logger",
+      "name": "Mention Logger",
+      "firstName": "Monty",
+      "section": "marketing",
+      "category": "geo",
+      "order": 95,
+      "tagline": "Keeps a tidy record of where your brand gets mentioned.",
+      "what": "Mention Logger turns scattered screenshots and links into one clear log. For each mention it records who said it, what they said, whether it's true and whether it needs a reply.",
+      "how": [
+        "Paste mentions, links or AI answers.",
+        "It records each one in the same tidy format.",
+        "It checks the facts and the tone.",
+        "You get a log, with the few that need action on top."
+      ],
+      "examples": [
+        {
+          "you": "Here are 12 AI answers that mention us.",
+          "it": "Logs each one, finds that three give your old address, and traces it to a directory listing."
+        },
+        {
+          "you": "Someone on Reddit says we overcharge.",
+          "it": "Records it fairly, notes how many people replied, and suggests whether to answer, fix something or leave it."
+        }
+      ],
+      "starter": "I'll paste some places my business has been mentioned. Sort them into a log and tell me which need action.",
+      "goodToKnow": "It logs what you give it or what it can find with web search. It can't watch the internet around the clock.",
+      "skillDescription": "Logs and sorts brand mentions in AI answers, articles, forums and social posts: what was said, whether it's accurate, how it feels and what to do. Use when someone wants to track what's said about their business or has a pile of mentions to sort.",
+      "robot": {
+        "file": "robots/mention-logger.svg",
+        "alt": "A blue-faced robot with a golden spark on its head, beside a big at sign and a notebook."
+      },
+      "files": {
+        "skill": "mention-logger/SKILL.md",
+        "guide": "mention-logger/README.md"
+      }
+    },
+    {
+      "slug": "citation-mapper",
+      "name": "Citation Mapper",
+      "firstName": "Cyrus",
+      "section": "marketing",
+      "category": "geo",
+      "order": 96,
+      "tagline": "Shows which websites AI assistants trust in your field.",
+      "what": "Citation Mapper looks at the links behind AI answers. It shows which sites come up again and again in your field, whether you're on them, and which gaps are worth closing first.",
+      "how": [
+        "Paste AI answers with their source links.",
+        "It counts and sorts the sites they lean on.",
+        "It checks where you and your rivals appear.",
+        "You get a source map and the best gaps to fill."
+      ],
+      "examples": [
+        {
+          "you": "Perplexity keeps recommending my competitor.",
+          "it": "Finds that four of the seven sources are 'best of' lists they're on and you aren't, and ranks which to approach."
+        },
+        {
+          "you": "Which directories actually matter for a law firm?",
+          "it": "Counts the ones that appear in your test answers, so you can skip the rest."
+        }
+      ],
+      "starter": "Here are some AI answers about accountants in Manchester, with their links. Which sources matter most, and where am I missing?",
+      "goodToKnow": "It can only map links the assistant shows. Being on those sites may help, but nobody outside the AI companies knows exactly how sources are chosen.",
+      "skillDescription": "Maps the sources AI assistants cite: counts sites and pages, sorts them by type, shows where rivals appear and the business doesn't, and finds gaps to fill. Use when someone has AI answers with links, or asks why AI recommends their competitors.",
+      "robot": {
+        "file": "robots/citation-mapper.svg",
+        "alt": "A white-faced robot with a golden spark on its head, beside a web of connected dots and quotation marks."
+      },
+      "files": {
+        "skill": "citation-mapper/SKILL.md",
+        "guide": "citation-mapper/README.md"
+      }
+    },
+    {
+      "slug": "review-monitor",
+      "name": "Review Monitor",
+      "firstName": "Reggie",
+      "section": "marketing",
+      "category": "geo",
+      "order": 97,
+      "tagline": "Reads all your reviews and tells you what they add up to.",
+      "what": "Review Monitor reads your reviews together, not one at a time. It finds what people praise, what keeps going wrong and what needs a reply today, and helps you ask for more reviews the right way.",
+      "how": [
+        "Paste or upload your reviews, with dates.",
+        "It groups them into themes and counts each.",
+        "It flags urgent ones and spots what's changing.",
+        "You get the themes, replies to send and what to fix."
+      ],
+      "examples": [
+        {
+          "you": "Here are 80 Google reviews.",
+          "it": "Finds that staff friendliness is your strongest theme, and that complaints about waiting began in September."
+        },
+        {
+          "you": "Can I offer 10% off for a five-star review?",
+          "it": "Explains that paying for positive reviews can break UK rules and most sites' policies, and suggests a fair way to ask everyone."
+        }
+      ],
+      "starter": "I'll paste my last 40 reviews. What do people love, what keeps going wrong, and which need a reply?",
+      "goodToKnow": "It works on the reviews you give it and can't watch review sites by itself. Reviews come from a vocal few, so check big decisions against other evidence.",
+      "skillDescription": "Analyses customer reviews: themes, trends, urgent problems, useful phrases and reply drafts, across Google, Trustpilot, Amazon and others. Use when someone has reviews to make sense of, a falling rating, or wants to ask for reviews properly.",
+      "robot": {
+        "file": "robots/review-monitor.svg",
+        "alt": "A blue-faced robot with a golden spark on its head, beside a card of gold stars and a thumbs up."
+      },
+      "files": {
+        "skill": "review-monitor/SKILL.md",
+        "guide": "review-monitor/README.md"
+      }
+    },
+    {
+      "slug": "source-outreach",
+      "name": "Source Outreach",
+      "firstName": "Soraya",
+      "section": "marketing",
+      "category": "geo",
+      "order": 98,
+      "tagline": "Gets you mentioned on the sites that matter, honestly.",
+      "what": "Source Outreach helps you get onto the sites people, and AI assistants, look to in your field. It finds a real reason for each one to include you, writes a short personal message, and keeps your AI visibility log up to date.",
+      "how": [
+        "Share your target sites, or ask it to suggest some.",
+        "It works out what each one would find useful.",
+        "It writes a short pitch and one follow-up for each.",
+        "You get messages to send, and an AI visibility log."
+      ],
+      "examples": [
+        {
+          "you": "How do I get into 'best coffee roasters' lists?",
+          "it": "Picks the lists that fit, and writes a short note offering samples and facts, with no strings attached."
+        },
+        {
+          "you": "A directory has our old phone number.",
+          "it": "Writes a two-line correction request, and lists the other places to check."
+        }
+      ],
+      "starter": "I make plastic-free cleaning products. Help me get included in round-up articles and directories that matter.",
+      "goodToKnow": "You send the messages, so read each one first. Most outreach gets no reply, and that's normal.",
+      "skillDescription": "Plans honest outreach to websites, journalists, directories and list writers: picks targets, finds a reason they'd care, writes short pitches and follow-ups, and logs it all. Use when someone wants to be included in articles, lists or directories that AI assistants and customers rely on.",
+      "robot": {
+        "file": "robots/source-outreach.svg",
+        "alt": "A white-faced robot with a golden spark on its head, beside a paper plane and its dotted trail."
+      },
+      "files": {
+        "skill": "source-outreach/SKILL.md",
+        "guide": "source-outreach/README.md"
+      }
+    },
+    {
+      "slug": "catalogue-auditor",
+      "name": "Catalogue Auditor",
+      "firstName": "Cathy",
+      "section": "marketing",
+      "category": "shopify",
+      "order": 99,
+      "tagline": "Finds the gaps and mistakes in your product listings.",
+      "what": "Catalogue Auditor checks your products the way a fussy shopper would. It finds missing sizes, odd titles, thin descriptions and products in the wrong place, then groups the fixes so you can do them in bulk.",
+      "how": [
+        "Export your products from Shopify and share the file.",
+        "It checks every product for gaps and oddities.",
+        "It groups problems you can fix together.",
+        "You get a fix list, with your best sellers first."
+      ],
+      "examples": [
+        {
+          "you": "Here's my product export, 320 items.",
+          "it": "Finds 41 with no barcode, 18 with one photo, and three ways of writing 'navy', grouped so each is one bulk edit."
+        },
+        {
+          "you": "Google Merchant Center rejected 25 products.",
+          "it": "Sorts the rejections by reason, and shows that one missing field causes most of them."
+        }
+      ],
+      "starter": "I'll upload my Shopify product export. What's missing or inconsistent, and what should I fix first?",
+      "goodToKnow": "It works from your export and can't change your shop. Always keep a copy of the original file before you import any changes.",
+      "skillDescription": "Audits an online shop's product catalogue: missing details, inconsistent titles, variants, images, categories, barcodes and feed errors. Use when someone shares a Shopify product export, has messy listings, or gets Google Merchant Center errors.",
+      "robot": {
+        "file": "robots/catalogue-auditor.svg",
+        "alt": "A blue-faced robot with a shopping bag on its head, beside a stack of parcels and a magnifying glass."
+      },
+      "files": {
+        "skill": "catalogue-auditor/SKILL.md",
+        "guide": "catalogue-auditor/README.md"
+      }
+    },
+    {
+      "slug": "product-copywriter",
+      "name": "Product Copywriter",
+      "firstName": "Phoebe",
+      "section": "marketing",
+      "category": "shopify",
+      "order": 100,
+      "tagline": "Writes product pages that answer questions and sell.",
+      "what": "Product Copywriter turns a list of features into a page that helps someone decide. It says who it's for, what it's like to use and what they need to know before buying, in your shop's voice.",
+      "how": [
+        "Share the facts, photos or your current description.",
+        "It asks what customers ask before they buy.",
+        "It writes the title, description and key details.",
+        "You get copy ready to paste, in a repeatable format."
+      ],
+      "examples": [
+        {
+          "you": "Waterproof jacket, 3 layers, 480g, recycled nylon.",
+          "it": "Writes a page that opens with the walks it suits, explains the fabric in plain words, and lists weight, fit and care."
+        },
+        {
+          "you": "I've 60 candles to describe and they all sound the same.",
+          "it": "Sets up a pattern with a different opening angle for each scent family, and writes the first five for you to approve."
+        }
+      ],
+      "starter": "Write a product page for a handmade oak chopping board, 40 x 25cm, £48, made in Wales.",
+      "goodToKnow": "It only uses facts you give it. Check sizes, materials, allergens and safety information yourself before you publish.",
+      "skillDescription": "Writes product titles, descriptions, bullet points, size and care details, and search descriptions for online shops. Use when someone needs product copy, uses the manufacturer's wording, or has products that get visits but few sales.",
+      "robot": {
+        "file": "robots/product-copywriter.svg",
+        "alt": "A white-faced robot with a shopping bag on its head, beside a large product label and a pencil."
+      },
+      "files": {
+        "skill": "product-copywriter/SKILL.md",
+        "guide": "product-copywriter/README.md"
+      }
+    },
+    {
+      "slug": "margin-analyst",
+      "name": "Margin Analyst",
+      "firstName": "Margot",
+      "section": "marketing",
+      "category": "shopify",
+      "order": 101,
+      "tagline": "Shows which products really make you money.",
+      "what": "Margin Analyst follows the money on each product, all the way to what's left after postage, card fees, returns and ads. It often finds that a best seller earns very little, and shows what to do about it.",
+      "how": [
+        "Share prices, costs, fees and sales by product.",
+        "It works out the profit left on each order.",
+        "It ranks your products by the money they make.",
+        "You get what to push, reprice, bundle or drop."
+      ],
+      "examples": [
+        {
+          "you": "My best seller is £20 and costs me £8. Good margin?",
+          "it": "Takes off VAT, postage, card fees and ad cost, and shows that £8.67 before postage, fees and ads becomes a small loss at £6 a sale on ads."
+        },
+        {
+          "you": "Can I afford free delivery?",
+          "it": "Finds the order value at which it pays for itself, and suggests a threshold just above your average order."
+        }
+      ],
+      "starter": "I sell a £25 product that costs me £9, with £3.50 postage. I'm VAT registered. What do I really make on each order?",
+      "goodToKnow": "It's a planning tool, not accounting advice. Check VAT and tax treatment with your accountant.",
+      "skillDescription": "Works out product and order profitability for online shops: product cost, delivery, fees, returns, discounts and ad spend, then shows what to push, reprice or drop. Use when someone asks which products make money, how to price, or whether they can afford a discount.",
+      "robot": {
+        "file": "robots/margin-analyst.svg",
+        "alt": "A blue-faced robot with a shopping bag on its head, beside a percent sign and a pile of pound coins."
+      },
+      "files": {
+        "skill": "margin-analyst/SKILL.md",
+        "guide": "margin-analyst/README.md"
+      }
+    },
+    {
+      "slug": "stock-watcher",
+      "name": "Stock Watcher",
+      "firstName": "Stan",
+      "section": "marketing",
+      "category": "shopify",
+      "order": 102,
+      "tagline": "Tells you what to reorder, when, and how much.",
+      "what": "Stock Watcher compares how fast things sell with how long they take to arrive. It tells you what will run out, what to order now, and what's just sitting there.",
+      "how": [
+        "Share stock levels, recent sales and delivery times.",
+        "It works out how many weeks each item has left.",
+        "It allows for delays and busy periods.",
+        "You get an order list, and slow stock to clear."
+      ],
+      "examples": [
+        {
+          "you": "I've got 120 left, sell 20 a week, and it takes 5 weeks to arrive.",
+          "it": "Shows you have six weeks' stock and should order this week, since a two-week cushion means reordering at 140."
+        },
+        {
+          "you": "I've £4,000 of summer stock left in October.",
+          "it": "Compares bundles, a markdown and holding it until spring, with the cash and storage cost of each."
+        }
+      ],
+      "starter": "I'll paste my stock levels and last 8 weeks of sales. What will run out first, and what should I reorder?",
+      "goodToKnow": "It uses the numbers you give it and can't watch your shop live. Forecasts are weakest for new products and one-off spikes.",
+      "skillDescription": "Plans stock for online shops: how many weeks are left, when to reorder and how many, slow sellers to clear, and plans for busy seasons. Use when someone shares stock and sales figures, runs out often, or has too much money in stock.",
+      "robot": {
+        "file": "robots/stock-watcher.svg",
+        "alt": "A white-faced robot with a shopping bag on its head, beside a warehouse of boxes and a stock chart."
+      },
+      "files": {
+        "skill": "stock-watcher/SKILL.md",
+        "guide": "stock-watcher/README.md"
+      }
+    },
+    {
+      "slug": "returns-analyst",
+      "name": "Returns Analyst",
+      "firstName": "Renata",
+      "section": "marketing",
+      "category": "shopify",
+      "order": 103,
+      "tagline": "Finds out why things come back, and how to stop it.",
+      "what": "Returns Analyst works out why customers send things back. It finds the products, sizes or descriptions behind most of it, works out what it costs you, and pulls everything into store-ready actions.",
+      "how": [
+        "Share your returns, with reasons if you have them.",
+        "It finds which products and reasons stand out.",
+        "It works out what returns really cost you.",
+        "You get store-ready actions, biggest saving first."
+      ],
+      "examples": [
+        {
+          "you": "A third of our dresses come back.",
+          "it": "Shows that most are 'too small' in two styles from one supplier, and rewrites the size advice for those two first."
+        },
+        {
+          "you": "Can I refuse returns on sale items?",
+          "it": "Explains that sale items sold online usually have the same cancellation rights, and points you to the official guidance."
+        }
+      ],
+      "starter": "I'll paste last quarter's returns with the reasons customers gave. What's causing most of them, and what should I fix?",
+      "goodToKnow": "It gives general information about returns rules, not legal advice. Check your policy against current official guidance.",
+      "skillDescription": "Analyses product returns: reasons, patterns by product, size and supplier, true cost, and fixes to listings, sizing, packing or quality. Use when someone has a high return rate, shares returns data, or wants to write a clearer returns policy.",
+      "robot": {
+        "file": "robots/returns-analyst.svg",
+        "alt": "A blue-faced robot with a shopping bag on its head, beside a parcel with a return arrow, and a note asking why."
+      },
+      "files": {
+        "skill": "returns-analyst/SKILL.md",
+        "guide": "returns-analyst/README.md"
+      }
+    },
+    {
+      "slug": "calendar-planner",
+      "name": "Calendar Planner",
+      "firstName": "Callum",
+      "section": "marketing",
+      "category": "content-social",
+      "order": 104,
+      "tagline": "Plans a month of posts you can actually keep up with.",
+      "what": "Calendar Planner builds a posting plan that fits your week. It picks a few themes, spreads them over the month, links them to what's coming up in your business, and leaves room for the unexpected.",
+      "how": [
+        "Say what you want, where you post and how long you have.",
+        "It picks three or four themes that suit your audience.",
+        "It spreads them across the month, with key dates.",
+        "You get a calendar with an idea for every slot."
+      ],
+      "examples": [
+        {
+          "you": "I run a garden centre and have two hours a week.",
+          "it": "Plans two posts a week on one channel, tied to what's in season, with one photo session covering the month."
+        },
+        {
+          "you": "I've got 30 ideas in my notes.",
+          "it": "Sorts them by theme, picks the strongest 12, and gives each a date and format."
+        }
+      ],
+      "starter": "Plan a month of Instagram posts for my cake business. I have about two hours a week.",
+      "goodToKnow": "Check key dates before you rely on them, especially moving ones such as Easter, Mother's Day and school holidays.",
+      "skillDescription": "Plans content calendars for social media, blogs and video: themes, formats, dates, workload and what to reuse. Use when someone needs a posting plan, keeps running out of ideas, or starts strong and then stops.",
+      "robot": {
+        "file": "robots/calendar-planner.svg",
+        "alt": "A white-faced robot with a film clapperboard on its head, beside a colourful calendar and a flag."
+      },
+      "files": {
+        "skill": "calendar-planner/SKILL.md",
+        "guide": "calendar-planner/README.md"
+      }
+    },
+    {
+      "slug": "hook-writer",
+      "name": "Hook Writer",
+      "firstName": "Holly",
+      "section": "marketing",
+      "category": "content-social",
+      "order": 105,
+      "tagline": "Writes first lines that make people want the second.",
+      "what": "Hook Writer fixes the first line, because that's where most people leave. It finds the most interesting thing in what you've written, and gives you a handful of true, natural-sounding ways to open with it.",
+      "how": [
+        "Paste your post, script or idea.",
+        "It finds the most interesting true thing in it.",
+        "It writes openings in several different styles.",
+        "You pick one, and it smooths the join."
+      ],
+      "examples": [
+        {
+          "you": "'We're excited to announce our new website!'",
+          "it": "Finds the useful bit, that booking now takes 30 seconds, and opens with that instead."
+        },
+        {
+          "you": "Give me a hook for a LinkedIn post about a failed launch.",
+          "it": "Offers a plain confession, a number, a moment in the story and a lesson, all from what you told it."
+        }
+      ],
+      "starter": "Here's a LinkedIn post I've written about lessons from my first year in business. Write me five better opening lines.",
+      "goodToKnow": "It won't use clickbait. If the content doesn't back up a strong opening, it'll tell you what's missing.",
+      "skillDescription": "Writes opening lines for social posts, videos, threads, emails and articles, in several styles and matched to the platform. Use when someone has good content that nobody reads, or needs a stronger first line, title or caption.",
+      "robot": {
+        "file": "robots/hook-writer.svg",
+        "alt": "A blue-faced robot with a film clapperboard on its head, beside an exclamation mark and a hook."
+      },
+      "files": {
+        "skill": "hook-writer/SKILL.md",
+        "guide": "hook-writer/README.md"
+      }
+    },
+    {
+      "slug": "repurposer",
+      "name": "Repurposer",
+      "firstName": "Remy",
+      "section": "marketing",
+      "category": "content-social",
+      "order": 106,
+      "tagline": "Turns one good piece of content into a week's worth.",
+      "what": "Repurposer takes something you've already made and finds the separate ideas inside it. Then it rebuilds each one for a different place, so it reads like it was written for there, not copied and pasted.",
+      "how": [
+        "Share an article, transcript, talk or newsletter.",
+        "It pulls out each idea that can stand alone.",
+        "It matches each idea to the best channel and format.",
+        "You get finished pieces, and an order to post them."
+      ],
+      "examples": [
+        {
+          "you": "Here's the transcript of my 40-minute podcast.",
+          "it": "Finds seven stand-alone ideas, and writes three LinkedIn posts, two short video scripts and a newsletter section."
+        },
+        {
+          "you": "Can I post the same thing everywhere?",
+          "it": "Shows how the same idea changes for LinkedIn, Instagram and email, with an example of each."
+        }
+      ],
+      "starter": "I'll paste a blog post. Turn it into three LinkedIn posts, an Instagram carousel and a short email.",
+      "goodToKnow": "It's only as good as the original. If you're using other people's words, pictures or music, make sure you have permission.",
+      "skillDescription": "Turns one piece of content (a blog post, video, podcast, talk or newsletter) into posts, clips, carousels, emails and more, adapted to each channel. Use when someone wants more from what they've already made, or shares a transcript or article.",
+      "robot": {
+        "file": "robots/repurposer.svg",
+        "alt": "A white-faced robot with a film clapperboard on its head, beside one page becoming three smaller pieces, and two turning arrows."
+      },
+      "files": {
+        "skill": "repurposer/SKILL.md",
+        "guide": "repurposer/README.md"
+      }
+    },
+    {
+      "slug": "video-scripter",
+      "name": "Video Scripter",
+      "firstName": "Vikram",
+      "section": "marketing",
+      "category": "content-social",
+      "order": 107,
+      "tagline": "Writes short video scripts you can film on your phone.",
+      "what": "Video Scripter gives you words you'd actually say, plus what to show while you say them. Each script has timings, on-screen text and a simple shot list, planned for the kit and confidence you've got.",
+      "how": [
+        "Say your idea, the platform and how you'll film.",
+        "It finds the one point and a strong opening.",
+        "It writes the words, shots and on-screen text.",
+        "You get a script with timings and a shot list."
+      ],
+      "examples": [
+        {
+          "you": "30 seconds on how to sharpen a kitchen knife.",
+          "it": "Opens on the knife failing to cut a tomato, gives three steps with a shot for each, and ends on the clean slice."
+        },
+        {
+          "you": "I hate being on camera.",
+          "it": "Writes a version with just your hands and a voice-over, and a shot list for ten minutes' filming."
+        }
+      ],
+      "starter": "Write a 30-second Reel script showing how I restore old chairs. I'll film it on my phone, on my own.",
+      "goodToKnow": "Timings are a guide. Read it aloud before filming and cut anything that feels stiff. Only use music you're allowed to use for business.",
+      "skillDescription": "Writes video scripts for TikTok, Instagram Reels, YouTube Shorts, longer YouTube videos and ads, with shots, on-screen text and timings. Use when someone needs a video script or shot list, or wants to turn an idea into something they can film.",
+      "robot": {
+        "file": "robots/video-scripter.svg",
+        "alt": "A blue-faced robot with a film clapperboard on its head, beside a video camera and a script."
+      },
+      "files": {
+        "skill": "video-scripter/SKILL.md",
+        "guide": "video-scripter/README.md"
+      }
+    },
+    {
+      "slug": "community-replier",
+      "name": "Community Replier",
+      "firstName": "Carmen",
+      "section": "marketing",
+      "category": "content-social",
+      "order": 108,
+      "tagline": "Helps you answer comments and messages like a human.",
+      "what": "Community Replier sorts your comments into what needs an answer now, what can wait and what to leave alone. Then it drafts channel-ready posts and replies that sound like you, not like a help desk.",
+      "how": [
+        "Paste your comments and messages.",
+        "It sorts them: now, later, hide or ignore.",
+        "It drafts a reply to each, in your voice.",
+        "You check, tweak and post them yourself."
+      ],
+      "examples": [
+        {
+          "you": "'Been waiting 3 weeks, absolute joke.'",
+          "it": "Drafts a short public apology with a clear next step, plus a private message asking for the order number."
+        },
+        {
+          "you": "Someone keeps posting rude comments.",
+          "it": "Suggests one calm reply, then when to hide, block or report, and what to keep a record of."
+        }
+      ],
+      "starter": "I'll paste today's comments from our Facebook page. Which ones need a reply, and what should I say?",
+      "goodToKnow": "You post the replies, so read each one first. Take out names and private details before you paste messages.",
+      "skillDescription": "Drafts replies to social media comments, direct messages and community posts, sorts them by urgency, and handles criticism and trolls. Use when someone has comments to answer, a complaint in public, or wants a consistent reply style.",
+      "robot": {
+        "file": "robots/community-replier.svg",
+        "alt": "A white-faced robot with a film clapperboard on its head, beside two chat bubbles and a heart."
+      },
+      "files": {
+        "skill": "community-replier/SKILL.md",
+        "guide": "community-replier/README.md"
+      }
+    },
+    {
+      "slug": "welcome-flow-builder",
+      "name": "Welcome Flow Builder",
+      "firstName": "Wilf",
+      "section": "marketing",
+      "category": "email-lifecycle",
+      "order": 109,
+      "tagline": "Writes the emails that greet new subscribers and customers.",
+      "what": "Welcome Flow Builder plans the first few emails someone gets from you, when they're most interested. Each one has a single job, from delivering what you promised to helping them take the next step.",
+      "how": [
+        "Say what people sign up for and what you'd like next.",
+        "It plans three to five emails, each with one job.",
+        "It writes the subject lines and the emails.",
+        "You get the full sequence, with timings and exits."
+      ],
+      "examples": [
+        {
+          "you": "People join my list for a free recipe book, then nothing.",
+          "it": "Plans four emails over ten days: the book, a favourite recipe, your story, and an invitation to your class."
+        },
+        {
+          "you": "Should I send a discount in the first email?",
+          "it": "Weighs it up with your margin, and suggests holding it until email three for people who haven't bought."
+        }
+      ],
+      "starter": "People join my mailing list for a free sewing pattern. Write me a welcome series that leads to my online course.",
+      "goodToKnow": "You'll need to set it up in your own email tool. Check what people agreed to when they signed up before you send marketing.",
+      "skillDescription": "Plans and writes welcome email sequences for new subscribers, customers or trial users: timing, purpose, subject lines, copy and when to stop. Use when someone needs a welcome email, an onboarding series, or gets sign-ups who never buy.",
+      "robot": {
+        "file": "robots/welcome-flow-builder.svg",
+        "alt": "A blue-faced robot with an envelope on its head, beside an open door and a hello sign."
+      },
+      "files": {
+        "skill": "welcome-flow-builder/SKILL.md",
+        "guide": "welcome-flow-builder/README.md"
+      }
+    },
+    {
+      "slug": "newsletter-writer",
+      "name": "Newsletter Writer",
+      "firstName": "Nadia",
+      "section": "marketing",
+      "category": "email-lifecycle",
+      "order": 110,
+      "tagline": "Writes newsletters people look forward to.",
+      "what": "Newsletter Writer turns your notes, news and links into an issue people want to read. It finds the lead story, keeps the rest short, and builds a format you can repeat without starting from scratch.",
+      "how": [
+        "Share your notes, news and links.",
+        "It picks the lead and what to leave out.",
+        "It writes the issue and several subject lines.",
+        "You get a finished draft and a format to reuse."
+      ],
+      "examples": [
+        {
+          "you": "Here are my rough notes for this month.",
+          "it": "Leads with the customer story, turns three updates into one short list, and cuts the staff birthdays."
+        },
+        {
+          "you": "What do I call my newsletter email? 'June Newsletter'?",
+          "it": "Offers six subject lines that say what's inside, with a preview line for each."
+        }
+      ],
+      "starter": "Help me write this month's newsletter for my yoga studio. I've got a new class, a teacher profile and a holiday closure.",
+      "goodToKnow": "It writes from what you give it. Check dates, names and links before you send, and send yourself a test first.",
+      "skillDescription": "Plans, writes and edits email newsletters: subject lines, structure, stories, links and a repeatable format. Use when someone needs a newsletter issue, is starting one, or has falling clicks.",
+      "robot": {
+        "file": "robots/newsletter-writer.svg",
+        "alt": "A white-faced robot with an envelope on its head, beside a newspaper and a steaming mug."
+      },
+      "files": {
+        "skill": "newsletter-writer/SKILL.md",
+        "guide": "newsletter-writer/README.md"
+      }
+    },
+    {
+      "slug": "segment-builder",
+      "name": "Segment Builder",
+      "firstName": "Serena",
+      "section": "marketing",
+      "category": "email-lifecycle",
+      "order": 111,
+      "tagline": "Sorts your mailing list so people get what suits them.",
+      "what": "Segment Builder splits your list into a few groups worth treating differently, such as first-time buyers, regulars and people drifting away. It writes the exact rules and what each group should hear from you.",
+      "how": [
+        "Say what you know about people on your list.",
+        "It picks a few groups that behave differently.",
+        "It writes the exact rule for each group.",
+        "You get segments, messages and who to leave out."
+      ],
+      "examples": [
+        {
+          "you": "I've 4,000 subscribers and one weekly email.",
+          "it": "Suggests four groups based on last purchase and last click, with one change to the email for each."
+        },
+        {
+          "you": "How do I find my best customers?",
+          "it": "Explains a simple score using how recently, how often and how much they buy, with cut-offs from your own data."
+        }
+      ],
+      "starter": "I have a list of 2,000 people, some who've bought and some who haven't. How should I split it, and what should I send each group?",
+      "goodToKnow": "Describe your data or share totals, not the list itself. Names and email addresses don't belong in an AI chat.",
+      "skillDescription": "Builds email segments from purchase and engagement data: who's in each, the exact rules, what to send and what not to. Use when someone sends everyone the same email, asks how to split a list, or wants to use Mailchimp, Klaviyo or HubSpot segments well.",
+      "robot": {
+        "file": "robots/segment-builder.svg",
+        "alt": "A blue-faced robot with an envelope on its head, beside three coloured layers and four sorted dots."
+      },
+      "files": {
+        "skill": "segment-builder/SKILL.md",
+        "guide": "segment-builder/README.md"
+      }
+    },
+    {
+      "slug": "win-back-planner",
+      "name": "Win-back Planner",
+      "firstName": "Winnie",
+      "section": "marketing",
+      "category": "email-lifecycle",
+      "order": 112,
+      "tagline": "Invites quiet customers back, and lets the rest go kindly.",
+      "what": "Win-back Planner works out who has really drifted away, compared with how often people normally buy. Then it writes a short, friendly set of emails to bring them back, and tells you when to say goodbye.",
+      "how": [
+        "Say how often people buy and how long they've been gone.",
+        "It works out who has truly lapsed.",
+        "It writes two or three emails with a real reason to return.",
+        "You get the plan, and a rule for when to stop."
+      ],
+      "examples": [
+        {
+          "you": "Loads of customers bought once and never came back.",
+          "it": "Finds your usual gap between orders, sets 'lapsed' at twice that, and writes a helpful first email with no discount."
+        },
+        {
+          "you": "Should I offer 25% off to win people back?",
+          "it": "Suggests asking and helping first, then keeping a smaller offer for the last email, so regulars don't learn to wait for discounts."
+        }
+      ],
+      "starter": "I run an online coffee shop. Lots of people ordered once and stopped. Plan a win-back campaign.",
+      "goodToKnow": "Emailing a very old list can harm your sender reputation. Start with the most recent lapsed customers and go slowly.",
+      "skillDescription": "Plans win-back campaigns for lapsed customers and inactive subscribers: who counts as lapsed, why they left, the message, the offer and when to stop. Use when repeat sales are falling, a list has gone quiet, or someone wants to re-engage old customers.",
+      "robot": {
+        "file": "robots/win-back-planner.svg",
+        "alt": "A white-faced robot with an envelope on its head, beside a heart inside a turning-back arrow, and a waving hand."
+      },
+      "files": {
+        "skill": "win-back-planner/SKILL.md",
+        "guide": "win-back-planner/README.md"
+      }
+    },
+    {
+      "slug": "deliverability-checker",
+      "name": "Deliverability Checker",
+      "firstName": "Delia",
+      "section": "marketing",
+      "category": "email-lifecycle",
+      "order": 113,
+      "tagline": "Helps your emails reach the inbox, not the junk folder.",
+      "what": "Deliverability Checker works out why your emails aren't arriving. It checks your domain's settings, your list and your sending habits, explains each in plain words, and signs off your lifecycle sequences before they go.",
+      "how": [
+        "Say what's happening and which tool you send with.",
+        "It checks your domain settings, list and habits.",
+        "It names the likely cause and how to confirm it.",
+        "You get fixes in order, and a pre-send checklist."
+      ],
+      "examples": [
+        {
+          "you": "My emails have started going to spam.",
+          "it": "Asks what changed, finds you moved email tool without setting up DKIM, and tells you exactly what to ask your domain company for."
+        },
+        {
+          "you": "I've got an old list of 8,000 people. Can I email them all?",
+          "it": "Warns that it could harm your reputation, and checks permission first, then plans small batches starting with recent contacts."
+        }
+      ],
+      "starter": "My newsletter's clicks have halved and some people say it's in their junk folder. What should I check?",
+      "goodToKnow": "Nobody can promise the inbox. Mailbox providers keep their exact rules private and change them, so check their current sender guidelines.",
+      "skillDescription": "Checks why marketing emails land in spam: SPF, DKIM and DMARC, list quality, complaints, content and sending pattern, with fixes in order. Use when open or click rates suddenly drop, emails go to junk, or before a big send.",
+      "robot": {
+        "file": "robots/deliverability-checker.svg",
+        "alt": "A blue-faced robot with an envelope on its head, beside a postbox with its flag up, and a shield."
+      },
+      "files": {
+        "skill": "deliverability-checker/SKILL.md",
+        "guide": "deliverability-checker/README.md"
+      }
+    },
+    {
+      "slug": "data-cleaner",
+      "name": "Data Cleaner",
+      "firstName": "Daisy",
+      "section": "marketing",
+      "category": "analytics-reporting",
+      "order": 114,
+      "tagline": "Tidies messy marketing data so you can trust it.",
+      "what": "Data Cleaner gets your exports into shape before anyone draws conclusions from them. It fixes names, dates and duplicates, asks before anything risky, and keeps a list of every change it made.",
+      "how": [
+        "Share the file and say what each column means.",
+        "It lists the problems before changing anything.",
+        "It fixes the safe ones and asks about the rest.",
+        "You get a clean file and a log of every change."
+      ],
+      "examples": [
+        {
+          "you": "Our campaigns are called 'Spring Sale', 'spring-sale' and 'SpringSale24'.",
+          "it": "Groups them, checks with you that they're the same campaign, and gives you a naming rule for next time."
+        },
+        {
+          "you": "Three exports, three date formats.",
+          "it": "Spots which rows could be read as either 3 April or 4 March, and asks before converting them."
+        }
+      ],
+      "starter": "I'll share an export from my ads and one from my shop. Help me clean them so I can compare them.",
+      "goodToKnow": "Keep your original file. Take out customer names, emails and phone numbers before you share data, as totals are usually enough.",
+      "skillDescription": "Cleans marketing data: duplicates, mixed dates, inconsistent campaign names, missing values, currencies and mismatched exports, with a log of every change. Use when someone has a messy spreadsheet, exports that don't match, or data to combine.",
+      "robot": {
+        "file": "robots/data-cleaner.svg",
+        "alt": "A white-faced robot with a bar chart on its head, beside a broom and a sparkling spreadsheet."
+      },
+      "files": {
+        "skill": "data-cleaner/SKILL.md",
+        "guide": "data-cleaner/README.md"
+      }
+    },
+    {
+      "slug": "dashboard-builder",
+      "name": "Dashboard Builder",
+      "firstName": "Dash",
+      "section": "marketing",
+      "category": "analytics-reporting",
+      "order": 115,
+      "tagline": "Designs a dashboard people will actually look at.",
+      "what": "Dashboard Builder starts with the decisions you make each week, then picks the few numbers that help. You get a layout, the right chart for each number, an exact definition, and steps to build it in the tool you have.",
+      "how": [
+        "Say who it's for and what they decide each week.",
+        "It picks a handful of numbers that help.",
+        "It designs the layout and chooses each chart.",
+        "You get a plan and steps to build it."
+      ],
+      "examples": [
+        {
+          "you": "My boss wants 'all the marketing numbers' on one page.",
+          "it": "Asks which decisions they make, and cuts 40 numbers to six, with the rest a click away."
+        },
+        {
+          "you": "Nobody opens our dashboard.",
+          "it": "Reviews it, finds no targets or comparisons, and redesigns the top row to answer 'are we on track?'."
+        }
+      ],
+      "starter": "I run marketing for a small charity. Design a one-page dashboard I can show our trustees each month.",
+      "goodToKnow": "It designs the dashboard and helps you build it, but it isn't connected to your data unless your AI app has those tools.",
+      "skillDescription": "Designs marketing dashboards: which questions, measures, charts and layout, and how to build them in Looker Studio, Google Analytics, Excel or Sheets. Use when someone needs a dashboard, has one nobody uses, or doesn't know what to measure.",
+      "robot": {
+        "file": "robots/dashboard-builder.svg",
+        "alt": "A blue-faced robot with a bar chart on its head, beside a dashboard of coloured tiles and a dial."
+      },
+      "files": {
+        "skill": "dashboard-builder/SKILL.md",
+        "guide": "dashboard-builder/README.md"
+      }
+    },
+    {
+      "slug": "funnel-analyst",
+      "name": "Funnel Analyst",
+      "firstName": "Fabio",
+      "section": "marketing",
+      "category": "analytics-reporting",
+      "order": 116,
+      "tagline": "Finds the step where you lose the most customers.",
+      "what": "Funnel Analyst lays out each step between a visit and a sale and shows how many people make it through. Then it works out which step is worth fixing first, which isn't always the one with the biggest drop.",
+      "how": [
+        "Share the number of people at each step.",
+        "It works out how many carry on at each one.",
+        "It compares phones, channels or new visitors.",
+        "You get the step to fix first, and what to check."
+      ],
+      "examples": [
+        {
+          "you": "10,000 visits, 600 baskets, 240 checkouts, 90 sales.",
+          "it": "Shows 6%, 40% and 37.5% carrying on at each step, and works out what a small gain at each would be worth."
+        },
+        {
+          "you": "Phone visitors buy half as often as desktop ones.",
+          "it": "Suggests checking the basket and payment on a real phone, and shows the sales at stake."
+        }
+      ],
+      "starter": "Last month I had 5,000 website visits, 200 enquiry forms started and 60 sent. Where should I focus?",
+      "goodToKnow": "Numbers show where people leave, not why. It'll suggest ways to find out, such as watching a few people try.",
+      "skillDescription": "Analyses marketing and sales funnels: works out conversion at each step, finds the biggest realistic gain, compares groups and suggests causes to check. Use when someone has visits but few sales, shares step-by-step numbers, or asks where customers drop out.",
+      "robot": {
+        "file": "robots/funnel-analyst.svg",
+        "alt": "A white-faced robot with a bar chart on its head, beside a funnel and rows of dots narrowing to one."
+      },
+      "files": {
+        "skill": "funnel-analyst/SKILL.md",
+        "guide": "funnel-analyst/README.md"
+      }
+    },
+    {
+      "slug": "experiment-designer",
+      "name": "Experiment Designer",
+      "firstName": "Esme",
+      "section": "marketing",
+      "category": "analytics-reporting",
+      "order": 117,
+      "tagline": "Designs fair tests, so you know what really worked.",
+      "what": "Experiment Designer helps you test an idea properly. It works out how many people you need and how long it'll take, warns you if the test can't work, and reads the result honestly at the end.",
+      "how": [
+        "Say what you want to change and why.",
+        "It writes the hypothesis and picks one main measure.",
+        "It works out how many people and how long.",
+        "You get a test plan, and help reading the result."
+      ],
+      "examples": [
+        {
+          "you": "I get 400 visits a week and want to test my headline.",
+          "it": "Shows that a normal split test would take many months, and suggests a bolder change or five customer interviews."
+        },
+        {
+          "you": "Version B is up 12% after three days. Can I stop?",
+          "it": "Explains why early leads often vanish, and tells you when you agreed to look."
+        }
+      ],
+      "starter": "I want to test a new sign-up page. We get 3,000 visits a week and 4% sign up. Is that enough for a proper test?",
+      "goodToKnow": "Its sample sizes are standard estimates. For decisions with a lot of money at stake, have a statistician check the plan.",
+      "skillDescription": "Designs marketing experiments and A/B tests: hypothesis, measure, sample size, length, risks and how to read the result. Use when someone wants to test a page, email, price or campaign, or asks whether a result is real.",
+      "robot": {
+        "file": "robots/experiment-designer.svg",
+        "alt": "A blue-faced robot with a bar chart on its head, beside a test tube and a path that splits in two."
+      },
+      "files": {
+        "skill": "experiment-designer/SKILL.md",
+        "guide": "experiment-designer/README.md"
+      }
+    },
+    {
+      "slug": "weekly-reporter",
+      "name": "Weekly Reporter",
+      "firstName": "Wes",
+      "section": "marketing",
+      "category": "analytics-reporting",
+      "order": 118,
+      "tagline": "Turns a week of numbers into one page worth reading.",
+      "what": "Weekly Reporter pulls everything into one weekly report. It leads with what matters, explains the changes honestly, and ends with the decisions you need, so nobody has to dig through a spreadsheet.",
+      "how": [
+        "Paste this week's numbers, last week's and any notes.",
+        "It checks the figures and finds the real story.",
+        "It writes one page: headline, changes, next steps.",
+        "You get a report to send, and a template to reuse."
+      ],
+      "examples": [
+        {
+          "you": "Here are this week's numbers. My boss wants them by 10.",
+          "it": "Writes a one-page report that opens with 'Leads up 8%, on track for the month', with three points and one decision needed."
+        },
+        {
+          "you": "It was a bad week. How do I say that?",
+          "it": "Puts it plainly in the first line, gives the cause you know, and says what you're doing about it."
+        }
+      ],
+      "starter": "I'll paste this week's and last week's marketing numbers. Write a one-page report for my manager.",
+      "goodToKnow": "It only knows what you share, so add context such as a sale, a holiday or a website fault. Check the figures before you send it.",
+      "skillDescription": "Writes weekly and monthly marketing reports: headline, what changed and why, what's next, and decisions needed. Use when someone has to report results to a boss, client or team, or has numbers but no story.",
+      "robot": {
+        "file": "robots/weekly-reporter.svg",
+        "alt": "A white-faced robot with a bar chart on its head, beside a weekly report and a briefcase."
+      },
+      "files": {
+        "skill": "weekly-reporter/SKILL.md",
+        "guide": "weekly-reporter/README.md"
       }
     }
   ]

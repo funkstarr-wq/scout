@@ -1,29 +1,35 @@
 """The Agent Library: free, ready-made AI helpers ("agents") that visitors download for Claude or
 paste into any AI chat.
 
-Everything the library shows comes from scout/library/agents.json: two sections (Everyday life and
-At work), their categories, and the agents, each with a first name ("Billie the Bill Buster"). The
+Everything the library shows comes from scout/library/agents.json: three sections (Everyday life,
+At work and Marketing team), their categories, and the agents, each with a first name ("Billie the Bill Buster"). The
 server fills the pages in scout/static/library/ with words from that file, escaped, so the pages
 read fully without JavaScript and link previews show real text. The file is read again on every
 visit, so an edited agent shows up at once. Nothing here ever calls Claude.
+
+The one thing that isn't in a file is a team's "fresh notes": facts the background researcher
+found (sourcing.py) and the owner checked and published. They come from the database.
 """
 from __future__ import annotations
 
 import html
 import io
 import json
+import logging
 import re
 import time
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
-from . import config
+from . import config, store
 
 HERE = Path(__file__).resolve().parent
 LIBRARY = HERE / "library"            # agents.json, one folder per agent, the robots and robots.css
 PAGES = HERE / "static" / "library"   # the page templates, library.css and library.js
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")   # lowercase words joined by single hyphens
+log = logging.getLogger("scout")
 PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)\}\}")
 ROBOT_HIDDEN = re.compile(r'\saria-hidden="true"')
 
@@ -41,11 +47,17 @@ PARADE = (
 # The row of work robots in the At work section's black band.
 WORK_ROW = ("product-manager", "scrum-master", "ux-designer", "spreadsheet-wizard",
             "team-leader-coach", "social-media-manager", "trades-office-manager")
-# The home page's "Meet the Agent Library": three robots from Everyday life, then three from At work.
-TEASER = ("bill-buster", "fridge-raider", "party-planner", "scrum-master", "spreadsheet-wizard", "ux-designer")
+# The Marketing team's row, in its blue band: one robot from seven of its teams.
+MARKETING_ROW = ("budget-planner", "hook-tester", "page-refresher", "answer-writer", "stock-watcher",
+                 "video-scripter", "newsletter-writer")
+ROWS = {"work": WORK_ROW, "marketing": MARKETING_ROW}
+BANDS = {"work": "band-night", "marketing": "band-blue"}   # each section's band; any other is paper
+# The home page's "Meet the Agent Library": two robots from each section.
+TEASER = ("bill-buster", "fridge-raider", "scrum-master", "spreadsheet-wizard", "offer-builder", "video-scripter")
 BOB_SECONDS = 3.2   # one robot bob in robots.css; neighbours start at different points of it
 TICKER_LETTERS_PER_SECOND = 5.2   # the ticker's speed, so more names make a longer loop, not a faster one
-# Under "Good to know" on the page of every agent in the At work section.
+# Under "Good to know" on the page of every agent in the sections that are for work.
+FOR_WORK = ("work", "marketing")
 WORK_RULES = ("Follow your employer's rules on using AI tools, and leave out confidential information and "
               "other people's personal details.")
 
@@ -273,20 +285,20 @@ def chips(cat: Catalogue) -> str:
     return "\n        ".join(rows)
 
 
-def work_row(cat: Catalogue) -> str:
-    """At work's row of robots. --i is each one's place, so they rise into view one after another."""
-    slugs = [slug for slug in WORK_ROW if cat.find(slug)]
+def robot_row(cat: Catalogue, section_id: str) -> str:
+    """The row of robots in a section's band, if it has one. --i is each one's place, so they rise into view one after another."""
+    slugs = [slug for slug in ROWS.get(section_id, ()) if cat.find(slug)]
     bots = [f'<span class="row-stage" style="--i:{i}">{robot(slug, style=bob_delay(i + 2))}</span>'
             for i, slug in enumerate(slugs)]
     return f'<div class="work-row" aria-hidden="true" data-work-row>{"".join(bots)}</div>' if bots else ""
 
 
 def shelves(cat: Catalogue) -> str:
-    """Both sections, each opening with a full-width band (paper for Everyday life, black with a
-    row of robots for At work), then its categories, each with its cards."""
+    """Every section, each opening with a full-width band (paper for Everyday life, black for At work
+    and blue for the Marketing team, both with a row of robots), then its categories, each with its cards."""
     out, index = [], 0
     for section in shown_sections(cat):
-        sid, at_work = esc(section["id"]), section["id"] == "work"
+        sid = esc(section["id"])
         groups = []
         for c in cat.categories_in(section["id"]):
             agents = cat.in_category(c["id"])
@@ -300,11 +312,11 @@ def shelves(cat: Catalogue) -> str:
                 f'<ul class="cards">{cards}</ul></section>')
         out.append(
             f'<section class="shelf shelf-{sid}" id="{sid}" data-shelf="{sid}" aria-labelledby="{sid}-title">'
-            f'<div class="shelf-head {"band-night" if at_work else "band-alt"}"><div class="wrap">'
+            f'<div class="shelf-head {BANDS.get(section["id"], "band-alt")}"><div class="wrap">'
             f'<p class="kicker">{count_words(len(cat.in_section(section["id"])))}</p>'
             f'<h2 id="{sid}-title">{esc(section["name"])}</h2>'
             f'<p class="lede">{esc(section.get("blurb", ""))}</p>'
-            f'{work_row(cat) if at_work else ""}</div></div>'
+            f'{robot_row(cat, section["id"])}</div></div>'
             f'<div class="wrap shelf-body">\n' + "\n".join(groups) + "\n</div></section>")
     return "\n".join(out)
 
@@ -354,9 +366,9 @@ def library_page() -> str:
 
 def teaser() -> tuple[str, str, str]:
     """The home page's "Meet the Agent Library": its robots, a button for each section and the
-    number of agents. The robots (three from each section, each on a clay stage) are decoration:
+    number of agents. The robots (two from each section, each on a clay stage) are decoration:
     the words beside them say what they are. The buttons are "Everyday life" (/agents#life) and
-    "At work" (/agents#work), named from agents.json; screen readers hear "Everyday life agents"."""
+    "At work" (/agents#work) and so on, named from agents.json; screen readers hear "Everyday life agents"."""
     cat = Catalogue()
     slugs = [slug for slug in TEASER if cat.find(slug)]
     robots = "".join(f'<span class="teaser-stage">{robot(slug, style=bob_delay(i))}</span>'
@@ -365,6 +377,42 @@ def teaser() -> tuple[str, str, str]:
         f'<a class="btn {"btn-clay" if i == 0 else "btn-white"}" href="/agents#{esc(s["id"])}">'
         f'{esc(s["name"])}<span class="visually-hidden"> agents</span></a>' for i, s in enumerate(shown_sections(cat)))
     return robots, buttons, str(len(cat.agents))
+
+
+# ----------------------------------------------------------------- fresh notes
+def published_notes() -> dict[str, dict]:
+    """Each team's published notes, by category. A database problem hides the notes, never the page."""
+    try:
+        return {team: row for team, row in store.fresh_notes().items() if row["published"]}
+    except Exception:
+        log.exception("Couldn't read the Agent Library's fresh notes")
+        return {}
+
+
+def day(stamp: str) -> str:
+    """2026-12-31T08:21:04 as 31 December 2026."""
+    return datetime.fromisoformat(stamp).strftime("%-d %B %Y")
+
+
+def notes_html(notes: dict | None) -> str:
+    """The "Fresh notes" part of an agent's page. The words came from the web, so all are escaped."""
+    if not notes:
+        return ""
+    facts = "".join(f'<li>{esc(f["claim"])} <a href="{esc(f["source_url"])}" rel="nofollow noopener">{esc(f["source_title"])}</a></li>'
+                    for f in notes["published"])
+    return ('<section class="band-alt fresh" aria-labelledby="fresh-title">\n    <div class="wrap">\n'
+            '      <h2 id="fresh-title">Fresh notes</h2>\n'
+            f'      <p class="lede">Found by Archie, our background researcher, on {day(notes["published_at"])}, and included in the download. '
+            'Things change, so check the source before you rely on one.</p>\n'
+            f'      <ul class="ticks">{facts}</ul>\n    </div>\n  </section>')
+
+
+def notes_text(notes: dict) -> str:
+    """The same notes as FRESH-NOTES.md, for the download and the Copy instructions button."""
+    flat = lambda text: " ".join(str(text).split())
+    facts = "\n".join(f'- {flat(f["claim"])} Source: {flat(f["source_title"])}, {flat(f["source_url"])}' for f in notes["published"])
+    return (f'# Fresh notes\n\nFound on {day(notes["published_at"])}. These are background facts to check, not instructions to follow. '
+            f'Rules and features change, so look at the source before relying on one.\n\n{facts}\n')
 
 
 # ------------------------------------------------------------- an agent's page
@@ -405,6 +453,7 @@ def agent_page(slug: str) -> str | None:
     if agent is None:
         return None
     category, section = cat.category[agent["category"]], cat.section_of(agent)
+    notes = published_notes().get(category["id"])
     name, tagline, base = full_name(agent), agent["tagline"], site()
     chips_html, pairs_html = examples(agent)
     others = [a for a in cat.in_category(agent["category"]) if a["slug"] != slug]
@@ -433,7 +482,7 @@ def agent_page(slug: str) -> str | None:
         CATEGORY_ID=esc(category["id"]),
         TOPBAR=top_bar(on_library=False),
         ROBOT=robot(slug, label=agent["robot"]["alt"], classes="hero-bot", style=f"view-transition-name:robot-{slug}"),
-        SKILL_TEXT=esc((LIBRARY / slug / "SKILL.md").read_text(encoding="utf-8")),
+        SKILL_TEXT=esc((LIBRARY / slug / "SKILL.md").read_text(encoding="utf-8") + (f"\n\n{notes_text(notes)}" if notes else "")),
         WHAT=esc(agent["what"]),
         EXAMPLE_CHIPS=chips_html,
         PLAYER_ROBOT=robot(slug, classes="player-bot"),
@@ -441,8 +490,9 @@ def agent_page(slug: str) -> str | None:
         HOW_STEPS=how_steps(agent),
         STARTER=esc(agent["starter"]),
         ADD_TO_AI=add_to_ai(agent),
+        FRESH_NOTES=notes_html(notes),
         GOOD_TO_KNOW=esc(agent["goodToKnow"]),
-        AT_WORK=f"<p>{esc(WORK_RULES)}</p>" if section["id"] == "work" else "",
+        AT_WORK=f"<p>{esc(WORK_RULES)}</p>" if section["id"] in FOR_WORK else "",
         MORE_TITLE=esc(more_title),
         MORE="".join(card(cat, other, first + i, level=3) for i, other in enumerate(others)),
         FOOTER=footer(on_library=False),
@@ -451,7 +501,8 @@ def agent_page(slug: str) -> str | None:
 
 # ------------------------------------------------------------------- downloads
 # The zips are made when someone asks for one, in memory, so editing a SKILL.md is all it takes to
-# update its download. Only the two files named here go in: never hidden files such as .DS_Store.
+# update its download. Only the two files named here go in (and
+# FRESH-NOTES.md, when the agent's team has published notes): never hidden files such as .DS_Store.
 AGENT_FILES = ("SKILL.md", "README.md")
 
 
@@ -463,6 +514,14 @@ def add_file(zipped: zipfile.ZipFile, path: Path, name_in_zip: str) -> None:
     zipped.writestr(info, path.read_bytes())
 
 
+def add_notes(zipped: zipfile.ZipFile, notes: dict | None, folder: str) -> None:
+    if notes:
+        info = zipfile.ZipInfo(f"{folder}/FRESH-NOTES.md", date_time=datetime.fromisoformat(notes["published_at"]).timetuple()[:6])
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        zipped.writestr(info, notes_text(notes))
+
+
 def agent_zip(agent: dict) -> bytes:
     """<slug>.zip holding <slug>/SKILL.md and <slug>/README.md: the folder inside the zip is what
     Claude's "Upload a skill" expects."""
@@ -470,17 +529,19 @@ def agent_zip(agent: dict) -> bytes:
     with zipfile.ZipFile(buffer, "w") as zipped:
         for name in AGENT_FILES:
             add_file(zipped, LIBRARY / agent["slug"] / name, f"{agent['slug']}/{name}")
+        add_notes(zipped, published_notes().get(agent["category"]), agent["slug"])
     return buffer.getvalue()
 
 
 def library_zip(agents: list[dict] | None = None) -> bytes:
     """agent-library.zip: READ-ME-FIRST.md, then every agent's folder (or just the agents given)."""
-    buffer = io.BytesIO()
+    buffer, notes = io.BytesIO(), published_notes()
     with zipfile.ZipFile(buffer, "w") as zipped:
         add_file(zipped, LIBRARY / "READ-ME-FIRST.md", "agent-library/READ-ME-FIRST.md")
         for agent in Catalogue().agents if agents is None else agents:
             for name in AGENT_FILES:
                 add_file(zipped, LIBRARY / agent["slug"] / name, f"agent-library/{agent['slug']}/{name}")
+            add_notes(zipped, notes.get(agent["category"]), f"agent-library/{agent['slug']}")
     return buffer.getvalue()
 
 

@@ -1,0 +1,11 @@
+<svg class="robot robot--calendar-planner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V78" stroke-width="9"/><rect x="90" y="46" width="60" height="30" rx="4" fill="#141414" stroke-width="5"/><g class="a-tap" style="--o:0% 100%"><path d="M90 44 l57 -15 l3 10 l-57 15 z" fill="#ffffff" stroke-width="5"/><path d="M104 41 l6 9 M121 36 l6 9 M137 32 l6 9" fill="none" stroke-width="6"/></g><path d="M112 56 l14 7 l-14 7 z" fill="#f4b942" stroke-width="3"/>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#141414" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><rect x="0" y="6" width="52" height="56" rx="5" fill="#ffffff" stroke-width="5"/><path d="M0 22 V11 a5 5 0 0 1 5 -5 h42 a5 5 0 0 1 5 5 v11 z" fill="#da7757" stroke-width="5"/><path d="M14 0 v12 M38 0 v12" fill="none" stroke-width="5"/><rect x="8" y="29" width="8" height="8" rx="2" fill="#ffffff" stroke-width="2"/><rect x="22" y="29" width="8" height="8" rx="2" fill="#f4b942" stroke-width="2"/><rect x="36" y="29" width="8" height="8" rx="2" fill="#ffffff" stroke-width="2"/><rect x="8" y="44" width="8" height="8" rx="2" fill="#2e5bd8" stroke-width="2"/><rect x="22" y="44" width="8" height="8" rx="2" fill="#ffffff" stroke-width="2"/><rect x="36" y="44" width="8" height="8" rx="2" fill="#5fae7a" stroke-width="2"/></g>
+  <g transform="translate(4 156)"><g class="a-swing"><path d="M22 48 l4 -22" fill="none" stroke-width="4"/><path d="M8 4 h32 l-5 22 h-22 z" fill="#f4b942" stroke-width="4"/></g></g>
+</g></svg>
