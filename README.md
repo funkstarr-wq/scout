@@ -9,16 +9,17 @@ This project also holds the book's website and a public **live demo** of Scout. 
 | `/demo` | Scout itself |
 | `/examples/<name>` | The saved questions' finished reports, which never call Claude |
 | `/privacy` | What the website and the live demo store |
-| `/agents` | The Agent Library: free, ready-made AI helpers for everyday life and for work, each with its own robot. Never calls Claude |
-| `/agents#life`, `/agents#work` | The library, opened at its Everyday life or At work section |
+| `/agents` | The Agent Library: free, ready-made AI helpers for everyday life, work and marketing, each with its own robot. Never calls Claude |
+| `/agents#life`, `/agents#work`, `/agents#marketing` | The library, opened at one section |
 | `/agents/<agent>` | One agent's page, such as `/agents/bill-buster` |
 | `/agents/<agent>/download` | That agent's zip, ready to upload into Claude |
 | `/agents/<agent>/SKILL.md` | That agent's instructions, as plain text |
 | `/agents/download-all` | Every agent in one zip |
-| `/agents/download/life`, `/agents/download/work` | One section's agents in one zip |
+| `/agents/download/life`, `/agents/download/work`, `/agents/download/marketing` | One section's agents in one zip |
 | `/sitemap-agents.xml` | The Agent Library's pages, for search engines |
 | `/book` | The free-book form sends readers here, and they get their PDF and EPUB download links |
 | `/admin/readers` | Everyone who asked for the free book: totals, search, delete, spreadsheet downloads |
+| `/admin/research` | Where you send Archie, the background researcher, to find fresh facts for the marketing agents, then check and publish them |
 | `/admin/recordings` | Where you record the saved questions. Any `/admin` page first asks you to sign in with `SCOUT_ADMIN_PASSWORD` |
 
 ## Run it on your computer
@@ -49,7 +50,7 @@ Open http://127.0.0.1:8000/demo. Like the real demo, it only offers the saved qu
 
 ## How the live demo protects your money
 
-**The demo only shows the saved questions, so visitors spend nothing.** It doesn't take visitors' own questions unless you set `SCOUT_LIVE_QUESTIONS` to `1` in Railway. While that's off, the question box is hidden, the server refuses any question sent to it anyway, and the daily limits below never come into play. The only spending is when you record the saved questions yourself (see below).
+**The demo only shows the saved questions, so visitors spend nothing.** It doesn't take visitors' own questions unless you set `SCOUT_LIVE_QUESTIONS` to `1` in Railway. While that's off, the question box is hidden, the server refuses any question sent to it anyway, and the daily limits below never come into play. The only spending is when you record the saved questions or send Archie to research yourself (see below).
 
 If you switch visitors' own questions on, every demo question costs you roughly 7 to 12 US cents (about 6 to 10p), which is an estimate; `/admin/spend` shows the real figure. When `DEMO_MODE=1`:
 
@@ -97,13 +98,15 @@ In Tag Manager, add a **Google Analytics: GA4 Configuration** (or **Google tag**
 
 ## The Agent Library
 
-The website's **Agent Library** (`/agents`) offers free, ready-made AI helpers in two sections: **Everyday life** (such as Billie the Bill Buster and Freddie the Fridge Raider) and **At work** (such as Saskia the Scrum Master). Each has a first name and its own animated robot. Visitors can download any agent to add to Claude, a whole section, or every agent at once, or copy an agent's instructions into ChatGPT, Gemini or any other AI chat. The pages never call Claude, so they cost nothing to run, and they store nothing about visitors, set no cookies and never load Google Tag Manager. The downloads are made on the spot from the agents' files, so editing an agent updates its download straight away. The number of agents shown everywhere is counted from `scout/library/agents.json`.
+The website's **Agent Library** (`/agents`) offers free, ready-made AI helpers in three sections: **Everyday life** (such as Billie the Bill Buster and Freddie the Fridge Raider), **At work** (such as Saskia the Scrum Master) and **Marketing team** (ten teams of five, such as Rosa the RSA Copywriter). Each has a first name and its own animated robot. Visitors can download any agent to add to Claude, a whole section, or every agent at once, or copy an agent's instructions into ChatGPT, Gemini or any other AI chat. The pages never call Claude, so they cost nothing to run, and they store nothing about visitors, set no cookies and never load Google Tag Manager. The downloads are made on the spot from the agents' files, so editing an agent updates its download straight away. The number of agents shown everywhere is counted from `scout/library/agents.json`.
+
+**Archie, the background researcher,** finds recent facts for the marketing agents, with links. He works on the server when you press a button at `/admin/research` (roughly 5 US cents a team), and nothing he finds goes on the website until you've checked it and pressed Publish. Set `SCOUT_RESEARCH_EVERY_DAYS` to have him do a round by himself.
 
 To change an agent, or add a new one, see `docs/agent-library.md`.
 
 ## Signing in to your admin pages
 
-Your pages under `/admin` (recording the saved questions, the month's spend, your readers list) ask for `SCOUT_ADMIN_PASSWORD` on a sign-in page, which works in any browser, including those inside apps. You stay signed in on that device for 12 hours, or until you press **Sign out**. Changing the password in Railway signs everyone out. After 10 wrong passwords in 15 minutes, signing in pauses for 15 minutes, so nobody can keep guessing. Programs can still send the username `admin` and the password with each request.
+Your pages under `/admin` (recording the saved questions, researching for the agents, the month's spend, your readers list) ask for `SCOUT_ADMIN_PASSWORD` on a sign-in page, which works in any browser, including those inside apps. You stay signed in on that device for 12 hours, or until you press **Sign out**. Changing the password in Railway signs everyone out. After 10 wrong passwords in 15 minutes, signing in pauses for 15 minutes, so nobody can keep guessing. Programs can still send the username `admin` and the password with each request.
 
 ## Saved questions: free replays for visitors
 
@@ -163,6 +166,7 @@ Commit the changed `Building-Scout.docx`, `book/Building-Scout.pdf` and `book/Bu
    | `SCOUT_ADMIN_PASSWORD` | A long password of your own, for downloading your list of readers from `/admin/signups.csv` and seeing the demo's spend at `/admin/spend`. |
    | `SCOUT_MONTHLY_BUDGET_USD` | `10`. The demo stops taking questions before it spends this much in a month. |
    | `SCOUT_LIVE_QUESTIONS` | Leave it out, or `0`, and visitors can only watch the saved questions, so the demo spends nothing. `1` lets visitors ask their own questions, within the limits above. |
+   | `SCOUT_RESEARCH_EVERY_DAYS` | Leave it out, or `0`, and Archie only researches when you press the button. A number such as `30` has him do a round by himself every 30 days, at roughly 50 US cents a round, within the monthly budget. |
 
    To make the salt, run this and paste the result into Railway:
    ```bash

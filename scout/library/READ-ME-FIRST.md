@@ -3,7 +3,7 @@
 Thanks for downloading from the Agent Library! Each folder in this download is one agent: a set of
 instructions that turns a general AI assistant into a specialist, a bit like a recipe card.
 
-The full library has 68 agents, listed below. Depending on which download you chose, this zip
+The full library has 118 agents, listed below. Depending on which download you chose, this zip
 holds all of them or just one section.
 
 
@@ -104,6 +104,80 @@ holds all of them or just one section.
 - **Ivy the Interview Coach** (`interview-coach/`): Practises job interviews with you until you feel ready.
 - **Aimee the Email Tamer** (`email-tamer/`): Writes tricky emails and replies, in your voice.
 - **Toby the Tricky Conversation Coach** (`tricky-conversation-coach/`): Plans and rehearses the conversations you've been putting off.
+
+
+
+## Marketing team
+
+**Paid Ads Ops**
+- **Bruno the Budget Planner** (`budget-planner/`): Splits your ad budget across channels, with the sums shown.
+- **Amara the Audience Mapper** (`audience-mapper/`): Works out who your ads should reach, and who to leave out.
+- **Brandon the Brief Writer** (`brief-writer/`): Writes ad briefs so clear that nobody has to guess.
+- **Pacey the Pacing Monitor** (`pacing-monitor/`): Checks whether your ad spend is on track for the month.
+- **Rohan the Results Analyst** (`results-analyst/`): Explains what your ads did, why, and what to do next.
+
+**Google Ads**
+- **Quincy the Query Reviewer** (`query-reviewer/`): Reads your search terms and shows which ones waste money.
+- **Nell the Negatives Finder** (`negatives-finder/`): Stops your Google ads showing for the wrong searches.
+- **Rosa the RSA Copywriter** (`rsa-copywriter/`): Writes Google search ads that fit, and that people click.
+- **Petra the PMax Auditor** (`pmax-auditor/`): Looks inside your Performance Max campaign and finds the leaks.
+- **Gil the Goal Checker** (`goal-checker/`): Makes sure Google Ads is counting the right things.
+
+**Meta Ads**
+- **Hank the Hook Tester** (`hook-tester/`): Finds the opening line that stops people scrolling.
+- **Ophelia the Offer Builder** (`offer-builder/`): Shapes an offer people want, that still makes you money.
+- **Faye the Fatigue Watcher** (`fatigue-watcher/`): Spots when people are tired of your ad, before the cost climbs.
+- **Tracey the Tracking Checker** (`tracking-checker/`): Checks that Facebook and Instagram can see your sales.
+- **Theo the Test Planner** (`test-planner/`): Plans your next ad test so you learn something, win or lose.
+
+**SEO**
+- **Carl the Crawl Auditor** (`crawl-auditor/`): Finds the technical faults that hide your pages from Google.
+- **Quilla the Query Mapper** (`query-mapper/`): Matches what people search for to the right page on your site.
+- **Paige the Page Refresher** (`page-refresher/`): Brings old pages up to date so they earn visits again.
+- **Linus the Internal Linker** (`internal-linker/`): Links your pages together so people, and Google, find them.
+- **Wanda the Worklist Builder** (`worklist-builder/`): Turns a pile of SEO findings into one ordered to-do list.
+
+**AEO: answer engines**
+- **Digby the Question Miner** (`question-miner/`): Digs up the real questions your customers ask.
+- **Ansel the Answer Writer** (`answer-writer/`): Writes short, clear answers that people and AI can quote.
+- **Faisal the Fact Checker** (`fact-checker/`): Checks every claim before you publish it.
+- **Fatima the FAQ Builder** (`faq-builder/`): Builds an FAQ page that answers what people really ask.
+- **Pascal the Passage Reviewer** (`passage-reviewer/`): Checks each section of a page makes sense on its own.
+
+**GEO: AI visibility**
+- **Pablo the Prompt Tracker** (`prompt-tracker/`): Tests what AI assistants say when people ask about your field.
+- **Monty the Mention Logger** (`mention-logger/`): Keeps a tidy record of where your brand gets mentioned.
+- **Cyrus the Citation Mapper** (`citation-mapper/`): Shows which websites AI assistants trust in your field.
+- **Reggie the Review Monitor** (`review-monitor/`): Reads all your reviews and tells you what they add up to.
+- **Soraya the Source Outreach** (`source-outreach/`): Gets you mentioned on the sites that matter, honestly.
+
+**Shopify**
+- **Cathy the Catalogue Auditor** (`catalogue-auditor/`): Finds the gaps and mistakes in your product listings.
+- **Phoebe the Product Copywriter** (`product-copywriter/`): Writes product pages that answer questions and sell.
+- **Margot the Margin Analyst** (`margin-analyst/`): Shows which products really make you money.
+- **Stan the Stock Watcher** (`stock-watcher/`): Tells you what to reorder, when, and how much.
+- **Renata the Returns Analyst** (`returns-analyst/`): Finds out why things come back, and how to stop it.
+
+**Content & Social**
+- **Callum the Calendar Planner** (`calendar-planner/`): Plans a month of posts you can actually keep up with.
+- **Holly the Hook Writer** (`hook-writer/`): Writes first lines that make people want the second.
+- **Remy the Repurposer** (`repurposer/`): Turns one good piece of content into a week's worth.
+- **Vikram the Video Scripter** (`video-scripter/`): Writes short video scripts you can film on your phone.
+- **Carmen the Community Replier** (`community-replier/`): Helps you answer comments and messages like a human.
+
+**Email & Lifecycle**
+- **Wilf the Welcome Flow Builder** (`welcome-flow-builder/`): Writes the emails that greet new subscribers and customers.
+- **Nadia the Newsletter Writer** (`newsletter-writer/`): Writes newsletters people look forward to.
+- **Serena the Segment Builder** (`segment-builder/`): Sorts your mailing list so people get what suits them.
+- **Winnie the Win-back Planner** (`win-back-planner/`): Invites quiet customers back, and lets the rest go kindly.
+- **Delia the Deliverability Checker** (`deliverability-checker/`): Helps your emails reach the inbox, not the junk folder.
+
+**Analytics & Reporting**
+- **Daisy the Data Cleaner** (`data-cleaner/`): Tidies messy marketing data so you can trust it.
+- **Dash the Dashboard Builder** (`dashboard-builder/`): Designs a dashboard people will actually look at.
+- **Fabio the Funnel Analyst** (`funnel-analyst/`): Finds the step where you lose the most customers.
+- **Esme the Experiment Designer** (`experiment-designer/`): Designs fair tests, so you know what really worked.
+- **Wes the Weekly Reporter** (`weekly-reporter/`): Turns a week of numbers into one page worth reading.
 
 
 ## How to use one

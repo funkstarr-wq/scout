@@ -41,6 +41,18 @@ def _connect():
     conn.execute("CREATE TABLE IF NOT EXISTS spend (month TEXT PRIMARY KEY, usd REAL NOT NULL DEFAULT 0)")
     # Saved runs of the demo's preset questions, which visitors can replay for free.
     conn.execute("CREATE TABLE IF NOT EXISTS recordings (name TEXT PRIMARY KEY, data TEXT NOT NULL, made_at TEXT NOT NULL)")
+    # What the background researcher found for each team in the Agent Library: a draft for the owner
+    # to check, and the version they published (see sourcing.py).
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS fresh_notes (
+               team TEXT PRIMARY KEY,
+               tried_at TEXT,
+               draft TEXT,
+               draft_at TEXT,
+               published TEXT,
+               published_at TEXT
+           )"""
+    )
     # Databases made before the live demo existed lack the last two columns. Add them.
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(jobs)")}
     for column in ("visitor_id", "ip_hash"):
@@ -285,3 +297,49 @@ def recording_dates() -> dict[str, str]:
     """When each saved run was made, by name."""
     with _connect() as conn:
         return {row["name"]: row["made_at"] for row in conn.execute("SELECT name, made_at FROM recordings")}
+
+
+# ------------------------------------------------- fresh notes for the Agent Library
+def note_research_try(team: str) -> None:
+    """Remember when a team was last researched, found or not, so a failure isn't retried (and paid for) at once."""
+    with _connect() as conn:
+        conn.execute("INSERT INTO fresh_notes (team, tried_at) VALUES (?, ?) "
+                     "ON CONFLICT(team) DO UPDATE SET tried_at = excluded.tried_at", (team, _now()))
+
+
+def save_draft_notes(team: str, facts: list[dict]) -> None:
+    """Keep what the researcher found, for the owner to check. The published notes don't change."""
+    with _connect() as conn:
+        conn.execute("INSERT INTO fresh_notes (team, draft, draft_at) VALUES (?, ?, ?) "
+                     "ON CONFLICT(team) DO UPDATE SET draft = excluded.draft, draft_at = excluded.draft_at",
+                     (team, json.dumps(facts, ensure_ascii=False), utcnow().isoformat(timespec="microseconds")))
+
+
+def fresh_notes() -> dict[str, dict]:
+    """Every team's notes, by team, with `draft` and `published` as lists of facts (or None)."""
+    with _connect() as conn:
+        rows = [dict(r) for r in conn.execute("SELECT * FROM fresh_notes")]
+    for row in rows:
+        for key in ("draft", "published"):
+            row[key] = json.loads(row[key]) if row[key] else None
+    return {row["team"]: row for row in rows}
+
+
+def publish_notes(team: str, draft_at: str, facts: list[dict]) -> bool:
+    """Put the checked facts on the website and clear the draft. False if the draft has been
+    replaced since the owner looked at it, so nobody publishes something they haven't read."""
+    with _connect() as conn:
+        return conn.execute(
+            "UPDATE fresh_notes SET published = ?, published_at = draft_at, draft = NULL, draft_at = NULL "
+            "WHERE team = ? AND draft_at = ?", (json.dumps(facts, ensure_ascii=False), team, draft_at)).rowcount > 0
+
+
+def discard_draft_notes(team: str, draft_at: str) -> bool:
+    with _connect() as conn:
+        return conn.execute("UPDATE fresh_notes SET draft = NULL, draft_at = NULL WHERE team = ? AND draft_at = ?",
+                            (team, draft_at)).rowcount > 0
+
+
+def unpublish_notes(team: str) -> None:
+    with _connect() as conn:
+        conn.execute("UPDATE fresh_notes SET published = NULL, published_at = NULL WHERE team = ?", (team,))

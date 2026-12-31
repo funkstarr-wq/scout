@@ -1,0 +1,11 @@
+<svg class="robot robot--source-outreach" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V72" stroke-width="9"/><g class="a-float"><path d="M120 16 L127.8 36.2 L148 44 L127.8 51.8 L120 72 L112.2 51.8 L92 44 L112.2 36.2 Z" fill="#f4b942" stroke-width="6"/></g><g class="a-twinkle"><path d="M154 19 L156.5 25.5 L163 28 L156.5 30.5 L154 37 L151.5 30.5 L145 28 L151.5 25.5 Z" fill="#ffffff" stroke-width="3"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#141414" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><g class="a-float"><path d="M-4 30 L54 4 L38 58 L24 40 Z" fill="#ffffff" stroke-width="5"/><path d="M54 4 L24 40 L22 56 L31 48" fill="#2e5bd8" stroke-width="4"/></g></g>
+  <g transform="translate(4 156)"><path class="r-dots" d="M4 46 C10 20 28 40 44 12" fill="none" stroke="#141414" stroke-width="5" stroke-dasharray="1 10"/><circle cx="5" cy="46" r="5" fill="#f4b942" stroke-width="3"/></g>
+</g></svg>

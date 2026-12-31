@@ -52,11 +52,13 @@ def plan_research(question: str) -> list[dict]:
 
 
 # ------------------------------------------------------------- researcher
-def research_subtask(question: str, subtask: dict, deadline: float | None = None) -> list[dict]:
+def research_subtask(question: str, subtask: dict, deadline: float | None = None,
+                     prompt: str = "researcher") -> list[dict]:
     """One researcher: an agent in a loop with web_search and record_finding.
 
     If a deadline is given (a time.monotonic() value), the researcher stops
     taking new turns once it has passed and hands in what it has found so far.
+    `prompt` names its instructions in scout/prompts.
     """
     findings: list[dict] = []
     hints = ", ".join(subtask.get("search_hints", []))
@@ -77,7 +79,7 @@ def research_subtask(question: str, subtask: dict, deadline: float | None = None
         response = llm.client().messages.create(
             model=config.WORKER_MODEL,
             max_tokens=4000,
-            system=load_prompt("researcher"),
+            system=load_prompt(prompt),
             tools=[WEB_SEARCH_TOOL, RECORD_FINDING_TOOL],
             messages=messages,
         )

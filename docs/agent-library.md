@@ -6,11 +6,13 @@ with a first name, like Billie the Bill Buster or Saskia the Scrum Master. Visit
 each one, watch an illustration of it working, and download it to add to Claude, or copy its
 instructions into any other AI chat.
 
-The library has two **sections**, each split into **categories**:
+The library has three **sections**, each split into **categories**:
 
 - **Everyday life** (`/agents#life`): money, home, food, family admin, travel and learning.
 - **At work** (`/agents#work`): expert colleagues for your job, from product managers and scrum
   masters to bookkeepers and recruiters.
+- **Marketing team** (`/agents#marketing`): ten small teams of five specialists, such as Google Ads,
+  SEO and Email & Lifecycle. Each agent can hand its work to the next one in its team.
 
 None of the library's pages ever call Claude, so they cost nothing to run. They store nothing about
 visitors, set no cookies and never load Google Tag Manager. The download zips are made on the spot
@@ -23,10 +25,12 @@ away.
 |---|---|
 | `scout/library/<agent>/SKILL.md` | The agent itself: the instructions the AI follows. It's what goes into Claude, and what the **Copy instructions** button copies. |
 | `scout/library/<agent>/README.md` | The plain-English guide that goes in the agent's download. |
-| `scout/library/agents.json` | Every word the website shows: the two sections, their categories, and each agent's name, first name, tagline, examples and so on. |
+| `scout/library/agents.json` | Every word the website shows: the sections, their categories, and each agent's name, first name, tagline, examples and so on. |
 | `scout/library/robots/<agent>.svg` | The agent's robot. |
 | `scout/library/robots.css` | How the robots move: bobbing, blinking, waving. Visitors who ask for less motion see them still. |
-| `scout/library/READ-ME-FIRST.md` | The note at the top of the **Download all** zip and the two section zips, listing every agent. |
+| `scout/library/READ-ME-FIRST.md` | The note at the top of the **Download all** zip and the section zips, listing every agent. |
+| `scout/library/research.json` | What Archie, the background researcher, looks up for each marketing team. |
+| `scout/sourcing.py` | Archie himself (see [Archie](#archie-the-background-researcher) below). |
 | `scout/library.py` | The code that builds the pages and the zips from the files above. |
 | `scout/static/library/` | The pages' templates (`library.html`, `agent.html` and the shared parts), their styles (`library.css`) and their script (`library.js`). |
 
@@ -69,8 +73,8 @@ the top of its `SKILL.md` that tells the AI its name. The tests check that all t
 
    > Your name is Rowan. When you first reply, introduce yourself as Rowan the Garden Helper.
 
-   **For an At work agent,** also keep the line that reminds people to follow their employer's
-   rules on using AI tools (the tests check that every At work agent has it). Keep the file under
+   **For an At work or Marketing team agent,** also keep the line that reminds people to follow their employer's
+   rules on using AI tools (the tests check that every one of them has it). Keep the file under
    500 lines.
 5. **Edit the copy's `README.md`** to describe the new agent. Its first line is the full name, such
    as `# Rowan the Garden Helper`; then what it does, the examples and the first message to try.
@@ -85,7 +89,7 @@ the top of its `SKILL.md` that tells the AI its name. The tests check that all t
    | `slug` | The short name from step 1. |
    | `name` | What it is, such as `Garden Helper`. The website puts the first name in front. |
    | `firstName` | The first name from step 2, such as `Rowan`. |
-   | `section` | `life` for Everyday life, or `work` for At work. It must be the section its category is in. |
+   | `section` | `life` for Everyday life, `work` for At work, or `marketing` for Marketing team. It must be the section its category is in. |
    | `category` | One of the categories in that section (listed below). |
    | `order` | Its place in the list: one more than the highest number already used. |
    | `tagline` | One line under its name. Search engines and link previews show it too. |
@@ -103,6 +107,8 @@ the top of its `SKILL.md` that tells the AI its name. The tests check that all t
    - **Everyday life:** `money`, `home`, `food-health`, `life-admin`, `paperwork`, `travel-learning`
    - **At work:** `product-projects`, `design-content`, `admin-ops`, `people`, `marketing-sales`,
      `business`, `career`
+   - **Marketing team:** `paid-ads`, `google-ads`, `meta-ads`, `seo`, `aeo`, `geo`, `shopify`,
+     `content-social`, `email-lifecycle`, `analytics-reporting`
 
    Then change `updated` near the top of the file to today's date.
 7. **Give it a robot.** Copy the robot in `scout/library/robots/` that's closest to the costume you
@@ -143,8 +149,8 @@ Add an entry to `categories` in `agents.json`, such as:
 
 - `id` is lowercase words joined by hyphens. It's also the category's address, such as
   `/agents#garden`, so it mustn't be the same as anything else on the library page, such as a
-  section (`life`, `work`) or another category. The tests check.
-- `section` is `life` or `work`.
+  section (`life`, `work`, `marketing`) or another category. The tests check.
+- `section` is `life`, `work` or `marketing`.
 - `name` is the heading visitors see, and the label on its filter button.
 - `blurb` is the line under the heading.
 
@@ -165,7 +171,8 @@ Some robots appear in more than one place. Their lists are near the top of `scou
 
 - `PARADE`: the six robots on the wires at the top of the library page.
 - `WORK_ROW`: the row of robots that rises into the At work section's black band.
-- `TEASER`: the six robots in *Meet the Agent Library* on the home page, three from each section.
+- `MARKETING_ROW`: the same, in the Marketing team section's blue band.
+- `TEASER`: the six robots in *Meet the Agent Library* on the home page, two from each section.
 
 An agent that's missing from the library is simply skipped in these lists, so nothing breaks. To
 swap one, ask Claude Code something like *"Put the Party Planner's robot in the home page's
@@ -176,6 +183,32 @@ teaser instead of the Fridge Raider's."*
 Delete its folder in `scout/library/`, its robot in `scout/library/robots/` and its entry in
 `agents.json`. Take it out of `READ-ME-FIRST.md` and change the total there. If its robot is in one
 of the lists above, ask Claude Code to choose another from the same section. Then run the tests.
+
+## Archie, the background researcher
+
+Marketing platforms change their rules all the time, so the Marketing team has a researcher behind
+the scenes. Archie searches the web for recent facts for each of the ten teams and saves every one
+with a link to where he found it. He works on the server, so you can close the page while he's busy.
+
+1. Sign in and open `/admin/research`.
+2. Press **Research** beside one team, or the button at the top for all of them. A team takes a
+   minute or two and costs very roughly 5 US cents, counted in the month's demo budget. He stops
+   before the budget runs out.
+3. When a team says **Ready for you to check**, open each link and untick anything the page doesn't
+   back up. Then press **Publish the ticked facts**.
+4. The facts appear under **Fresh notes** on the pages of that team's five agents, and go in their
+   downloads as `FRESH-NOTES.md`. The **Copy instructions** button copies them too.
+
+Nothing Archie finds goes on the website by itself. The facts come from pages other people wrote,
+and they end up in instructions people download, so a person always checks them first.
+
+**To have him work by himself,** set `SCOUT_RESEARCH_EVERY_DAYS` in Railway to a number of days, such
+as `30`. He then researches every team that often, and skips any team with facts still waiting for
+you. Leave it out, or set it to `0`, and he only works when you press a button.
+
+**To change what he looks up,** edit `scout/library/research.json`. How he works is in
+`scout/prompts/source_finder.md`. A new category needs an entry in `research.json` only if you'd like
+Archie to cover it.
 
 ## If Claude's menus change
 
@@ -188,14 +221,14 @@ Claude changes its menus, ask Claude Code to update them all together.
 
 | Address | What it is |
 |---|---|
-| `/agents` | The library: both sections, with section switches, category filters and a search box |
-| `/agents#life`, `/agents#work` | The library, opened at one section |
+| `/agents` | The library: every section, with section switches, category filters and a search box |
+| `/agents#life`, `/agents#work`, `/agents#marketing` | The library, opened at one section |
 | `/agents#<category>` | The library, opened at one category, such as `/agents#money` |
 | `/agents/<agent>` | One agent's page |
 | `/agents/<agent>/download` | The agent's zip, ready to upload into Claude |
 | `/agents/<agent>/SKILL.md` | The agent's instructions, as plain text |
 | `/agents/download-all` | Every agent in one zip, with `READ-ME-FIRST.md` |
-| `/agents/download/life`, `/agents/download/work` | One section's agents in one zip, with `READ-ME-FIRST.md` |
+| `/agents/download/life`, `/agents/download/work`, `/agents/download/marketing` | One section's agents in one zip, with `READ-ME-FIRST.md` |
 | `/sitemap-agents.xml` | The library's pages, for search engines. `/llms.txt` lists the agents, by section, for AI assistants. Both update themselves. |
 
 The home page's *Meet the Agent Library* section has a button for each section, named from

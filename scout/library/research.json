@@ -1,0 +1,95 @@
+{
+  "about": "What Archie, the background researcher, looks up for each team in the Agent Library. Each name is a category's id in agents.json. See docs/agent-library.md.",
+  "teams": {
+    "paid-ads": {
+      "title": "Paid advertising planning",
+      "objective": "Find recent changes that affect how small businesses plan, budget and measure paid advertising across platforms: UK advertising rules, consent and tracking rules, and reliable figures on advertising costs. Leave out features that belong to only one ad platform.",
+      "search_hints": [
+        "ASA advertising rules update",
+        "UK online advertising spend report",
+        "advertising cookies consent ICO"
+      ]
+    },
+    "google-ads": {
+      "title": "Google Ads",
+      "objective": "Find the current limits, settings and recent changes in Google Ads for search campaigns and Performance Max: ad text limits, match types, negative keywords, search term reports, conversion goals and bidding.",
+      "search_hints": [
+        "Google Ads help responsive search ads",
+        "Performance Max new features",
+        "Google Ads negative keywords"
+      ]
+    },
+    "meta-ads": {
+      "title": "Facebook and Instagram ads",
+      "objective": "Find the current rules, targeting options and recent changes in Meta's ads for Facebook and Instagram: audience options, creative formats, the pixel and Conversions API, testing tools and ad policies.",
+      "search_hints": [
+        "Meta ads targeting changes",
+        "Meta Conversions API deduplication",
+        "Meta advertising standards update"
+      ]
+    },
+    "seo": {
+      "title": "Search engine optimisation",
+      "objective": "Find Google Search's current guidance and recent changes: ranking updates, indexing, structured data that is supported or withdrawn, spam policies and Search Console features.",
+      "search_hints": [
+        "Google Search Central updates",
+        "Google core update",
+        "structured data deprecated"
+      ]
+    },
+    "aeo": {
+      "title": "Being the answer in search",
+      "objective": "Find official guidance and good evidence on how Google's AI answers, featured snippets and other answer engines choose and show content, and what site owners can control.",
+      "search_hints": [
+        "Google AI features and your website",
+        "featured snippets guidance",
+        "AI Overviews study"
+      ]
+    },
+    "geo": {
+      "title": "Visibility in AI assistants",
+      "objective": "Find what AI assistants such as ChatGPT, Gemini, Perplexity and Claude say officially about how they search the web, cite sources and let websites control access, and good independent research on which sources they cite. Include UK rules on online reviews.",
+      "search_hints": [
+        "OpenAI crawlers GPTBot OAI-SearchBot",
+        "AI assistants citations study",
+        "CMA fake reviews guidance"
+      ]
+    },
+    "shopify": {
+      "title": "Online shops and Shopify",
+      "objective": "Find recent Shopify changes that affect product listings, fees and selling, Google Merchant Center product data rules, and current UK consumer law on online pricing, returns and cancellations.",
+      "search_hints": [
+        "Shopify changelog products",
+        "Merchant Center product data specification",
+        "UK online returns rights"
+      ]
+    },
+    "content-social": {
+      "title": "Social media content",
+      "objective": "Find the current formats, length limits and labelling rules on Instagram, TikTok, YouTube, LinkedIn and Facebook, and recent changes to what they show people. Include UK rules on labelling paid promotions.",
+      "search_hints": [
+        "Instagram Reels length limit",
+        "TikTok branded content policy",
+        "ASA influencer ad label"
+      ]
+    },
+    "email-lifecycle": {
+      "title": "Email marketing",
+      "objective": "Find the current sender requirements from Gmail, Yahoo and Outlook, and UK rules on marketing emails, consent and the soft opt-in, including recent changes.",
+      "search_hints": [
+        "Gmail sender guidelines",
+        "Outlook high volume sender requirements",
+        "ICO soft opt-in"
+      ]
+    },
+    "analytics-reporting": {
+      "title": "Marketing analytics",
+      "objective": "Find recent changes to Google Analytics, Looker Studio and consent mode, and UK rules on analytics cookies, that affect how marketing results are measured and reported.",
+      "search_hints": [
+        "Google Analytics what's new",
+        "consent mode requirements",
+        "ICO analytics cookies exemption"
+      ]
+    }
+  }
+}

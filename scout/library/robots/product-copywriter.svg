@@ -1,0 +1,11 @@
+<svg class="robot robot--product-copywriter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V74" stroke-width="9"/><g class="a-swing" style="--o:50% 0%"><path d="M111 34 v-6 a9 9 0 0 1 18 0 v6" fill="none" stroke-width="5"/><path d="M97 34 h46 l4 36 h-54 z" fill="#5fae7a" stroke-width="6"/><path d="M109 46 a11 10 0 0 0 22 0" fill="none" stroke-width="4"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#ffffff" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#141414" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#141414" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><path d="M26 0 L50 16 V62 H2 V16 Z" fill="#ffffff" stroke-width="5"/><circle cx="26" cy="15" r="4" fill="#141414" stroke-width="2"/><path d="M11 30 h30" fill="none" stroke-width="3"/><path d="M11 40 h20" fill="none" stroke-width="3"/><path d="M11 50 h30" fill="none" stroke-width="3"/></g>
+  <g transform="translate(4 156)"><g class="a-write"><path d="M8 40 L34 6 l9 7 L17 47 l-11 3 z" fill="#2e5bd8" stroke-width="4"/></g><path d="M0 52 h28" fill="none" stroke-width="3"/></g>
+</g></svg>

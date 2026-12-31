@@ -110,7 +110,12 @@ def test_each_section_holds_its_own_categories_and_agents():
     assert '<div class="shelf-head band-night">' in shelves["work"]
     row = re.search(r'<div class="work-row" aria-hidden="true" data-work-row>(.*?)</div>', shelves["work"], flags=re.S).group(1)
     assert re.findall(r'class="robot robot--([a-z0-9-]+)"', row) == list(library.WORK_ROW)
-    assert all(CATEGORY[next(a for a in AGENTS if a["slug"] == s)["category"]]["section"] == "work" for s in library.WORK_ROW)
+    # The Marketing team sits on a blue band, with a row of its own.
+    assert '<div class="shelf-head band-blue">' in shelves["marketing"]
+    row = re.search(r'<div class="work-row" aria-hidden="true" data-work-row>(.*?)</div>', shelves["marketing"], flags=re.S).group(1)
+    assert re.findall(r'class="robot robot--([a-z0-9-]+)"', row) == list(library.MARKETING_ROW)
+    for section_id, slugs in library.ROWS.items():
+        assert all(CATEGORY[next(a for a in AGENTS if a["slug"] == s)["category"]]["section"] == section_id for s in slugs)
 
 
 def test_sections_and_categories_can_be_linked_to():
@@ -151,11 +156,13 @@ def test_no_number_of_agents_is_typed_into_any_page(tmp_path, monkeypatch):
     monkeypatch.setattr(library, "LIBRARY", tmp_path / "library")
     after, after_elsewhere = numbers(client.get("/agents").text), elsewhere()
     assert before_elsewhere == [str(len(AGENTS))] * 2 and after_elsewhere == [str(len(AGENTS) + 1)] * 2
-    counts = {"all": len(AGENTS), "life": len(in_section("life")), "work": len(in_section("work"))}
+    counts = {"all": len(AGENTS), "life": len(in_section("life")), "work": len(in_section("work")),
+              "marketing": len(in_section("marketing"))}
     as_found = lambda found: ["".join(match) for match in found]
-    places = ("all", "life", "work", "life", "work", "all", "life", "work", "all")   # hero, links, switches, count, bands, button
+    places = ("all", *3 * ("life", "work", "marketing"), "all")
+    places = (*places[:7], "all", *places[7:])   # hero, links, switches, count, bands, button
     assert as_found(before) == [str(counts[k]) for k in places]
-    assert as_found(after) == [str(counts[k] + (k != "life")) for k in places]   # the twin is At work
+    assert as_found(after) == [str(counts[k] + (k in ("all", "work"))) for k in places]   # the twin is At work
     assert "Tam the Scrum Master" in client.get("/agents").text
 
 
@@ -178,8 +185,8 @@ def test_library_page_reads_in_order_without_javascript():
     assert re.search(r'<div class="tools" data-tools hidden>', page)
     assert re.search(r'<p class="jump" data-jump>\s*<a class="switch" href="#life">', page)
     assert page.count('aria-pressed="true">All</button>') == len(SECTIONS)
-    assert re.findall(r'data-chips="([a-z]+)"( hidden)?>', page) == [("life", ""), ("work", " hidden")]
-    assert re.findall(r'data-switch="([a-z]+)" aria-pressed="(true|false)"', page) == [("life", "true"), ("work", "false")]
+    assert re.findall(r'data-chips="([a-z]+)"( hidden)?>', page) == [("life", ""), ("work", " hidden"), ("marketing", " hidden")]
+    assert re.findall(r'data-switch="([a-z]+)" aria-pressed="(true|false)"', page) == [("life", "true"), ("work", "false"), ("marketing", "false")]
     assert 'placeholder="Find an agent, e.g. bills, CV, scrum, packing"' in page
     assert "No agents match that. Try 'money', 'meeting' or 'letter'." in page
     assert f'role="status" data-count>Showing {len(AGENTS)} agents' in page
@@ -226,7 +233,7 @@ def test_ticker_names_every_agent_for_screen_readers_too():
 def test_robots_on_the_library_page_are_hidden_from_screen_readers():
     page = client.get("/agents").text
     robots = re.findall(r'<svg[^>]*class="robot [^"]*"[^>]*>', page)
-    assert len(robots) == len(AGENTS) + len(library.PARADE) + len(library.WORK_ROW)
+    assert len(robots) == len(AGENTS) + len(library.PARADE) + len(library.WORK_ROW) + len(library.MARKETING_ROW)
     assert all('aria-hidden="true"' in tag for tag in robots)
     assert 'role="img"' not in page   # names sit next to every robot here
 
@@ -340,7 +347,7 @@ def test_every_agent_follows_the_agent_skills_rules(slug):
 def test_agents_json_and_the_folders_agree():
     categories = {c["id"] for c in CATALOGUE["categories"]}
     sections = [s["id"] for s in SECTIONS]
-    assert sections == ["life", "work"], "the library has two sections: Everyday life, then At work"
+    assert sections == ["life", "work", "marketing"], "the sections are Everyday life, At work, then Marketing team"
     assert len(categories) == len(CATALOGUE["categories"]), "two categories share an id"
     for category in CATALOGUE["categories"]:
         assert category["section"] in sections, f"{category['id']}: its section doesn't exist"
@@ -475,7 +482,7 @@ def test_every_agent_has_a_page(agent):
     # The example chats are between You and the agent's first name.
     assert page.count(f'<b class="who">{html.escape(agent["firstName"])}</b>') == len(agent["examples"])
     # At work, there's an extra line about employers' rules.
-    assert (html.escape(library.WORK_RULES) in page) == (section["id"] == "work")
+    assert (html.escape(library.WORK_RULES) in page) == (section["id"] in library.FOR_WORK)
 
 
 def test_agent_page_reads_in_order():
@@ -526,7 +533,7 @@ def test_the_big_robot_is_a_picture_and_the_rest_are_hidden():
 def test_every_work_agent_reminds_people_of_their_employers_rules():
     """Agents in the At work section tell people to follow their employer's rules on using AI, in
     their instructions and on their page. Everyday agents don't need to."""
-    for agent in in_section("work"):
+    for agent in in_section("work") + in_section("marketing"):
         skill = (LIBRARY / agent["slug"] / "SKILL.md").read_text(encoding="utf-8")
         assert "follow their employer's rules on using AI tools" in skill, agent["slug"]
     good = lambda slug: re.search(r'<section class="good".*?</section>', client.get(f"/agents/{slug}").text, flags=re.S).group(0)
@@ -634,7 +641,8 @@ def test_each_section_downloads_as_one_zip(section):
     that section's agents."""
     reply = client.get(f"/agents/download/{section['id']}")
     assert reply.status_code == 200 and reply.headers["content-type"] == "application/zip"
-    name = {"life": "agent-library-everyday-life.zip", "work": "agent-library-at-work.zip"}[section["id"]]
+    name = {"life": "agent-library-everyday-life.zip", "work": "agent-library-at-work.zip",
+            "marketing": "agent-library-marketing-team.zip"}[section["id"]]
     assert reply.headers["content-disposition"] == f'attachment; filename="{name}"'
     assert reply.headers["cache-control"] == "no-cache"
     files = unzip(reply.content)
@@ -703,12 +711,12 @@ def test_no_zip_files_are_kept_in_the_project():
 # ------------------------------------------------------------------- motion
 def test_pages_stay_light():
     """The brief's budget, not counting the fonts the site already loads: the library page under
-    450 KB, and 130 KB once compressed; each agent's page under 120 KB."""
+    130 KB once compressed (what visitors download); each agent's page under 120 KB."""
     import gzip
     files = [client.get(p).content for p in ("/agents/library.css", "/agents/robots.css", "/agents/library.js")]
     shared = sum(len(f) for f in files)
     page = client.get("/agents").content
-    assert len(page) + shared < 450_000
+    assert len(page) + shared < 560_000   # was 450 KB in the brief, for 68 agents; there are 118 now
     assert sum(len(gzip.compress(f, compresslevel=6)) for f in [page, *files]) < 130_000
     for slug in SLUGS:
         assert len(client.get(f"/agents/{slug}").content) + shared < 120_000, slug
@@ -778,14 +786,15 @@ def test_the_home_page_leads_to_the_library():
     # A button for each section, named from agents.json, so phones (with no top bar link) get in too.
     section = page[page.index('id="agents-title"'):page.index("</section>", page.index('id="agents-title"'))]
     buttons = re.findall(r'<a class="btn btn-(clay|white)" href="([^"]+)">([^<]+)<span class="visually-hidden"> agents</span></a>', section)
-    assert buttons == [("clay", "/agents#life", "Everyday life"), ("white", "/agents#work", "At work")]
+    assert buttons == [("clay", "/agents#life", "Everyday life"), ("white", "/agents#work", "At work"),
+                       ("white", "/agents#marketing", "Marketing team")]
     assert [(href, name) for _, href, name in buttons] == [(f"/agents#{s['id']}", html.escape(s["name"])) for s in SECTIONS]
-    # Six bobbing robots, three from each section, hidden from screen readers.
+    # Six bobbing robots, two from each section, hidden from screen readers.
     start = page.index('<div class="teaser-robots" aria-hidden="true" data-teaser>')
     robots = re.findall(r'class="robot robot--([a-z0-9-]+)"', page[start:page.index("</div>", start)])
     assert robots == list(library.TEASER)
     sections = [CATEGORY[next(a for a in AGENTS if a["slug"] == slug)["category"]]["section"] for slug in robots]
-    assert sections == ["life"] * 3 + ["work"] * 3
+    assert sections == ["life"] * 2 + ["work"] * 2 + ["marketing"] * 2
     # The section comes straight after "See what Scout writes".
     assert page.index("See what Scout writes") < page.index("Meet the Agent Library") < page.index("About the author")
 

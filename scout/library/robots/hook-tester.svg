@@ -1,0 +1,11 @@
+<svg class="robot robot--hook-tester" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g class="r-bot" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M120 96 V66" stroke-width="9"/><g class="a-swing"><path d="M120 48 C108 28 88 32 88 48 C88 64 108 68 120 48 C132 28 152 32 152 48 C152 64 132 68 120 48 Z" fill="none" stroke-width="15"/><path d="M120 48 C108 28 88 32 88 48 C88 64 108 68 120 48 C132 28 152 32 152 48 C152 64 132 68 120 48 Z" fill="none" stroke="#ffffff" stroke-width="5"/></g>
+  <path d="M60 140 v-16 a28 28 0 0 1 28 -28 h64 a28 28 0 0 1 28 28 v16 z" fill="#2e5bd8" stroke="none"/>
+  <rect x="60" y="96" width="120" height="84" rx="28" fill="none" stroke-width="9"/>
+  <g class="r-eyes"><g class="r-blink">
+    <circle cx="98" cy="122" r="8" fill="#ffffff" stroke="none"/>
+    <circle cx="142" cy="122" r="8" fill="#ffffff" stroke="none"/>
+  </g></g><path class="r-arms" d="M42 116 v44 M198 116 v44" stroke-width="9"/><path d="M92 192 v10 a24 24 0 0 0 24 24 h8 a24 24 0 0 0 24 -24 v-10" fill="none" stroke-width="9"/>
+  <g transform="translate(182 136)"><g transform="translate(16 0)"><path d="M28 2 v34 a14 14 0 1 1 -28 0 v-4" fill="none" stroke-width="8"/><path d="M-6 38 l6 -9 l8 7" fill="none" stroke-width="5"/><circle cx="28" cy="2" r="6" fill="#f4b942" stroke-width="4"/></g></g>
+  <g transform="translate(4 156)"><g class="a-glow"><path d="M28 0 L8 27 h14 l-6 22 L40 18 H24 z" fill="#f4b942" stroke-width="4"/></g></g>
+</g></svg>

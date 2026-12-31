@@ -5,7 +5,7 @@
    so the library looks like the same site without the home page changing: the
    colours (a test checks they still match), Outfit, the bands, the buttons, the
    top bar, the ticker and the footer. The second part is the library's own:
-   the two sections, cards with each robot on a clay stage, the filters, the
+   the sections, cards with each robot on a clay stage, the filters, the
    panels and the agent page. How the robots themselves move is in robots.css.
 
    Everything that moves sits inside "prefers-reduced-motion: no-preference", so
@@ -207,21 +207,21 @@ footer p { margin: 0 0 0.5rem; max-width: 46rem; font-size: 0.95rem; }
 .count { margin: 0; font-weight: 700; color: var(--muted); }
 .no-match { font-size: 1.25rem; font-weight: 500; margin: 0; padding: 1rem 0 2rem; }
 
-/* ---------- The two sections: a band each, then their categories ---------- */
+/* ---------- The sections: a band each, then their categories ---------- */
 .shelf-head { padding: 3.2rem 0 2.6rem; margin: 0 0 2.8rem; }
 .shelf-head h2 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.9; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
 .shelf-head .lede { margin: 0; max-width: 40rem; }
-.shelf-head.band-night h2 { color: var(--white); }
+.shelf-head:is(.band-night, .band-blue) h2 { color: var(--white); }
 .shelf + .shelf { margin-top: 1rem; }
 .shelf-body { padding-bottom: 4.5rem; }
-/* At work's row of robots, each on a round clay stage. Phones show four. */
+/* At work's and the Marketing team's rows of robots, each on a round clay stage. Phones show four. */
 .work-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.7rem; max-width: 52rem; margin: 2.2rem 0 0; }
 .row-stage { display: block; background: var(--clay); border: 2.5px solid var(--black); border-radius: 50%; padding: 0.45rem 0.45rem 0.2rem; }
 @media (max-width: 40rem) {
   .work-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .row-stage:nth-child(n+5) { display: none; }
 }
-/* While searching, both sections can show, so their bands shrink to just their names. */
+/* While searching, several sections can show, so their bands shrink to just their names. */
 .is-searching .shelf-head { padding: 1.4rem 0 1.2rem; margin-bottom: 1.8rem; }
 .is-searching .shelf-head :is(.kicker, .lede, .work-row) { display: none; }
 .is-searching .shelf-head h2 { font-size: clamp(2rem, 5vw, 3rem); margin: 0; }
